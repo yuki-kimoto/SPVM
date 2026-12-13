@@ -6,7 +6,7 @@ package SPVM::Fn;
 
 =head1 Name
 
-SPVM::Fn - SPVM Starndard Functions
+SPVM::Fn - SPVM Standard Functions
 
 =head1 Description
 
