@@ -3668,17 +3668,29 @@ Examples:
 
 =head2 eval_error_id Operator
 
-The C<eval_error_id> operatoer gets the value of C<eval_error_id>.
+B<DEPRECATED>
 
-  eval_error_id
-
-See L<SPVM::Document::Language::ExceptionHandling> about the way to use the C<eval_error_id> operator.
+Same as L</error_id> operator.
 
 =head2 eval_error_name Operator
 
-The C<eval_error_name> operatoer gets the type name of C<eval_error_id>.
+B<DEPRECATED>
 
-  eval_error_name
+Same as L</error_name> operator.
+
+=head2 error_id Operator
+
+The C<error_id> operatoer gets the value of C<error_id>.
+
+  error_id
+
+See L<SPVM::Document::Language::ExceptionHandling> about the way to use the C<error_id> operator.
+
+=head2 error_name Operator
+
+The C<error_name> operatoer gets the type name of C<error_id>.
+
+  error_name
 
 =head2 weaken Operator
 

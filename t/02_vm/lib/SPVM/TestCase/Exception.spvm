@@ -235,6 +235,11 @@ class TestCase::Exception {
         diag;
         return 0;
       }
+      
+      unless (error_id == basic_type_id Error) {
+        diag;
+        return 0;
+      }
     }
     
     {
@@ -250,6 +255,11 @@ class TestCase::Exception {
       }
       
       unless (eval_error_name eq "Error::System") {
+        diag;
+        return 0;
+      }
+      
+      unless (error_name eq "Error::System") {
         diag;
         return 0;
       }
