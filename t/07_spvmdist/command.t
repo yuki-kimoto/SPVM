@@ -269,7 +269,9 @@ if ($^O eq 'freebsd') {
   
   my $changes_file = "$tmp_dir/SPVM-Foo/Changes";
   ok(-f $changes_file);
+  ok(SPVM::Builder::Util::file_contains($changes_file, "Version history for SPVM::Foo"));
   ok(SPVM::Builder::Util::file_contains($changes_file, "0.001 "));
+  ok(SPVM::Builder::Util::file_contains($changes_file, "  - First release"));
   
   my $gitignore_file = "$tmp_dir/SPVM-Foo/.gitignore";
   ok(-f $gitignore_file);

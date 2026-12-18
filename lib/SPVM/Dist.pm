@@ -892,11 +892,16 @@ sub generate_changes_file {
   my $today_tp = Time::Piece::localtime;
   my $today = $today_tp->strftime('%Y-%m-%d');
   
+  my $class_name = $self->class_name;
+  
   # Content
   my $changes_content = <<"EOS";
+Version history for SPVM::$class_name
+
 0.001 $today
+
   [Changes]
-    * First release.
+    - First release.
   
 EOS
 
