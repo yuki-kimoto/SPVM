@@ -4662,6 +4662,27 @@ class TestCase::Module::Fn {
       }
     }
     
+    # Executing callbacks in reverse order (LIFO)
+    {
+      my $list = IntList->new;
+      
+      {
+        # First registered callback runs last at scope exit
+        Fn->defer([$list : ,] method : void () {
+          $list->push(1);
+        });
+        
+        # Second registered callback runs first at scope exit
+        Fn->defer([$list : ,] method : void () {
+          $list->push(2);
+        });
+      }
+      
+      unless ($list->length == 2 && $list->[0] == 2 && $list->[1] == 1) {
+        return 0;
+      }
+    }
+    
     # Exceptions
     {
       my $callback : Callback;

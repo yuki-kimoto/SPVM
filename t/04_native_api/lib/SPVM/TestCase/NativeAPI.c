@@ -2837,6 +2837,54 @@ int32_t SPVM__TestCase__NativeAPI__native_call_method(SPVM_ENV* env, SPVM_VALUE*
     return 0;
   }
   
+  // Verify mortal objects are released in reverse order (LIFO) on leave_scope
+  {
+    env->call_class_method_by_name(env, stack, "IntList", "new", 0, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    SPVM_OBJ* list = stack[0].oval;
+    
+    int32_t mortal_stack_top = env->enter_scope(env, stack);
+    
+    stack[0].oval = list;
+    stack[1].ival = 1;
+    env->call_class_method_by_name(env, stack, "TestCase::NativeAPI", "new_scope_guard_for_leave_scope_test", 2, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    SPVM_OBJ* guard1 = stack[0].oval;
+    
+    stack[0].oval = list;
+    stack[1].ival = 2;
+    env->call_class_method_by_name(env, stack, "TestCase::NativeAPI", "new_scope_guard_for_leave_scope_test", 2, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    SPVM_OBJ* guard2 = stack[0].oval;
+    
+    env->push_mortal(env, stack, guard1);
+    env->push_mortal(env, stack, guard2);
+    
+    env->leave_scope(env, stack, mortal_stack_top);
+    
+    stack[0].oval = list;
+    env->call_instance_method_by_name(env, stack, "length", 1, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    int32_t list_len = stack[0].ival;
+    
+    stack[0].oval = list;
+    stack[1].ival = 0;
+    env->call_instance_method_by_name(env, stack, "get", 2, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    int32_t first_destroyed = stack[0].ival;
+    
+    stack[0].oval = list;
+    stack[1].ival = 1;
+    env->call_instance_method_by_name(env, stack, "get", 2, &error_id, __func__, FILE_NAME, __LINE__);
+    if (error_id) return error_id;
+    int32_t second_destroyed = stack[0].ival;
+    
+    if (list_len != 2 || first_destroyed != 2 || second_destroyed != 1) {
+      stack[0].ival = 0;
+      return 0;
+    }
+  }
+  
   stack[0].ival = 1;
   
   return 0;
