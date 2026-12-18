@@ -5690,6 +5690,13 @@ int32_t SPVM_API_push_mortal(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* obje
   return 0;
 }
 
+int32_t SPVM_API_enter_scope(SPVM_ENV* env, SPVM_VALUE* stack){
+  
+  int32_t mortal_stack_top = *(int32_t*)&stack[SPVM_API_C_STACK_INDEX_MORTAL_STACK_LENGTH];
+  
+  return mortal_stack_top;
+}
+
 void SPVM_API_leave_scope(SPVM_ENV* env, SPVM_VALUE* stack, int32_t original_mortal_stack_top) {
   
   SPVM_OBJECT*** current_mortal_stack_ptr = (SPVM_OBJECT***)&stack[SPVM_API_C_STACK_INDEX_MORTAL_STACK];
@@ -5704,13 +5711,6 @@ void SPVM_API_leave_scope(SPVM_ENV* env, SPVM_VALUE* stack, int32_t original_mor
   }
   
   *current_mortal_stack_top_ptr = original_mortal_stack_top;
-}
-
-int32_t SPVM_API_enter_scope(SPVM_ENV* env, SPVM_VALUE* stack){
-  
-  int32_t mortal_stack_top = *(int32_t*)&stack[SPVM_API_C_STACK_INDEX_MORTAL_STACK_LENGTH];
-  
-  return mortal_stack_top;
 }
 
 void SPVM_API_leave_scope_local(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT** object_vars, int32_t* mortal_stack_typed_var_index, int32_t* mortal_stack_top_ptr, int32_t* mortal_stack_tops, int32_t mortal_stack_tops_index) {
