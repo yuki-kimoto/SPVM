@@ -4,7 +4,7 @@ use warnings;
 
 use SPVM::Global;
 
-our $VERSION = "0.990209";
+our $VERSION = "0.990210";
 
 require XSLoader;
 XSLoader::load('SPVM', $VERSION);
