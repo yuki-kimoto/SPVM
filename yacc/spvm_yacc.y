@@ -34,7 +34,7 @@
 
 %type <opval> grammar
 %type <opval> field_name method_name class_name
-%type <opval> basic_type  opt_basic_type array_type array_type_with_length type runtime_type ref_type return_type
+%type <opval> basic_type  opt_basic_type array_type array_type_with_length type runtime_type ref_type return_type opt_return_type opt_method_args
 %type <opval> union_type generic_type
 %type <opval> opt_classes classes class class_block opt_extends version_decl version_from
 %type <opval> opt_definitions definitions definition
@@ -552,11 +552,11 @@ method
      }
 
 anon_method
-  : opt_attributes METHOD ':' return_type '(' opt_args ')' block
+  : opt_attributes METHOD opt_return_type opt_method_args block
      {
-       $$ = SPVM_OP_build_method(compiler, $2, NULL, $4, $6, $1, $8);
+       $$ = SPVM_OP_build_method(compiler, $2, NULL, $3, $4, $1, $5);
      }
-  | '[' anon_method_fields ']' opt_attributes METHOD ':' return_type '(' opt_args ')' block
+  | '[' anon_method_fields ']' opt_attributes METHOD opt_return_type opt_method_args block
      {
        SPVM_OP* op_anon_method_fields;
        if ($2->id == SPVM_OP_C_ID_LIST) {
@@ -567,10 +567,31 @@ anon_method
          SPVM_OP_insert_child(compiler, op_anon_method_fields, op_anon_method_fields->last, $2);
        }
        
-       $$ = SPVM_OP_build_method(compiler, $5, NULL, $7, $9, $4, $11);
+       $$ = SPVM_OP_build_method(compiler, $5, NULL, $6, $7, $4, $8);
        
        SPVM_OP_attach_anon_method_fields(compiler, $$, op_anon_method_fields);
      }
+
+opt_return_type
+  : ':' return_type
+    {
+      $$ = $2;
+    }
+  | /* empty */
+    {
+      // Default return type to void when omitted
+      $$ = SPVM_OP_new_op_void_type(compiler, compiler->current_file, compiler->current_line);
+    }
+
+opt_method_args
+  : '(' opt_args ')'
+    {
+      $$ = $2;
+    }
+  | /* empty */
+    {
+      $$ = NULL;
+    }
 
 opt_args
   : /* Empty */

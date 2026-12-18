@@ -248,6 +248,44 @@ class TestCase::Operator::AnonMethod {
       }
     }
     
+    # Omit return type (defaults to void)
+    {
+      my $out = new int[1];
+      my $cb = [$out : int[]] method ($v : int) {
+        $out->[0] = $v * 2;
+      };
+      
+      $cb->(6);
+      unless ($out->[0] == 12) {
+        return 0;
+      }
+    }
+    
+    # Omit args / parentheses
+    {
+      my $cb = method : int {
+        return 42;
+      };
+      
+      my $val = $cb->();
+      unless ($val == 42) {
+        return 0;
+      }
+    }
+    
+    # Omit both return type and args / parentheses
+    {
+      my $out = new int[1];
+      my $cb = [$out : int[]] method {
+        $out->[0] = 99;
+      };
+      
+      $cb->();
+      unless ($out->[0] == 99) {
+        return 0;
+      }
+    }
+    
     return 1;
   }
 

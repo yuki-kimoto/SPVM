@@ -1481,6 +1481,22 @@ use Test::More;
   
 }
 
+# Method definition
+{
+  {
+    my $source = 'class MyClass { method foo () {} }';
+    compile_not_ok($source);
+  }
+  {
+    my $source = 'class MyClass { method foo : void {} }';
+    compile_not_ok($source);
+  }
+  {
+    my $source = 'class MyClass { method foo {} }';
+    compile_not_ok($source);
+  }
+}
+
 # Multi-Numeric Type
 {
   {

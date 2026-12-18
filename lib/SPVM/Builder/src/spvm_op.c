@@ -1731,7 +1731,7 @@ SPVM_OP* SPVM_OP_build_method(SPVM_COMPILER* compiler, SPVM_OP* op_method, SPVM_
     SPVM_COMPILER_error(compiler, "A native method cannnot have its block.\n  at %s line %d", op_block->file, op_block->line);
   }
   
-  // method args
+  // Method args
   if (!op_args) {
     op_args = SPVM_OP_new_op_list(compiler, op_method->file, op_method->line);
   }
@@ -1782,7 +1782,12 @@ SPVM_OP* SPVM_OP_build_method(SPVM_COMPILER* compiler, SPVM_OP* op_method, SPVM_
     SPVM_LIST_push(method->var_decls, op_arg->uv.var->var_decl);
   }
   
-  // return type
+  // Default return type to void
+  if (!op_return_type) {
+    op_return_type = SPVM_OP_new_op_void_type(compiler, op_method->file, op_method->line);
+  }
+  
+  // Return type
   method->return_type = op_return_type->uv.type;
   
   if (strcmp(method->op_name->uv.name, "DESTROY") == 0) {
