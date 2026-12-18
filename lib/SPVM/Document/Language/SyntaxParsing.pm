@@ -27,7 +27,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %token <opval> RETURN WEAKEN DIE WARN WARN_LEVEL DIAG PRINT SAY STDERR OUTMOST_CLASS_NAME UNWEAKEN ENABLE_OPTIONS DISABLE_OPTIONS
   %type <opval> grammar
   %type <opval> field_name method_name class_name
-  %type <opval> basic_type  opt_basic_type array_type array_type_with_length type runtime_type ref_type return_type
+  %type <opval> basic_type  opt_basic_type array_type array_type_with_length type runtime_type ref_type return_type opt_return_type opt_method_args
   %type <opval> union_type generic_type
   %type <opval> opt_classes classes class class_block opt_extends version_decl version_from
   %type <opval> opt_definitions definitions definition
@@ -261,8 +261,16 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | opt_attributes METHOD ':' return_type '(' opt_args ')' ';'
 
   anon_method
-    : opt_attributes METHOD ':' return_type '(' opt_args ')' block
-    | '[' anon_method_fields ']' opt_attributes METHOD ':' return_type '(' opt_args ')' block
+    : opt_attributes METHOD opt_return_type opt_method_args block
+    | '[' anon_method_fields ']' opt_attributes METHOD opt_return_type opt_method_args block
+
+  opt_return_type
+    : ':' return_type
+    | /* empty */
+
+  opt_method_args
+    : '(' opt_args ')'
+    | /* empty */
 
   opt_args
     : /* Empty */
@@ -791,6 +799,12 @@ These are tokens for L<grammer/"Grammer">.
   </tr>
   <tr>
     <td>ENUM</td><td>enum</td>
+  </tr>
+  <tr>
+    <td>EVAL_ERROR_ID</td><td>error_id</td>
+  </tr>
+  <tr>
+    <td>EVAL_ERROR_NAME</td><td>error_name</td>
   </tr>
   <tr>
     <td>EVAL_ERROR_ID</td><td>eval_error_id</td>
