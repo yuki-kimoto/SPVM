@@ -311,7 +311,7 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
               // Set exception var to undef in the beginning of eval block
               {
                 SPVM_OPCODE opcode = {0};
-                SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_CLEAR_EVAL_ERROR_ID);
+                SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_CLEAR_ERROR_ID);
                 SPVM_OPCODE_LIST_push_opcode(compiler, opcode_list, &opcode);
               }
               {
@@ -384,7 +384,7 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                   // Set exception variable to undef in the end of eval block
                   {
                     SPVM_OPCODE opcode = {0};
-                    SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_CLEAR_EVAL_ERROR_ID);
+                    SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_CLEAR_ERROR_ID);
                     SPVM_OPCODE_LIST_push_opcode(compiler, opcode_list, &opcode);
                   }
                   {
@@ -3745,10 +3745,10 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       
                       break;
                     }
-                    case SPVM_OP_C_ID_EVAL_ERROR_ID : {
+                    case SPVM_OP_C_ID_ERROR_ID : {
                       
                       SPVM_OPCODE opcode = {0};
-                      SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_GET_EVAL_ERROR_ID);
+                      SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_GET_ERROR_ID);
                       
                       int32_t typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
                       opcode.operand0 = typed_var_index_out;
@@ -3756,10 +3756,10 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       
                       break;
                     }
-                    case SPVM_OP_C_ID_EVAL_ERROR_NAME : {
+                    case SPVM_OP_C_ID_ERROR_NAME : {
                       
                       SPVM_OPCODE opcode = {0};
-                      SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_GET_EVAL_ERROR_NAME);
+                      SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_GET_ERROR_NAME);
                       
                       int32_t typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
                       opcode.operand0 = typed_var_index_out;

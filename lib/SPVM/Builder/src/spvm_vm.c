@@ -1469,16 +1469,16 @@ int32_t SPVM_VM_call_method(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_RUNTIME_METHO
         
         break;
       }
-      case SPVM_OPCODE_C_ID_CLEAR_EVAL_ERROR_ID: {
-        SPVM_IMPLEMENT_CLEAR_EVAL_ERROR_ID(eval_error_id);
+      case SPVM_OPCODE_C_ID_CLEAR_ERROR_ID: {
+        SPVM_IMPLEMENT_CLEAR_ERROR_ID(eval_error_id);
         break;
       }
-      case SPVM_OPCODE_C_ID_GET_EVAL_ERROR_ID: {
-        SPVM_IMPLEMENT_GET_EVAL_ERROR_ID(int_vars[opcode->operand0], eval_error_id);
+      case SPVM_OPCODE_C_ID_GET_ERROR_ID: {
+        SPVM_IMPLEMENT_GET_ERROR_ID(int_vars[opcode->operand0], eval_error_id);
         break;
       }
-      case SPVM_OPCODE_C_ID_GET_EVAL_ERROR_NAME: {
-        SPVM_IMPLEMENT_GET_EVAL_ERROR_NAME(env, stack, &object_vars[opcode->operand0], eval_error_id);
+      case SPVM_OPCODE_C_ID_GET_ERROR_NAME: {
+        SPVM_IMPLEMENT_GET_ERROR_NAME(env, stack, &object_vars[opcode->operand0], eval_error_id);
         break;
       }
       case SPVM_OPCODE_C_ID_SET_ERROR_ID_BY_TYPE: {

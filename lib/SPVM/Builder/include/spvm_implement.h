@@ -1536,24 +1536,23 @@ static inline void SPVM_IMPLEMENT_DIAG(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OB
   env->diag(env, stack, string, func_name, file, line);
 }
 
-#define SPVM_IMPLEMENT_CLEAR_EVAL_ERROR_ID(eval_error_id) (eval_error_id = 0)
-#define SPVM_IMPLEMENT_GET_EVAL_ERROR_ID(out, eval_error_id) (out = eval_error_id)
+#define SPVM_IMPLEMENT_CLEAR_ERROR_ID(error_id) (error_id = 0)
+#define SPVM_IMPLEMENT_GET_ERROR_ID(out, error_id) (out = error_id)
 #define SPVM_IMPLEMENT_SET_ERROR_ID(error_id, die_error_id) (error_id = die_error_id)
-#define SPVM_IMPLEMENT_SET_EVAL_ERROR_ID(eval_error_id, die_error_id) (eval_error_id = die_error_id)
 #define SPVM_IMPLEMENT_ARGS_WIDTH(env, stack, out) (out = env->args_width(env, stack))
 #define SPVM_IMPLEMENT_GET_BASIC_TYPE_ID(env, stack, out, basic_type_arg) ((out) = (env)->api->basic_type->get_id((env)->runtime, (basic_type_arg)))
 
-static inline void SPVM_IMPLEMENT_GET_EVAL_ERROR_NAME(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJ** out, int32_t eval_error_id) {
+static inline void SPVM_IMPLEMENT_GET_ERROR_NAME(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJ** out, int32_t error_id) {
   
-  SPVM_NATIVE_BASIC_TYPE* eval_error_basic_type = env->get_basic_type_by_id(env, stack, eval_error_id);
+  SPVM_NATIVE_BASIC_TYPE* error_basic_type = env->get_basic_type_by_id(env, stack, error_id);
   
-  if (eval_error_basic_type == NULL) {
+  if (error_basic_type == NULL) {
     *out = NULL;
   }
   else {
-    const char* eval_error_name = env->api->basic_type->get_name(env->runtime, eval_error_basic_type);
-    SPVM_OBJ* obj_eval_error_name = env->new_string_nolen_no_mortal(env, stack, eval_error_name);
-    env->assign_object(env, stack, out, obj_eval_error_name);
+    const char* error_name = env->api->basic_type->get_name(env->runtime, error_basic_type);
+    SPVM_OBJ* obj_error_name = env->new_string_nolen_no_mortal(env, stack, error_name);
+    env->assign_object(env, stack, out, obj_error_name);
   }
 }
 

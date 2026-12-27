@@ -1482,7 +1482,7 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               // type_name $@
               if (op_operand->id == SPVM_OP_C_ID_EXCEPTION_VAR) {
-                op_cur->id = SPVM_OP_C_ID_EVAL_ERROR_NAME;
+                op_cur->id = SPVM_OP_C_ID_ERROR_NAME;
               }
               else {
                 SPVM_TYPE* operand_type = SPVM_CHECK_get_type(compiler, op_operand);
@@ -4484,8 +4484,8 @@ void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* 
               case SPVM_OP_C_ID_CAPACITY:
               case SPVM_OP_C_ID_NEW:
               case SPVM_OP_C_ID_BASIC_TYPE_ID:
-              case SPVM_OP_C_ID_EVAL_ERROR_ID:
-              case SPVM_OP_C_ID_EVAL_ERROR_NAME:
+              case SPVM_OP_C_ID_ERROR_ID:
+              case SPVM_OP_C_ID_ERROR_NAME:
               case SPVM_OP_C_ID_ARGS_WIDTH:
               case SPVM_OP_C_ID_STRING_CONCAT:
               case SPVM_OP_C_ID_TYPE_NAME:
@@ -6069,7 +6069,7 @@ SPVM_TYPE* SPVM_CHECK_get_type(SPVM_COMPILER* compiler, SPVM_OP* op) {
     case SPVM_OP_C_ID_IS_OPTIONS:
     case SPVM_OP_C_ID_CAN:
     case SPVM_OP_C_ID_BASIC_TYPE_ID:
-    case SPVM_OP_C_ID_EVAL_ERROR_ID:
+    case SPVM_OP_C_ID_ERROR_ID:
     case SPVM_OP_C_ID_ARGS_WIDTH:
     {
       type = SPVM_TYPE_new_int_type(compiler);
@@ -6199,7 +6199,7 @@ SPVM_TYPE* SPVM_CHECK_get_type(SPVM_COMPILER* compiler, SPVM_OP* op) {
     case SPVM_OP_C_ID_DUMP:
     case SPVM_OP_C_ID_EXCEPTION_VAR:
     case SPVM_OP_C_ID_ADDRESS:
-    case SPVM_OP_C_ID_EVAL_ERROR_NAME:
+    case SPVM_OP_C_ID_ERROR_NAME:
     {
       type = SPVM_TYPE_new_string_type(compiler);
       break;

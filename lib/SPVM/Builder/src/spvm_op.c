@@ -252,8 +252,8 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "ISWEAK_FIELD",
     "REFERENCE",
     "DEREFERENCE",
-    "EVAL_ERROR_ID",
-    "EVAL_ERROR_NAME",
+    "ERROR_ID",
+    "ERROR_NAME",
     "SEQUENCE",
     "DEFINED_OR",
     "TERNARY_OP",
@@ -2920,17 +2920,17 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
   }
   
   // $@ isa TYPE (TYPE is not string type)
-  int32_t check_eval_error_id = 0;
+  int32_t check_error_id = 0;
   if (op_is->id == SPVM_OP_C_ID_IS_TYPE || op_is->id == SPVM_OP_C_ID_ISA) {
     if (op_operand->id == SPVM_OP_C_ID_EXCEPTION_VAR) {
       SPVM_TYPE* type = op_type->uv.type;
       if (!(strcmp(type->basic_type->name, "string") == 0 && type->dimension == 0)) {
-        check_eval_error_id = 1;
+        check_error_id = 1;
       }
     }
   }
   
-  if (check_eval_error_id) {
+  if (check_error_id) {
     SPVM_OP* op_is_error = NULL;
     if (op_is->id == SPVM_OP_C_ID_IS_TYPE) {
       op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_IS_ERROR, op_is->file, op_is->line);
@@ -2942,9 +2942,9 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
       assert(0);
     }
     
-    SPVM_OP* op_eval_error_id = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_EVAL_ERROR_ID, op_is->file, op_is->line);
+    SPVM_OP* op_error_id = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_ID, op_is->file, op_is->line);
     
-    op_is_error = SPVM_OP_build_type_check(compiler, op_is_error, op_eval_error_id, op_type);
+    op_is_error = SPVM_OP_build_type_check(compiler, op_is_error, op_error_id, op_type);
     
     SPVM_OP* op_logical_and = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_LOGICAL_AND, op_is->file, op_is->line);
     op_is = SPVM_OP_build_logical_and(compiler, op_logical_and, op_operand, op_is_error);
@@ -3367,8 +3367,8 @@ SPVM_OP* SPVM_OP_build_die(SPVM_COMPILER* compiler, SPVM_OP* op_die, SPVM_OP* op
   
   if (!op_type) {
     if (op_operand->id == SPVM_OP_C_ID_EXCEPTION_VAR) {
-      SPVM_OP* op_eval_error_id = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_EVAL_ERROR_ID, op_die->file, op_die->line);
-      op_type = op_eval_error_id;
+      SPVM_OP* op_error_id = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_ID, op_die->file, op_die->line);
+      op_type = op_error_id;
     }
     else {
       op_type = SPVM_OP_new_op_unresolved_type(compiler, "Error", 0, 0, op_die->file, op_die->line);
