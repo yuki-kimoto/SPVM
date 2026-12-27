@@ -6,7 +6,7 @@
 %lex-param  { SPVM_COMPILER* compiler }
 
 // Expect exact shift/reduce conflicts to prevent regressions
-%expect 10
+%expect 11
 
 %{
   #include <stdio.h>
@@ -50,7 +50,7 @@
 %type <opval> var_decl var
 %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
 %type <opval> void_return_operator warn warn_level
-%type <opval> unary_operator array_dereference
+%type <opval> unary_operator array_dereference hash_dereference
 %type <opval> inc dec
 %type <opval> binary_operator arithmetic_operator bit_operator comparison_operator string_concatenation logical_operator defined_or ternary_operator
 %type <opval> assign
@@ -73,7 +73,7 @@
 %left <opval> SHIFT
 %left <opval> '+' '-' '.'
 %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
-%right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
+%right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
 %nonassoc <opval> INC DEC
 %left <opval> ARROW
 %nonassoc <opval> ')'
@@ -1212,6 +1212,7 @@ unary_operator
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
     }
   | array_dereference
+  | hash_dereference
   | ADDRESS operator
     {
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
@@ -1228,7 +1229,6 @@ unary_operator
 array_dereference
   : '@' operator
     {
-      // Dereference array operand
       SPVM_OP* array_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_DEREFERENCE, compiler->current_file, compiler->current_line);
       $$ = SPVM_OP_build_array_dereference(compiler, array_dereference, $2);
     }
@@ -1240,6 +1240,18 @@ array_dereference
   | SCALAR array_dereference
     {
       $$ = $2;
+    }
+
+hash_dereference
+  : '%' operator
+    {
+      SPVM_OP* hash_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_HASH_DEREFERENCE, compiler->current_file, compiler->current_line);
+      $$ = SPVM_OP_build_hash_dereference(compiler, hash_dereference, $2);
+    }
+  | '%' '{' operator '}'
+    {
+      SPVM_OP* hash_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_HASH_DEREFERENCE, compiler->current_file, compiler->current_line);
+      $$ = SPVM_OP_build_hash_dereference(compiler, hash_dereference, $3);
     }
 
 inc
