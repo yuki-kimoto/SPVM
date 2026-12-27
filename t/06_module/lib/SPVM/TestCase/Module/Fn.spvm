@@ -956,7 +956,7 @@ class TestCase::Module::Fn {
           return 0;
         }
         
-        unless (eval_error_id is_error Error::Unicode::InvalidUTF8) {
+        unless (error_id is_error Error::Unicode::InvalidUTF8) {
           return 0;
         }
       }

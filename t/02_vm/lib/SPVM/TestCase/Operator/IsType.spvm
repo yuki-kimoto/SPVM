@@ -271,7 +271,7 @@ class TestCase::Operator::IsType {
     {
       eval { die; }
       
-      unless (eval_error_id is_error Error) {
+      unless (error_id is_error Error) {
         return 0;
       }
     }

@@ -243,7 +243,7 @@ class TestCase::Module::Native::MethodCall {
       );
       eval { $instance_method_call->call($args, $error_id_ref); }
       
-      unless (eval_error_id isa_error Native::MethodCall::Error::ExceptionThrown) {
+      unless (error_id isa_error Native::MethodCall::Error::ExceptionThrown) {
         return 0;
       }
       

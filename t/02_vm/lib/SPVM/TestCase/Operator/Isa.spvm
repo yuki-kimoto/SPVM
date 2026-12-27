@@ -361,7 +361,7 @@ class TestCase::Operator::Isa {
     {
       eval { die; }
       
-      unless (eval_error_id isa_error Error) {
+      unless (error_id isa_error Error) {
         return 0;
       }
     }

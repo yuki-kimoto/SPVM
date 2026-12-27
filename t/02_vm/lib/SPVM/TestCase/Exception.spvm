@@ -231,7 +231,7 @@ class TestCase::Exception {
         diag;
         return 0;
       }
-      unless (eval_error_id == basic_type_id Error) {
+      unless (error_id == basic_type_id Error) {
         diag;
         return 0;
       }
@@ -249,12 +249,12 @@ class TestCase::Exception {
         diag;
         return 0;
       }
-      unless (eval_error_id == basic_type_id Error::System) {
+      unless (error_id == basic_type_id Error::System) {
         diag;
         return 0;
       }
       
-      unless (eval_error_name eq "Error::System") {
+      unless (error_name eq "Error::System") {
         diag;
         return 0;
       }
@@ -278,7 +278,7 @@ class TestCase::Exception {
         diag;
         return 0;
       }
-      unless (eval_error_id == basic_type_id Error::System) {
+      unless (error_id == basic_type_id Error::System) {
         diag;
         return 0;
       }
@@ -291,7 +291,7 @@ class TestCase::Exception {
         diag;
         return 0;
       }
-      unless (eval_error_id == 1) {
+      unless (error_id == 1) {
         diag;
         return 0;
       }
@@ -304,14 +304,14 @@ class TestCase::Exception {
         diag;
         return 0;
       }
-      unless (eval_error_id == -1) {
+      unless (error_id == -1) {
         diag;
         return 0;
       }
     }
     
     {
-      # Set 1 to eval_error_id
+      # Set 1 to error_id
       eval { die -1, "Foo"; }
       
       # 0 means do not throw an exception
@@ -324,14 +324,14 @@ class TestCase::Exception {
         return 0;
       }
       
-      unless (eval_error_id == -1) {
+      unless (error_id == -1) {
         diag;
         return 0;
       }
     }
     
     {
-      # Set 1 to eval_error_id
+      # Set 1 to error_id
       eval { die -1, "Foo"; }
       
       # 0 means do not throw an exception
@@ -344,7 +344,7 @@ class TestCase::Exception {
         }
       }
       
-      unless (eval_error_id == 0) {
+      unless (error_id == 0) {
         diag;
         return 0;
       }
