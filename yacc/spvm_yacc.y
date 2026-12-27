@@ -6,7 +6,7 @@
 %lex-param  { SPVM_COMPILER* compiler }
 
 // Expect exact shift/reduce conflicts to prevent regressions
-%expect 12
+%expect 10
 
 %{
   #include <stdio.h>
@@ -50,7 +50,7 @@
 %type <opval> var_decl var
 %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
 %type <opval> void_return_operator warn warn_level
-%type <opval> unary_operator array_length
+%type <opval> unary_operator array_dereference
 %type <opval> inc dec
 %type <opval> binary_operator arithmetic_operator bit_operator comparison_operator string_concatenation logical_operator defined_or ternary_operator
 %type <opval> assign
@@ -870,13 +870,9 @@ for_statement
     }
 
 foreach_statement
-  : FOR var_decl '(' '@' operator ')' block
+  : FOR var_decl '(' array_dereference ')' block
     {
-      $$ = SPVM_OP_build_foreach_statement(compiler, $1, $2, $5, $7);
-    }
-  | FOR var_decl '(' '@' '{' operator '}' ')' block
-    {
-      $$ = SPVM_OP_build_foreach_statement(compiler, $1, $2, $6, $9);
+      $$ = SPVM_OP_build_foreach_statement(compiler, $1, $2, $4, $6);
     }
 
 while_statement
@@ -1215,7 +1211,7 @@ unary_operator
     {
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
     }
-  | array_length
+  | array_dereference
   | ADDRESS operator
     {
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
@@ -1229,9 +1225,10 @@ unary_operator
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
     }
 
-array_length
+array_dereference
   : '@' operator
     {
+      // Dereference array operand
       SPVM_OP* array_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_DEREFERENCE, compiler->current_file, compiler->current_line);
       $$ = SPVM_OP_build_array_dereference(compiler, array_dereference, $2);
     }
@@ -1240,15 +1237,9 @@ array_length
       SPVM_OP* array_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_DEREFERENCE, compiler->current_file, compiler->current_line);
       $$ = SPVM_OP_build_array_dereference(compiler, array_dereference, $3);
     }
-  | SCALAR '@' operator
+  | SCALAR array_dereference
     {
-      SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, compiler->current_file, compiler->current_line);
-      $$ = SPVM_OP_build_array_length(compiler, op_array_length, $3);
-    }
-  | SCALAR '@' '{' operator '}'
-    {
-      SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, compiler->current_file, compiler->current_line);
-      $$ = SPVM_OP_build_array_length(compiler, op_array_length, $4);
+      $$ = $2;
     }
 
 inc

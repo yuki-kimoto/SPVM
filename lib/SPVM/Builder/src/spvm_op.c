@@ -2252,7 +2252,7 @@ SPVM_OP* SPVM_OP_build_for_statement(SPVM_COMPILER* compiler, SPVM_OP* op_for, S
   return op_loop;
 }
 
-SPVM_OP* SPVM_OP_build_foreach_statement(SPVM_COMPILER* compiler, SPVM_OP* op_for, SPVM_OP* op_var_element, SPVM_OP* op_array, SPVM_OP* op_block_statements) {
+SPVM_OP* SPVM_OP_build_foreach_statement(SPVM_COMPILER* compiler, SPVM_OP* op_for, SPVM_OP* op_var_element, SPVM_OP* op_array_dereference, SPVM_OP* op_block_statements) {
 
   /*
     {
@@ -2266,6 +2266,8 @@ SPVM_OP* SPVM_OP_build_foreach_statement(SPVM_COMPILER* compiler, SPVM_OP* op_fo
       }
     }
   */
+
+  SPVM_OP* op_array = op_array_dereference->first;
 
   SPVM_OP* op_var_init_name = SPVM_OP_new_op_name_tmp_var(compiler, op_for->file, op_for->line);
   SPVM_OP* op_var_init_orig = SPVM_OP_new_op_var(compiler, op_var_init_name);
@@ -2298,7 +2300,7 @@ SPVM_OP* SPVM_OP_build_foreach_statement(SPVM_COMPILER* compiler, SPVM_OP* op_fo
   // @$.array
   SPVM_OP* op_var_array_for_length = SPVM_OP_clone_op_var(compiler, op_var_array_orig);
   SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, op_for->file, op_for->line);
-  SPVM_OP_build_array_length(compiler, op_array_length, op_var_array_for_length);
+  op_array_length = SPVM_OP_build_array_length(compiler, op_array_length, op_var_array_for_length);
   
   // my $.array_length
   SPVM_OP* op_var_array_length_for_assign = SPVM_OP_clone_op_var(compiler, op_var_array_length_orig);
@@ -2446,9 +2448,14 @@ SPVM_OP* SPVM_OP_build_if_statement(SPVM_COMPILER* compiler, SPVM_OP* op_if, SPV
   return op_if;
 }
 
-SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_length, SPVM_OP* op_length) {
+SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_length, SPVM_OP* op_operand) {
+
+  if (op_operand->id == SPVM_OP_C_ID_ARRAY_DEREFERENCE) {
+    SPVM_OP* op_operand = op_operand->first;
+    op_operand = op_operand;
+  }
   
-  SPVM_OP_insert_child(compiler, op_array_length, op_array_length->last, op_length);
+  SPVM_OP_insert_child(compiler, op_array_length, op_array_length->last, op_operand);
   
   return op_array_length;
 }

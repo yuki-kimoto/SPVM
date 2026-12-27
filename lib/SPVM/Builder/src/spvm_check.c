@@ -2418,7 +2418,6 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               break;
             }
-            case SPVM_OP_C_ID_ARRAY_LENGTH:
             case SPVM_OP_C_ID_ARRAY_DEREFERENCE:
             {
               op_cur->id = SPVM_OP_C_ID_ARRAY_LENGTH;
@@ -2436,7 +2435,8 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               // First value must be an array
               if (!(is_array_type || has_countable_interface)) {
-                SPVM_COMPILER_error(compiler, "The right operand type of @ operator must be an array type or has Coutable interface.\n  at %s line %d", op_cur->file, op_cur->line);
+                spvm_warn("%s %d", operand_type->basic_type->name, operand_type->dimension);
+                SPVM_COMPILER_error(compiler, "The right operand type of @ operator must be an array type or has Countable interface.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               
