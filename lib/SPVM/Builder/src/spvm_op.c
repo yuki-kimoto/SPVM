@@ -252,6 +252,8 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "ISWEAK_FIELD",
     "REFERENCE",
     "DEREFERENCE",
+    "ARRAY_DEREFERENCE",
+    "HASH_DEREFERENCE",
     "ERROR_ID",
     "ERROR_NAME",
     "SEQUENCE",
