@@ -2300,7 +2300,7 @@ SPVM_OP* SPVM_OP_build_foreach_statement(SPVM_COMPILER* compiler, SPVM_OP* op_fo
   // @$.array
   SPVM_OP* op_var_array_for_length = SPVM_OP_clone_op_var(compiler, op_var_array_orig);
   SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, op_for->file, op_for->line);
-  op_array_length = SPVM_OP_build_array_length(compiler, op_array_length, op_var_array_for_length);
+  op_array_length = SPVM_OP_build_array_dereference(compiler, op_array_length, op_var_array_for_length);
   
   // my $.array_length
   SPVM_OP* op_var_array_length_for_assign = SPVM_OP_clone_op_var(compiler, op_var_array_length_orig);
@@ -2446,18 +2446,6 @@ SPVM_OP* SPVM_OP_build_if_statement(SPVM_COMPILER* compiler, SPVM_OP* op_if, SPV
   SPVM_OP_insert_child(compiler, op_if, op_if->last, op_block_false);
   
   return op_if;
-}
-
-SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_length, SPVM_OP* op_operand) {
-
-  if (op_operand->id == SPVM_OP_C_ID_ARRAY_DEREFERENCE) {
-    SPVM_OP* op_operand = op_operand->first;
-    op_operand = op_operand;
-  }
-  
-  SPVM_OP_insert_child(compiler, op_array_length, op_array_length->last, op_operand);
-  
-  return op_array_length;
 }
 
 SPVM_OP* SPVM_OP_build_array_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_array_dereference, SPVM_OP* op_operand) {

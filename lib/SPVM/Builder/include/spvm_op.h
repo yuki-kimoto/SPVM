@@ -420,8 +420,6 @@ SPVM_OP* SPVM_OP_build_loop_statement(SPVM_COMPILER* compiler, SPVM_OP* op_loop,
 
 SPVM_OP* SPVM_OP_build_if_statement(SPVM_COMPILER* compiler, SPVM_OP* op_if, SPVM_OP* op_operand, SPVM_OP* op_block, SPVM_OP* op_else_statement, int32_t no_scope);
 
-SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_length, SPVM_OP* op_operand);
-
 SPVM_OP* SPVM_OP_build_array_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_array_dereference, SPVM_OP* op_operand);
 
 SPVM_OP* SPVM_OP_build_hash_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_hash_dereference, SPVM_OP* op_operand);
