@@ -2418,7 +2418,11 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               break;
             }
-            case SPVM_OP_C_ID_ARRAY_LENGTH: {
+            case SPVM_OP_C_ID_ARRAY_LENGTH:
+            case SPVM_OP_C_ID_ARRAY_DEREFERENCE:
+            {
+              op_cur->id = SPVM_OP_C_ID_ARRAY_LENGTH;
+              
               SPVM_OP* op_first = op_cur->first;
               
               SPVM_TYPE* operand_type = SPVM_CHECK_get_type(compiler, op_cur->first);

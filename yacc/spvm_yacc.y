@@ -1232,13 +1232,13 @@ unary_operator
 array_length
   : '@' operator
     {
-      SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, compiler->current_file, compiler->current_line);
-      $$ = SPVM_OP_build_array_length(compiler, op_array_length, $2);
+      SPVM_OP* array_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_DEREFERENCE, compiler->current_file, compiler->current_line);
+      $$ = SPVM_OP_build_array_dereference(compiler, array_dereference, $2);
     }
   | '@' '{' operator '}'
     {
-      SPVM_OP* op_array_length = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_LENGTH, compiler->current_file, compiler->current_line);
-      $$ = SPVM_OP_build_array_length(compiler, op_array_length, $3);
+      SPVM_OP* array_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ARRAY_DEREFERENCE, compiler->current_file, compiler->current_line);
+      $$ = SPVM_OP_build_array_dereference(compiler, array_dereference, $3);
     }
   | SCALAR '@' operator
     {
