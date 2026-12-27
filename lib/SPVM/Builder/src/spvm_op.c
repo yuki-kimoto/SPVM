@@ -2453,6 +2453,20 @@ SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_l
   return op_array_length;
 }
 
+SPVM_OP* SPVM_OP_build_array_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_array_dereference, SPVM_OP* op_operand) {
+  
+  SPVM_OP_insert_child(compiler, op_array_dereference, op_array_dereference->last, op_operand);
+  
+  return op_array_dereference;
+}
+
+SPVM_OP* SPVM_OP_build_hash_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_hash_dereference, SPVM_OP* op_operand) {
+  
+  SPVM_OP_insert_child(compiler, op_hash_dereference, op_hash_dereference->last, op_operand);
+  
+  return op_hash_dereference;
+}
+
 SPVM_OP* SPVM_OP_build_string_length(SPVM_COMPILER* compiler, SPVM_OP* op_string_length, SPVM_OP* op_length) {
   
   SPVM_OP_insert_child(compiler, op_string_length, op_string_length->last, op_length);

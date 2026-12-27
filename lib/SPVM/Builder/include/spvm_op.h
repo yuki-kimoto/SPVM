@@ -422,6 +422,10 @@ SPVM_OP* SPVM_OP_build_if_statement(SPVM_COMPILER* compiler, SPVM_OP* op_if, SPV
 
 SPVM_OP* SPVM_OP_build_array_length(SPVM_COMPILER* compiler, SPVM_OP* op_array_length, SPVM_OP* op_operand);
 
+SPVM_OP* SPVM_OP_build_array_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_array_dereference, SPVM_OP* op_operand);
+
+SPVM_OP* SPVM_OP_build_hash_dereference(SPVM_COMPILER* compiler, SPVM_OP* op_hash_dereference, SPVM_OP* op_operand);
+
 SPVM_OP* SPVM_OP_build_malloc_object(SPVM_COMPILER* compiler, SPVM_OP* op_malloc, SPVM_OP* op_type);
 
 SPVM_OP* SPVM_OP_build_binary_op(SPVM_COMPILER* compiler, SPVM_OP* op_call_op, SPVM_OP* op_left_operand, SPVM_OP* op_right_operand);
