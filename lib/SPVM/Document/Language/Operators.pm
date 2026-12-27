@@ -3981,6 +3981,27 @@ Examples:
   # Set a break point for debugging
   break_point;
 
+=head2 keys Operator
+
+The C<keys> operator returns the keys of a hash referenced by a hash dereference.
+
+  keys %OPERAND
+  keys %{OPERAND}
+
+This operation is replaced with C<keys> method call.
+
+  OPERAND->keys
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<keys> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1, y => 2});
+  my $keys = keys %$hash;
+  my $keys_brace = keys %{$hash};
+
 =head1 Scope Operations
 
 See the doc of L<scope|SPVM::Document::Language::GarbageCollection/"Scope"> about scope operations.
