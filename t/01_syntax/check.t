@@ -1495,6 +1495,12 @@ use Test::More;
     my $source = 'class MyClass { method foo {} }';
     compile_not_ok($source);
   }
+  
+  {
+    # DESTROY is not defined by default
+    my $source = 'class MyClass { method foo : void () { my $obj = new MyClass; $obj->DESTROY; } }';
+    compile_not_ok($source);
+  }
 }
 
 # Multi-Numeric Type
