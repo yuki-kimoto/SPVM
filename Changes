@@ -1,8 +1,14 @@
 Version history for SPVM
 
-0.990211 2026-12-18
+0.990212 2026-12-27
+  [Changes]
+    - Dump weak object fields with `weak=>` in `SPVM_API_dump_recursive`.
+  [Tests]
+    - Add test verifying `DESTROY` is not defined by default.
+
+0.990211 2026-12-27
   [Incompatible Changes]
-    * Remove deprecated eval_error_id operator and eval_error_name operator in favor of error_id and error_name operators.
+    - Remove deprecated eval_error_id operator and eval_error_name operator in favor of error_id and error_name operators.
     
 0.990210 2026-12-18
   [New Features]
