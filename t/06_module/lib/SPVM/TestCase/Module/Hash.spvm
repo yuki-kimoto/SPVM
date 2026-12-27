@@ -454,6 +454,58 @@ class TestCase::Module::Hash {
       return 0;
     }
     
+    # Test keys %$hash syntax
+    {
+      my $keys = keys %$hash;
+      
+      unless (@$keys == 3) {
+        return 0;
+      }
+      
+      Sort->sort_string_asc($keys);
+      
+      unless ($keys->[0] == $key0) {
+        return 0;
+      }
+      
+      unless ($keys->[1] == $key1) {
+        return 0;
+      }
+      
+      unless ($keys->[2] eq $key2) {
+        return 0;
+      }
+      unless ($keys->[2] != $key2) {
+        return 0;
+      }
+    }
+    
+    # Test keys %{$hash} syntax
+    {
+      my $keys_brace = keys %{$hash};
+      
+      unless (@$keys_brace == 3) {
+        return 0;
+      }
+      
+      Sort->sort_string_asc($keys_brace);
+      
+      unless ($keys_brace->[0] == $key0) {
+        return 0;
+      }
+      
+      unless ($keys_brace->[1] == $key1) {
+        return 0;
+      }
+      
+      unless ($keys_brace->[2] eq $key2) {
+        return 0;
+      }
+      unless ($keys_brace->[2] != $key2) {
+        return 0;
+      }
+    }
+    
     return 1;
   }
   

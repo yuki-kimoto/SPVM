@@ -59,6 +59,9 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
   int32_t expect_field_name = compiler->expect_field_name;
   compiler->expect_field_name = 0;
   
+  int32_t expect_hash_dereference = compiler->expect_hash_dereference;
+  compiler->expect_hash_dereference = 0;
+  
   // Variable expansion state
   int32_t var_expansion_state = compiler->var_expansion_state;
   compiler->var_expansion_state = SPVM_TOKE_C_VAR_EXPANSION_STATE_NOT_STARTED;
@@ -314,20 +317,28 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
         }
       }
       case '%': {
-        compiler->ch_ptr++;
-        if (*compiler->ch_ptr == '=') {
+        if (expect_hash_dereference) {
           compiler->ch_ptr++;
-          SPVM_OP* op_special_assign = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_SPECIAL_ASSIGN);
-          op_special_assign->flag = SPVM_OP_C_FLAG_SPECIAL_ASSIGN_MODULO;
+          yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_DO_NOTHING);
           
-          yylvalp->opval = op_special_assign;
-          
-          return SPECIAL_ASSIGN;
+          return (int) (uint8_t) ch;
         }
         else {
-          SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_MODULO);
-          yylvalp->opval = op;
-          return MODULO;
+          compiler->ch_ptr++;
+          if (*compiler->ch_ptr == '=') {
+            compiler->ch_ptr++;
+            SPVM_OP* op_special_assign = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_SPECIAL_ASSIGN);
+            op_special_assign->flag = SPVM_OP_C_FLAG_SPECIAL_ASSIGN_MODULO;
+            
+            yylvalp->opval = op_special_assign;
+            
+            return SPECIAL_ASSIGN;
+          }
+          else {
+            SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_MODULO);
+            yylvalp->opval = op;
+            return MODULO;
+          }
         }
       }
       case '^': {
@@ -2366,6 +2377,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                 if (strcmp(symbol_name, "keys") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_KEYS);
                   keyword_token = KEYS;
+                  compiler->expect_hash_dereference = 1;
                 }
                 break;
               }

@@ -84,6 +84,8 @@ struct spvm_compiler {
   // Expect field name
   int8_t expect_field_name;
   
+  int8_t expect_hash_dereference;
+  
   // Before token is arrow
   int8_t before_token_is_arrow;
   
