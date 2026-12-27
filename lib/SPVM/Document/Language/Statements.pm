@@ -529,11 +529,11 @@ The following is an example of stack traces of an exception message.
 
 If I<OPERAND_MESSAGE> is not given or C<undef>, I<OPERAND_MESSAGE> is set to C<"Error">.
 
-I<ERROR_CLASS> is a class name, normally of L<Error|SPVM::Error> class, or its child class. If the exception thrown by the C<die> statement is catched, L<eval_error_id|SPVM::Document::Language::Operators/"eval_error_id Operator"> is set to the basic type ID of I<ERROR_CLASS>.
+I<ERROR_CLASS> is a class name, normally of L<Error|SPVM::Error> class, or its child class. If the exception thrown by the C<die> statement is catched, L<error_id|SPVM::Document::Language::Operators/"error_id Operator"> is set to the basic type ID of I<ERROR_CLASS>.
 
 The L<integer promotional conversion|SPVM::Document::Language::Operators/"Integer Promotional Conversion"> is performed on I<OPERAND_ERROR_ID>.
 
-I<OPERAND_ERROR_ID> is an integer value within int type. If it is given and the exception thrown by the C<die> statement is catched, L<eval_error_id|SPVM::Document::Language::Operators/"eval_error_id Operator"> is set to I<OPERAND_ERROR_ID>.
+I<OPERAND_ERROR_ID> is an integer value within int type. If it is given and the exception thrown by the C<die> statement is catched, L<error_id|SPVM::Document::Language::Operators/"error_id Operator"> is set to I<OPERAND_ERROR_ID>.
 
 See also L<Exception Handling|SPVM::Document::Language::ExceptionHandling> for exception handling using the C<die> statement.
 
@@ -543,9 +543,9 @@ If the operand is $@ and I<OPERAND_ERROR_ID> is not specified, a special interpr
 
 is replaced with
 
-  die eval_error_id, $@
+  die error_id, $@
   
-See also L<eval_error_id operator|SPVM::Document::Language::Operators/"eval_error_id Operator">.
+See also L<error_id operator|SPVM::Document::Language::Operators/"error_id Operator">.
 
 Comlication Errors:
 

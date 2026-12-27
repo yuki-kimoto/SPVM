@@ -3282,9 +3282,9 @@ If the left operand is $@ and the right type is not string type, a special inter
 
 is replaced with
 
-  $@ && eval_error_id isa_error TYPE_WITHOUT_STRING
+  $@ && error_id isa_error TYPE_WITHOUT_STRING
 
-See also L</"eval_error_id Operator"> and L</"isa_error Operator">.
+See also L</"error_id Operator"> and L</"isa_error Operator">.
 
 Compilation Errors:
 
@@ -3341,9 +3341,9 @@ If the left operand is $@ and the right type is not string type, a special inter
 
 is replaced with
 
-  $@ && eval_error_id is_error TYPE_WITHOUT_STRING
+  $@ && error_id is_error TYPE_WITHOUT_STRING
 
-See also L</"eval_error_id Operator"> and L</"is_error Operator">.
+See also L</"error_id Operator"> and L</"is_error Operator">.
 
 Compilation Errors:
 
@@ -3449,7 +3449,7 @@ Examples:
   
 =head2 isa_error Operator
 
-The C<isa_error> operator checks whether the type specified by a basic type ID can be assigned to a class type. This operator is normally used for error classes to check L</"eval_error_id Operator">.
+The C<isa_error> operator checks whether the type specified by a basic type ID can be assigned to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
 
   OPERAND isa_error TYPE
 
@@ -3469,17 +3469,17 @@ I<TYPE> must be a class type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  if (eval_error_id isa_error Error) {
+  if (error_id isa_error Error) {
     
   }
   
-  if (eval_error_id isa_error Error::System) {
+  if (error_id isa_error Error::System) {
     
   }
   
 =head2 is_error Operator
 
-The C<is_error> operator checks whether the type specified by a basic type ID is equal to a class type. This operator is normally used for error classes to check L</"eval_error_id Operator">.
+The C<is_error> operator checks whether the type specified by a basic type ID is equal to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
 
   OPERAND is_error TYPE
 
@@ -3499,11 +3499,11 @@ I<TYPE> must be a class type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  if (eval_error_id is_error Error) {
+  if (error_id is_error Error) {
     
   }
   
-  if (eval_error_id is_error Error::System) {
+  if (error_id is_error Error::System) {
     
   }
 
@@ -3523,7 +3523,7 @@ I<OPERAND> must be an object type. Otherwise, a compilation error occurs.
 
   type_name $@
 
-This is special case. Returns the return value of L</"eval_error_name"> operator.
+This is special case. Returns the return value of L</"error_name"> operator.
 
 Examples:
   
@@ -3665,18 +3665,6 @@ Examples:
   # 3 (The length of the fields of Complex_2d + 1)
   my $z : Complex_2d;
   &my_mulnum_method($z, 2);
-
-=head2 eval_error_id Operator
-
-B<DEPRECATED>
-
-Same as L</error_id> operator.
-
-=head2 eval_error_name Operator
-
-B<DEPRECATED>
-
-Same as L</error_name> operator.
 
 =head2 error_id Operator
 

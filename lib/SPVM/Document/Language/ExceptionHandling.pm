@@ -14,7 +14,7 @@ The L<die statement|SPVM::Document::Language::Statements/"die Statement"> throws
 
   die "This value is invalid.";
 
-A basic type ID can be given to die statement. This is set to C<eval_error_id> if an exception is thrown.
+A basic type ID can be given to die statement. This is set to C<error_id> if an exception is thrown.
 
   die basic_type_id Error::System, "This value is invalid.";
 
@@ -34,17 +34,17 @@ An eval block catches an exception.
 
 C<undef> is set to L<$@|/"Exception Variable"> at the beginning of each eval block.
 
-0 is set to C<eval_error_id> at the beginning of each eval block.
+0 is set to C<error_id> at the beginning of each eval block.
 
-If an exception is thrown, the message passed to die statement is set to L<$@|/"Exception Variable">, and the basic type ID passed to die statement is set to C<eval_error_id>.
+If an exception is thrown, the message passed to die statement is set to L<$@|/"Exception Variable">, and the basic type ID passed to die statement is set to C<error_id>.
 
   if ($@) {
     # Do something if an exception is thrwon
   }
   
-  # If you need to check eval_error_id, write the following code.
+  # If you need to check error_id, write the following code.
   if ($@) {
-    if (eval_error_id isa_error Error::System) {
+    if (error_id isa_error Error::System) {
       
     }
   }

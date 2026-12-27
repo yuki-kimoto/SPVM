@@ -807,12 +807,6 @@ These are tokens for L<grammer/"Grammer">.
     <td>EVAL_ERROR_NAME</td><td>error_name</td>
   </tr>
   <tr>
-    <td>EVAL_ERROR_ID</td><td>eval_error_id</td>
-  </tr>
-  <tr>
-    <td>EVAL_ERROR_NAME</td><td>eval_error_name</td>
-  </tr>
-  <tr>
     <td>EXTENDS</td><td>extends</td>
   </tr>
   <tr>
