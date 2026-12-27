@@ -55,7 +55,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   like(SPVM::TestCase::Operator::Dump->dump_object_reuse, qr/object_value\s*=>\s*REUSE_OBJECT/);
   like(SPVM::TestCase::Operator::Dump->dump_object_reuse, qr/REUSE_OBJECT\([^\)]*\)\s*,/);
 
-  like(SPVM::TestCase::Operator::Dump->dump_object_reuse_weaken, qr/object_value\s*=>\s*REUSE_OBJECT/);
+  like(SPVM::TestCase::Operator::Dump->dump_object_reuse_weaken, qr/object_value\s*weak=>\s*REUSE_OBJECT/);
   like(SPVM::TestCase::Operator::Dump->dump_object_reuse_weaken, qr/REUSE_OBJECT\([^\)]*\)\s*,/);
   
   {

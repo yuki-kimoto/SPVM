@@ -4337,8 +4337,8 @@ void SPVM_API_dump_recursive(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* obje
           }
           
           SPVM_STRING_BUFFER_add(string_buffer, field_name);
-          SPVM_STRING_BUFFER_add(string_buffer, " => ");
           if (field_type_dimension == 0 && field_basic_type_id >= SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE && field_basic_type_id <= SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE) {
+            SPVM_STRING_BUFFER_add(string_buffer, " => ");
             switch (field_basic_type_id) {
               case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE: {
                 int8_t field_value = *(int8_t*)(GET_DATA_ADDRESS(env, stack, object) + field_offset);
@@ -4381,9 +4381,16 @@ void SPVM_API_dump_recursive(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* obje
               }
             }
           }
-          else  {
-            SPVM_OBJECT* field_value = *(SPVM_OBJECT**)(GET_DATA_ADDRESS(env, stack, object) + field_offset);
-            field_value = SPVM_API_drop_tag_pointers(env, stack, field_value);
+          else {
+            SPVM_OBJECT** field_value_ref = (SPVM_OBJECT**)(GET_DATA_ADDRESS(env, stack, object) + field_offset);
+            int32_t isweak = SPVM_API_isweak(env, stack, field_value_ref);
+            if (isweak) {
+              SPVM_STRING_BUFFER_add(string_buffer, " weak=> ");
+            }
+            else {
+              SPVM_STRING_BUFFER_add(string_buffer, " => ");
+            }
+            SPVM_OBJECT* field_value = SPVM_API_drop_tag_pointers(env, stack, *field_value_ref);
             (*depth)++;
             SPVM_API_dump_recursive(env, stack, field_value, depth, string_buffer, address_symtable);
             (*depth)--;
