@@ -2362,6 +2362,13 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                 }
                 break;
               }
+              case 'k' : {
+                if (strcmp(symbol_name, "keys") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_KEYS);
+                  keyword_token = KEYS;
+                }
+                break;
+              }
               case 'l' : {
                 if (strcmp(symbol_name, "last") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_LAST);

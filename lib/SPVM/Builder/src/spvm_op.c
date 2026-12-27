@@ -268,6 +268,7 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "SET",
     "EXISTS",
     "DELETE",
+    "KEYS",
     "ELEMENT",
     "SET_LENGTH",
     "CAPACITY",

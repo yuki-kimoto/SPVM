@@ -186,9 +186,10 @@ extern int SPVM_yydebug;
     IS_OPTIONS = 396,
     CAPACITY = 397,
     CALLER = 398,
-    INC = 399,
-    DEC = 400,
-    ARROW = 401
+    KEYS = 399,
+    INC = 400,
+    DEC = 401,
+    ARROW = 402
   };
 #endif
 
