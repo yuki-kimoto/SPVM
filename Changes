@@ -1,5 +1,9 @@
 Version history for SPVM
 
+0.990211 2026-12-18
+  [Incompatible Changes]
+    * Remove deprecated eval_error_id operator and eval_error_name operator in favor of error_id and error_name operators.
+    
 0.990210 2026-12-18
   [New Features]
     - Add `error_id` and `error_name` operators.
