@@ -679,4 +679,6 @@ SPVM_OP* SPVM_OP_new_op_caller_info_type(SPVM_COMPILER* compiler, const char* fi
 
 SPVM_OP* SPVM_OP_build_break_point(SPVM_COMPILER* compiler, SPVM_OP* op_break_point);
 
+SPVM_OP* SPVM_OP_build_keys(SPVM_COMPILER* compiler, SPVM_OP* op_keys, SPVM_OP* op_hash_dereference);
+
 #endif

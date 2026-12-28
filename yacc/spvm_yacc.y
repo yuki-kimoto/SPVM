@@ -59,7 +59,7 @@
 %type <opval> call_method caller
 %type <opval> array_element_access field_access hash_value_access
 %type <opval> weaken_field unweaken_field isweak_field
-%type <opval> sequential copy_fields break_point
+%type <opval> sequential copy_fields break_point keys
 
 %left <opval> ',' FATCAMMA
 %right <opval> ASSIGN SPECIAL_ASSIGN
@@ -1102,6 +1102,7 @@ operator
   | sequential
   | exists
   | caller
+  | keys
 
 sequential
   : '(' operators ')'
@@ -1225,9 +1226,11 @@ unary_operator
     {
       $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
     }
-  | KEYS hash_dereference
+
+keys
+  : KEYS hash_dereference
     {
-      $$ = SPVM_OP_build_unary_op(compiler, $1, $2);
+      $$ = SPVM_OP_build_keys(compiler, $1, $2);
     }
 
 array_dereference

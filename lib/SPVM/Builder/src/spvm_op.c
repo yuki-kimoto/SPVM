@@ -4442,11 +4442,18 @@ SPVM_OP* SPVM_OP_build_caller(SPVM_COMPILER* compiler, SPVM_OP* op_caller, SPVM_
 }
 
 SPVM_OP* SPVM_OP_new_op_caller_info_type(SPVM_COMPILER* compiler, const char* file, int32_t line) {
-  // Create the CallerInfo type
   SPVM_TYPE* type = SPVM_TYPE_new_caller_info_type(compiler);
   
-  // Wrap the type into an OP node
   SPVM_OP* op_type = SPVM_OP_new_op_type(compiler, type->unresolved_basic_type_name, type->basic_type, type->dimension, type->flag, file, line);  
   
   return op_type;
+}
+
+SPVM_OP* SPVM_OP_build_keys(SPVM_COMPILER* compiler, SPVM_OP* op_keys, SPVM_OP* op_hash_dereference) {
+  
+  SPVM_OP* op_operand = op_hash_dereference->first;
+  
+  SPVM_OP_insert_child(compiler, op_keys, op_keys->last, op_operand);
+  
+  return op_keys;
 }

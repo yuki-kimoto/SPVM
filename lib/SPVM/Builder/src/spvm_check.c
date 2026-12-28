@@ -2647,9 +2647,7 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               break;
             }
             case SPVM_OP_C_ID_KEYS: {
-              SPVM_OP* op_hash_deref = op_cur->first;
-              
-              SPVM_OP* op_invocant = op_hash_deref->first;
+              SPVM_OP* op_invocant = op_cur->first;
               
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
               SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "keys", op_cur->file, op_cur->line);
