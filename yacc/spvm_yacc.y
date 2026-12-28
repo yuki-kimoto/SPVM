@@ -1257,6 +1257,10 @@ hash_dereference
       SPVM_OP* hash_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_HASH_DEREFERENCE, compiler->current_file, compiler->current_line);
       $$ = SPVM_OP_build_hash_dereference(compiler, hash_dereference, $3);
     }
+  | SCALAR hash_dereference
+    {
+      $$ = $2;
+    }
 
 inc
   : INC operator
