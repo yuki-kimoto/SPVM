@@ -2524,6 +2524,15 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   
                   keyword_token = ATTRIBUTE;
                 }
+                else if (strcmp(symbol_name, "push") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_PUSH);
+                  keyword_token = PUSH;
+                }
+                else if (strcmp(symbol_name, "pop") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_POP);
+                  keyword_token = POP;
+                }
+                
                 break;
               }
               case 'r' : {
@@ -2593,6 +2602,15 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   compiler->expect_hash_dereference = 1;
                   keyword_token = SCALAR;
                 }
+                else if (strcmp(symbol_name, "shift") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_SHIFT);
+                  keyword_token = SHIFT;
+                }
+                else if (strcmp(symbol_name, "splice") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_SPLICE);
+                  keyword_token = SPLICE;
+                }
+                
                 break;
               }
               case 't' : {
@@ -2623,6 +2641,11 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   yylvalp->opval = SPVM_OP_new_op_use(compiler, compiler->current_file, compiler->current_line);
                   keyword_token = USE;
                 }
+                else if (strcmp(symbol_name, "unshift") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_UNSHIFT);
+                  keyword_token = UNSHIFT;
+                }
+                
                 break;
               }
               case 'v' : {

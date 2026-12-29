@@ -31,6 +31,7 @@
 %token <opval> UNDEF VOID BYTE SHORT INT LONG FLOAT DOUBLE STRING OBJECT ELEMENT TRUE FALSE END_OF_FILE
 %token <opval> RW RO WO INIT END NEW OF BASIC_TYPE_ID EXTENDS SUPER SET_LENGTH SET_CAPACITY 
 %token <opval> RETURN WEAKEN DIE WARN WARN_LEVEL DIAG PRINT SAY STDERR OUTMOST_CLASS_NAME UNWEAKEN ENABLE_OPTIONS DISABLE_OPTIONS
+%token <opval> PUSH UNSHIFT SPLICE
 
 %type <opval> grammar
 %type <opval> field_name method_name class_name
@@ -60,6 +61,7 @@
 %type <opval> array_element_access field_access hash_value_access
 %type <opval> weaken_field unweaken_field isweak_field
 %type <opval> sequential copy_fields break_point keys
+%type <opval> push pop shift unshift splice
 
 %left <opval> ',' FATCAMMA
 %right <opval> ASSIGN SPECIAL_ASSIGN
@@ -73,7 +75,7 @@
 %left <opval> BIT_SHIFT
 %left <opval> '+' '-' '.'
 %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
-%right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS
+%right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS POP SHIFT
 %nonassoc <opval> INC DEC
 %left <opval> ARROW
 %nonassoc <opval> ')'
@@ -862,6 +864,8 @@ void_return_operator
       $$ = SPVM_OP_build_binary_op(compiler, $1, $3, $5);
     }
   | break_point
+  | push
+  | unshift
 
 for_statement
   : FOR '(' opt_operator ';' opt_operator ';' opt_operator ')' block
@@ -1103,6 +1107,9 @@ operator
   | exists
   | caller
   | keys
+  | pop
+  | shift
+  | splice
 
 sequential
   : '(' operators ')'
@@ -1724,4 +1731,62 @@ break_point
     {
       $$ = SPVM_OP_build_caller(compiler, $1, NULL);
     }
+
+push
+  : PUSH '(' array_dereference ',' operators ')'
+    {
+      $$ = NULL;
+    }
+  | PUSH array_dereference ',' operators
+    {
+      $$ = NULL;
+    }
+
+pop
+  : POP array_dereference
+    {
+      $$ = NULL;
+    }
+  | POP '(' array_dereference ')'
+    {
+      $$ = NULL;
+    }
+
+unshift
+  : UNSHIFT '(' array_dereference ',' operators ')'
+    {
+      $$ = NULL;
+    }
+  | UNSHIFT array_dereference ',' operators
+    {
+      $$ = NULL;
+    }
+
+shift
+  : SHIFT array_dereference
+    {
+      $$ = NULL;
+    }
+  | SHIFT '(' array_dereference ')'
+    {
+      $$ = NULL;
+    }
+
+splice
+  : SPLICE '(' array_dereference ',' operator ')'
+    {
+      // Build splice AST node with array and offset
+      $$ = NULL;
+    }
+  | SPLICE '(' array_dereference ',' operator ',' operator ')'
+    {
+      // Build splice AST node with array, offset, and length
+      $$ = NULL;
+    }
+  | SPLICE '(' array_dereference ',' operator ',' operator ',' operators ')'
+    {
+      // Build splice AST node with array, offset, length, and replacement list
+      $$ = NULL;
+    }
+
 %%
