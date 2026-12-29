@@ -2674,35 +2674,22 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
             }
             case SPVM_OP_C_ID_PUSH: {
               SPVM_OP* op_invocant = op_cur->first;
-              SPVM_OP* op_arg = op_invocant->sibparent;
+              SPVM_OP* op_operand = op_cur->last;
               
               SPVM_OP_cut_op(compiler, op_invocant);
+              SPVM_OP_cut_op(compiler, op_operand);
               
               SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
-              if (op_arg) {
-                SPVM_OP_cut_op(compiler, op_arg);
-                if (op_arg->id == SPVM_OP_C_ID_LIST) {
-                  SPVM_OP* child = op_arg->first;
-                  while (child) {
-                    SPVM_OP* next = child->sibparent;
-                    SPVM_OP_cut_op(compiler, child);
-                    SPVM_OP_insert_child(compiler, op_args, op_args->last, child);
-                    child = next;
-                  }
-                }
-                else {
-                  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_arg);
-                }
-              }
+              SPVM_OP_insert_child(compiler, op_args, op_args->last, op_operand);
               
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
               SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "push", op_cur->file, op_cur->line);
               
               SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
-              
-              SPVM_OP* op_push = SPVM_OP_cut_op(compiler, op_cur);
-              SPVM_OP_replace_op(compiler, op_push, op_call_method);
-              
+
+              SPVM_OP* op_stab = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_stab, op_call_method);
+
               op_cur = op_call_method;
               retry_ast = 1;
               break;
