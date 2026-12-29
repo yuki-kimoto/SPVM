@@ -2674,14 +2674,25 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
             }
             case SPVM_OP_C_ID_PUSH: {
               SPVM_OP* op_invocant = op_cur->first;
-              SPVM_OP* op_args = op_invocant->sibparent;
+              SPVM_OP* op_arg = op_invocant->sibparent;
               
               SPVM_OP_cut_op(compiler, op_invocant);
-              if (op_args) {
-                SPVM_OP_cut_op(compiler, op_args);
-              }
-              else {
-                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              
+              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              if (op_arg) {
+                SPVM_OP_cut_op(compiler, op_arg);
+                if (op_arg->id == SPVM_OP_C_ID_LIST) {
+                  SPVM_OP* child = op_arg->first;
+                  while (child) {
+                    SPVM_OP* next = child->sibparent;
+                    SPVM_OP_cut_op(compiler, child);
+                    SPVM_OP_insert_child(compiler, op_args, op_args->last, child);
+                    child = next;
+                  }
+                }
+                else {
+                  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_arg);
+                }
               }
               
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
@@ -2716,14 +2727,25 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
             }
             case SPVM_OP_C_ID_UNSHIFT: {
               SPVM_OP* op_invocant = op_cur->first;
-              SPVM_OP* op_args = op_invocant->sibparent;
+              SPVM_OP* op_arg = op_invocant->sibparent;
               
               SPVM_OP_cut_op(compiler, op_invocant);
-              if (op_args) {
-                SPVM_OP_cut_op(compiler, op_args);
-              }
-              else {
-                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              
+              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              if (op_arg) {
+                SPVM_OP_cut_op(compiler, op_arg);
+                if (op_arg->id == SPVM_OP_C_ID_LIST) {
+                  SPVM_OP* child = op_arg->first;
+                  while (child) {
+                    SPVM_OP* next = child->sibparent;
+                    SPVM_OP_cut_op(compiler, child);
+                    SPVM_OP_insert_child(compiler, op_args, op_args->last, child);
+                    child = next;
+                  }
+                }
+                else {
+                  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_arg);
+                }
               }
               
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
@@ -2758,14 +2780,36 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
             }
             case SPVM_OP_C_ID_SPLICE: {
               SPVM_OP* op_invocant = op_cur->first;
-              SPVM_OP* op_args = op_invocant->sibparent;
+              SPVM_OP* op_arg = op_invocant->sibparent;
               
               SPVM_OP_cut_op(compiler, op_invocant);
-              if (op_args) {
-                SPVM_OP_cut_op(compiler, op_args);
-              }
-              else {
-                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              
+              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              if (op_arg) {
+                SPVM_OP_cut_op(compiler, op_arg);
+                if (op_arg->id == SPVM_OP_C_ID_LIST) {
+                  SPVM_OP* child = op_arg->first;
+                  while (child) {
+                    SPVM_OP* next = child->sibparent;
+                    SPVM_OP_cut_op(compiler, child);
+                    if (child->id == SPVM_OP_C_ID_LIST) {
+                      SPVM_OP* grand = child->first;
+                      while (grand) {
+                        SPVM_OP* gnext = grand->sibparent;
+                        SPVM_OP_cut_op(compiler, grand);
+                        SPVM_OP_insert_child(compiler, op_args, op_args->last, grand);
+                        grand = gnext;
+                      }
+                    }
+                    else {
+                      SPVM_OP_insert_child(compiler, op_args, op_args->last, child);
+                    }
+                    child = next;
+                  }
+                }
+                else {
+                  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_arg);
+                }
               }
               
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);

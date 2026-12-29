@@ -690,14 +690,15 @@ SPVM_OP* SPVM_OP_build_break_point(SPVM_COMPILER* compiler, SPVM_OP* op_break_po
 
 SPVM_OP* SPVM_OP_build_keys(SPVM_COMPILER* compiler, SPVM_OP* op_keys, SPVM_OP* op_hash_dereference);
 
-SPVM_OP* SPVM_OP_build_push(SPVM_COMPILER* compiler, SPVM_OP* op_push, SPVM_OP* op_array_dereference, SPVM_OP* op_args);
+SPVM_OP* SPVM_OP_build_push(SPVM_COMPILER* compiler, SPVM_OP* op_push, SPVM_OP* op_array_dereference, SPVM_OP* op_operand);
 
 SPVM_OP* SPVM_OP_build_pop(SPVM_COMPILER* compiler, SPVM_OP* op_pop, SPVM_OP* op_array_dereference);
 
-SPVM_OP* SPVM_OP_build_unshift(SPVM_COMPILER* compiler, SPVM_OP* op_unshift, SPVM_OP* op_array_dereference, SPVM_OP* op_args);
+SPVM_OP* SPVM_OP_build_unshift(SPVM_COMPILER* compiler, SPVM_OP* op_unshift, SPVM_OP* op_array_dereference, SPVM_OP* op_operand);
 
 SPVM_OP* SPVM_OP_build_shift(SPVM_COMPILER* compiler, SPVM_OP* op_shift, SPVM_OP* op_array_dereference);
 
-SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_OP* op_array_dereference, SPVM_OP* op_offset, SPVM_OP* op_length, SPVM_OP* op_list);
+SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_OP* op_array_dereference, SPVM_OP* op_offset, SPVM_OP* op_length, SPVM_OP* op_replace);
+
 
 #endif

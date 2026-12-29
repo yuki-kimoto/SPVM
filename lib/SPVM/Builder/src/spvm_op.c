@@ -4463,12 +4463,12 @@ SPVM_OP* SPVM_OP_build_keys(SPVM_COMPILER* compiler, SPVM_OP* op_keys, SPVM_OP* 
   return op_keys;
 }
 
-SPVM_OP* SPVM_OP_build_push(SPVM_COMPILER* compiler, SPVM_OP* op_push, SPVM_OP* op_array_dereference, SPVM_OP* op_args) {
+SPVM_OP* SPVM_OP_build_push(SPVM_COMPILER* compiler, SPVM_OP* op_push, SPVM_OP* op_array_dereference, SPVM_OP* op_operand) {
   
   SPVM_OP* op_array = op_array_dereference->first;
   SPVM_OP_insert_child(compiler, op_push, op_push->last, op_array);
   
-  SPVM_OP_insert_child(compiler, op_push, op_push->last, op_args);
+  SPVM_OP_insert_child(compiler, op_push, op_push->last, op_operand);
   
   return op_push;
 }
@@ -4481,12 +4481,12 @@ SPVM_OP* SPVM_OP_build_pop(SPVM_COMPILER* compiler, SPVM_OP* op_pop, SPVM_OP* op
   return op_pop;
 }
 
-SPVM_OP* SPVM_OP_build_unshift(SPVM_COMPILER* compiler, SPVM_OP* op_unshift, SPVM_OP* op_array_dereference, SPVM_OP* op_args) {
+SPVM_OP* SPVM_OP_build_unshift(SPVM_COMPILER* compiler, SPVM_OP* op_unshift, SPVM_OP* op_array_dereference, SPVM_OP* op_operand) {
   
   SPVM_OP* op_array = op_array_dereference->first;
   SPVM_OP_insert_child(compiler, op_unshift, op_unshift->last, op_array);
   
-  SPVM_OP_insert_child(compiler, op_unshift, op_unshift->last, op_args);
+  SPVM_OP_insert_child(compiler, op_unshift, op_unshift->last, op_operand);
   
   return op_unshift;
 }
@@ -4499,22 +4499,23 @@ SPVM_OP* SPVM_OP_build_shift(SPVM_COMPILER* compiler, SPVM_OP* op_shift, SPVM_OP
   return op_shift;
 }
 
-SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_OP* op_array_dereference, SPVM_OP* op_offset, SPVM_OP* op_length, SPVM_OP* op_list) {
+SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_OP* op_array_dereference, SPVM_OP* op_offset, SPVM_OP* op_length, SPVM_OP* op_replace) {
   
   SPVM_OP* op_array = op_array_dereference->first;
   SPVM_OP_insert_child(compiler, op_splice, op_splice->last, op_array);
   
-  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_splice->file, op_splice->line);
-  if (op_offset) {
-    SPVM_OP_insert_child(compiler, op_args, op_args->last, op_offset);
-  }
+  SPVM_OP* op_list = SPVM_OP_new_op_list(compiler, op_splice->file, op_splice->line);
+  
+  SPVM_OP_insert_child(compiler, op_list, op_list->last, op_offset);
+  
   if (op_length) {
-    SPVM_OP_insert_child(compiler, op_args, op_args->last, op_length);
+    SPVM_OP_insert_child(compiler, op_list, op_list->last, op_length);
   }
-  if (op_list) {
-    SPVM_OP_insert_child(compiler, op_args, op_args->last, op_list);
+  if (op_replace) {
+    SPVM_OP_insert_child(compiler, op_list, op_list->last, op_replace);
   }
-  SPVM_OP_insert_child(compiler, op_splice, op_splice->last, op_args);
+  SPVM_OP_insert_child(compiler, op_splice, op_splice->last, op_list);
   
   return op_splice;
 }
+
