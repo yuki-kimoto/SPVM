@@ -2672,6 +2672,114 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               retry_ast = 1;
               break;
             }
+            case SPVM_OP_C_ID_PUSH: {
+              SPVM_OP* op_invocant = op_cur->first;
+              SPVM_OP* op_args = op_invocant->sibparent;
+              
+              SPVM_OP_cut_op(compiler, op_invocant);
+              if (op_args) {
+                SPVM_OP_cut_op(compiler, op_args);
+              }
+              else {
+                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              }
+              
+              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "push", op_cur->file, op_cur->line);
+              
+              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+              
+              SPVM_OP* op_push = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_push, op_call_method);
+              
+              op_cur = op_call_method;
+              retry_ast = 1;
+              break;
+            }
+            case SPVM_OP_C_ID_POP: {
+              SPVM_OP* op_invocant = op_cur->first;
+              
+              SPVM_OP_cut_op(compiler, op_invocant);
+              
+              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "pop", op_cur->file, op_cur->line);
+              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              
+              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+              
+              SPVM_OP* op_pop = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_pop, op_call_method);
+              
+              op_cur = op_call_method;
+              retry_ast = 1;
+              break;
+            }
+            case SPVM_OP_C_ID_UNSHIFT: {
+              SPVM_OP* op_invocant = op_cur->first;
+              SPVM_OP* op_args = op_invocant->sibparent;
+              
+              SPVM_OP_cut_op(compiler, op_invocant);
+              if (op_args) {
+                SPVM_OP_cut_op(compiler, op_args);
+              }
+              else {
+                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              }
+              
+              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "unshift", op_cur->file, op_cur->line);
+              
+              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+              
+              SPVM_OP* op_unshift = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_unshift, op_call_method);
+              
+              op_cur = op_call_method;
+              retry_ast = 1;
+              break;
+            }
+            case SPVM_OP_C_ID_SHIFT: {
+              SPVM_OP* op_invocant = op_cur->first;
+              
+              SPVM_OP_cut_op(compiler, op_invocant);
+              
+              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "shift", op_cur->file, op_cur->line);
+              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              
+              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+              
+              SPVM_OP* op_shift = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_shift, op_call_method);
+              
+              op_cur = op_call_method;
+              retry_ast = 1;
+              break;
+            }
+            case SPVM_OP_C_ID_SPLICE: {
+              SPVM_OP* op_invocant = op_cur->first;
+              SPVM_OP* op_args = op_invocant->sibparent;
+              
+              SPVM_OP_cut_op(compiler, op_invocant);
+              if (op_args) {
+                SPVM_OP_cut_op(compiler, op_args);
+              }
+              else {
+                op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
+              }
+              
+              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "splice", op_cur->file, op_cur->line);
+              
+              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+              
+              SPVM_OP* op_splice = SPVM_OP_cut_op(compiler, op_cur);
+              SPVM_OP_replace_op(compiler, op_splice, op_call_method);
+              
+              op_cur = op_call_method;
+              retry_ast = 1;
+              break;
+            }
             case SPVM_OP_C_ID_RETURN: {
               
               SPVM_OP* op_operand = op_cur->first;
