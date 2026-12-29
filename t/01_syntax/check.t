@@ -492,6 +492,14 @@ use Test::More;
   }
 }
 
+# Hash dereference
+{
+  {
+    my $source = 'class MyClass { static method main : void () { my $hash = 1; %$hash; } }';
+    compile_not_ok($source, 'Unexpected token "%"');
+  }
+}
+
 # ++,-- Increment, Decrement
 {
   {

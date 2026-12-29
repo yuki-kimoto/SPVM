@@ -2460,30 +2460,8 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               break;
             }
             case SPVM_OP_C_ID_HASH_DEREFERENCE: {
-              SPVM_OP* op_invocant = op_cur->first;
-              
-              SPVM_TYPE* invocant_type = SPVM_CHECK_get_type(compiler, op_invocant);
-              if (!(SPVM_TYPE_is_class_type(compiler, invocant_type->basic_type->id, invocant_type->dimension, invocant_type->flag)
-                || SPVM_TYPE_is_interface_type(compiler, invocant_type->basic_type->id, invocant_type->dimension, invocant_type->flag)))
-              {
-                SPVM_COMPILER_error(compiler, "The operand type of %% operator must be a class type or an interface type.\n  at %s line %d", op_cur->file, op_cur->line);
-                return;
-              }
-              
-              SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
-              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "keys_length", op_cur->file, op_cur->line);
-              SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
-              
-              SPVM_OP_cut_op(compiler, op_invocant);
-              
-              SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
-              
-              SPVM_OP* op_stab = SPVM_OP_cut_op(compiler, op_cur);
-              SPVM_OP_replace_op(compiler, op_stab, op_call_method);
-              
-              op_cur = op_call_method;
-              retry_ast = 1;
-              break;
+              assert(0);
+              return;
             }
             case SPVM_OP_C_ID_STRING_LENGTH: {
               SPVM_TYPE* operand_type = SPVM_CHECK_get_type(compiler, op_cur->first);
@@ -2675,8 +2653,12 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
             case SPVM_OP_C_ID_KEYS: {
               SPVM_OP* op_invocant = op_cur->first;
               
+              const char* method_name = (op_cur->flag & SPVM_OP_C_FLAG_KEYS_SCALAR_EVALUATION)
+                ? "keys_length"
+                : "keys";
+              
               SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_cur->file, op_cur->line);
-              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "keys", op_cur->file, op_cur->line);
+              SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, method_name, op_cur->file, op_cur->line);
               SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_cur->file, op_cur->line);
               
               SPVM_OP_cut_op(compiler, op_invocant);

@@ -1232,6 +1232,11 @@ keys
     {
       $$ = SPVM_OP_build_keys(compiler, $1, $2);
     }
+  | SCALAR keys
+    {
+      $2->flag |= SPVM_OP_C_FLAG_KEYS_SCALAR_EVALUATION;
+      $$ = $2;
+    }
 
 array_dereference
   : '@' operator
@@ -1246,6 +1251,7 @@ array_dereference
     }
   | SCALAR array_dereference
     {
+      $2->flag |= SPVM_OP_C_FLAG_KEYS_SCALAR_EVALUATION;
       $$ = $2;
     }
 
@@ -1259,10 +1265,6 @@ hash_dereference
     {
       SPVM_OP* hash_dereference = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_HASH_DEREFERENCE, compiler->current_file, compiler->current_line);
       $$ = SPVM_OP_build_hash_dereference(compiler, hash_dereference, $3);
-    }
-  | SCALAR hash_dereference
-    {
-      $$ = $2;
     }
 
 inc

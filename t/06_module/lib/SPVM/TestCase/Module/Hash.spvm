@@ -1106,9 +1106,9 @@ class TestCase::Module::Hash {
         return 0;
       }
       
-      # Test %$hash syntax
+      # Test scalar keys %$hash syntax
       {
-        my $keys_length = scalar %$hash;
+        my $keys_length = scalar keys %$hash;
         
         unless ($keys_length == 0) {
           return 0;
@@ -1123,18 +1123,18 @@ class TestCase::Module::Hash {
         return 0;
       }
       
-      # Test %$hash syntax
+      # Test scalar keys %$hash syntax
       {
-        my $keys_length = scalar %$hash;
+        my $keys_length = scalar keys %$hash;
         
         unless ($keys_length == 3) {
           return 0;
         }
       }
       
-      # Test %{$hash} syntax
+      # Test scalar keys %{$hash} syntax
       {
-        my $keys_length = scalar %{$hash};
+        my $keys_length = scalar keys %{$hash};
         
         unless ($keys_length == 3) {
           return 0;
