@@ -53,6 +53,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %type <opval> array_element_access field_access hash_value_access
   %type <opval> weaken_field unweaken_field isweak_field
   %type <opval> sequential copy_fields break_point
+  
   %left <opval> ',' FATCAMMA
   %right <opval> ASSIGN SPECIAL_ASSIGN
   %right <oval> '?' ':'
@@ -62,7 +63,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
   %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
-  %left <opval> SHIFT
+  %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
   %right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
@@ -538,7 +539,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     : operator BIT_XOR operator
     | operator BIT_AND operator
     | operator BIT_OR operator
-    | operator SHIFT operator
+    | operator BIT_SHIFT operator
 
   comparison_operator
     : operator NUMEQ operator
@@ -996,7 +997,7 @@ These are tokens for L<grammer/"Grammer">.
     <td>SET_LENGTH</td><td>set_length</td>
   </tr>
   <tr>
-    <td>SHIFT</td><td>&lt;&lt;<br>&gt;&gt;<br>&gt;&gt;&gt;</td>
+    <td>BIT_SHIFT</td><td>&lt;&lt;<br>&gt;&gt;<br>&gt;&gt;&gt;</td>
   </tr>
   <tr>
     <td>SHORT</td><td>short</td>
@@ -1095,15 +1096,16 @@ The bottom is the highest precidence and the top is the lowest precidence.
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
   %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
-  %left <opval> SHIFT
+  %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
-  %right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY COPY
+  %right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
   %nonassoc <opval> INC DEC
   %left <opval> ARROW
   %nonassoc <opval> ')'
   %left <opval> '('
   %left <opval> '[' '{'
+
 
 The operator precidence can be increased using C<()>.
 

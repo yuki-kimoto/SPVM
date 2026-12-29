@@ -810,7 +810,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
           else {
             SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_LEFT_SHIFT);
             yylvalp->opval = op;
-            return SHIFT;
+            return BIT_SHIFT;
           }
         }
         // <=
@@ -861,7 +861,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
             else {
               SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_RIGHT_LOGICAL_SHIFT);
               yylvalp->opval = op;
-              return SHIFT;
+              return BIT_SHIFT;
             }
           }
           else {
@@ -879,7 +879,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
             else {
               SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_RIGHT_ARITHMETIC_SHIFT);
               yylvalp->opval = op;
-              return SHIFT;
+              return BIT_SHIFT;
             }
           }
         }

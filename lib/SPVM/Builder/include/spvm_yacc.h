@@ -158,7 +158,7 @@ extern int SPVM_yydebug;
     NUMERIC_CMP = 368,
     STRING_CMP = 369,
     CAN = 370,
-    SHIFT = 371,
+    BIT_SHIFT = 371,
     DIVIDE = 372,
     DIVIDE_UNSIGNED_INT = 373,
     DIVIDE_UNSIGNED_LONG = 374,

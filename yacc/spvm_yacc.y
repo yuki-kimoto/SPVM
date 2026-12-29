@@ -70,7 +70,7 @@
 %left <opval> BIT_AND
 %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
 %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
-%left <opval> SHIFT
+%left <opval> BIT_SHIFT
 %left <opval> '+' '-' '.'
 %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
 %right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS
@@ -1360,7 +1360,7 @@ bit_operator
     {
       $$ = SPVM_OP_build_binary_op(compiler, $2, $1, $3);
     }
-  | operator SHIFT operator
+  | operator BIT_SHIFT operator
     {
       $$ = SPVM_OP_build_binary_op(compiler, $2, $1, $3);
     }
