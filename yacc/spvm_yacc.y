@@ -1735,58 +1735,55 @@ break_point
 push
   : PUSH '(' array_dereference ',' operators ')'
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_push(compiler, $1, $3, $5);
     }
   | PUSH array_dereference ',' operators
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_push(compiler, $1, $2, $4);
     }
 
 pop
   : POP array_dereference
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_pop(compiler, $1, $2);
     }
   | POP '(' array_dereference ')'
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_pop(compiler, $1, $3);
     }
 
 unshift
   : UNSHIFT '(' array_dereference ',' operators ')'
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_unshift(compiler, $1, $3, $5);
     }
   | UNSHIFT array_dereference ',' operators
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_unshift(compiler, $1, $2, $4);
     }
 
 shift
   : SHIFT array_dereference
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_shift(compiler, $1, $2);
     }
   | SHIFT '(' array_dereference ')'
     {
-      $$ = NULL;
+      $$ = SPVM_OP_build_shift(compiler, $1, $3);
     }
 
 splice
   : SPLICE '(' array_dereference ',' operator ')'
     {
-      // Build splice AST node with array and offset
-      $$ = NULL;
+      $$ = SPVM_OP_build_splice(compiler, $1, $3, $5, NULL, NULL);
     }
   | SPLICE '(' array_dereference ',' operator ',' operator ')'
     {
-      // Build splice AST node with array, offset, and length
-      $$ = NULL;
+      $$ = SPVM_OP_build_splice(compiler, $1, $3, $5, $7, NULL);
     }
   | SPLICE '(' array_dereference ',' operator ',' operator ',' operators ')'
     {
-      // Build splice AST node with array, offset, length, and replacement list
-      $$ = NULL;
+      $$ = SPVM_OP_build_splice(compiler, $1, $3, $5, $7, $9);
     }
 
 %%

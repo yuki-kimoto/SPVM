@@ -631,7 +631,7 @@ static const yytype_uint16 yyrline[] =
     1602,  1607,  1614,  1619,  1624,  1629,  1636,  1641,  1646,  1651,
     1658,  1666,  1674,  1682,  1686,  1692,  1698,  1704,  1712,  1720,
     1724,  1730,  1736,  1740,  1746,  1750,  1756,  1760,  1766,  1770,
-    1776,  1781,  1786
+    1776,  1780,  1784
 };
 #endif
 
@@ -5622,7 +5622,7 @@ yyreduce:
   case 362:
 #line 1737 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_push(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
 #line 5628 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5630,7 +5630,7 @@ yyreduce:
   case 363:
 #line 1741 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_push(compiler, (yyvsp[-3].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
 #line 5636 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5638,7 +5638,7 @@ yyreduce:
   case 364:
 #line 1747 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_pop(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5644 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5646,7 +5646,7 @@ yyreduce:
   case 365:
 #line 1751 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_pop(compiler, (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
 #line 5652 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5654,7 +5654,7 @@ yyreduce:
   case 366:
 #line 1757 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_unshift(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
 #line 5660 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5662,7 +5662,7 @@ yyreduce:
   case 367:
 #line 1761 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_unshift(compiler, (yyvsp[-3].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
 #line 5668 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5670,7 +5670,7 @@ yyreduce:
   case 368:
 #line 1767 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_shift(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5676 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5678,7 +5678,7 @@ yyreduce:
   case 369:
 #line 1771 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_shift(compiler, (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
 #line 5684 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5686,32 +5686,29 @@ yyreduce:
   case 370:
 #line 1777 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      // Build splice AST node with array and offset
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval), NULL, NULL);
     }
-#line 5693 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
+#line 5692 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
 
   case 371:
-#line 1782 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1781 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      // Build splice AST node with array, offset, and length
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-7].opval), (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval), NULL);
     }
-#line 5702 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
+#line 5700 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
 
   case 372:
-#line 1787 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1785 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      // Build splice AST node with array, offset, length, and replacement list
-      (yyval.opval) = NULL;
+      (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-9].opval), (yyvsp[-7].opval), (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
-#line 5711 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
+#line 5708 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
 
 
-#line 5715 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
+#line 5712 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
       default: break;
     }
   /* User semantic actions sometimes alter yychar, and that requires
@@ -5939,5 +5936,5 @@ yyreturn:
 #endif
   return yyresult;
 }
-#line 1792 "yacc/spvm_yacc.y" /* yacc.c:1906  */
+#line 1789 "yacc/spvm_yacc.y" /* yacc.c:1906  */
 
