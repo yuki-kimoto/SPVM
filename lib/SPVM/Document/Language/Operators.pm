@@ -824,20 +824,20 @@ Examples:
     # not ok
   }
 
-=head2 Array Length Operator
+=head2 Array Dereference
 
-The array length operator C<@> gets the length of an array.
+The array dereference operator C<@> dereferences an array.
   
   @OPERAND
   @{OPERAND}
 
-This operator returns the length the array I<OPERAND>.
+If I<OPERAND> is an array type, this operator returns the length of the array I<OPERAND>.
 
-The return type is int type.
-
-If I<OPERAND> is a class type or an interface type, this operation is replaced with C<length> method call of L<Countable|SPVM::Countable> interface.
+If I<OPERAND> is a class type or an interface type, this operation is replaced with the C<length> method call of the L<Countable|SPVM::Countable> interface.
 
   OPERAND->length
+
+The return type is C<int> type.
 
 Exceptions:
 
@@ -845,13 +845,46 @@ I<OPERAND> must be defined. Otherwise, an exception is thrown.
 
 Compilation Errors:
 
-The type of I<OPERAND> must be an array type or a class with L<Countable|SPVM::Countable> interface. Otherwise, a compilation error occurs.
+The type of I<OPERAND> must be an array type or a class with the L<Countable|SPVM::Countable> interface. Otherwise, a compilation error occurs.
 
 Examples:
   
-  # Examples of the array length operator
+  # Get the length of an array
   my $nums = new int[10];
   my $length = @$nums;
+
+=head2 Hash Dereference
+
+The hash dereference operator C<%> dereferences a hash.
+  
+  %OPERAND
+  %{OPERAND}
+
+This operation is replaced with the C<keys_length> method call.
+
+  OPERAND->keys_length
+
+This returns the number of keys in the hash I<OPERAND>.
+
+The return type is C<int> type.
+
+Exceptions:
+
+I<OPERAND> must be defined. Otherwise, an exception is thrown.
+
+Compilation Errors:
+
+The type of I<OPERAND> must be a class type or an interface type. Otherwise, a compilation error occurs.
+
+Note:
+
+Writing C<%$hash> directly in an expression such as C<my $keys_length = %$hash;> causes a compilation error due to precedence/syntax conflicts with the remainder operator C<%>. Use C<scalar %$hash> instead.
+
+Examples:
+  
+  # Get the number of keys in a hash
+  my $hash = Hash->new({a => 1, b => 2});
+  my $keys_length = scalar %$hash;
 
 =head2 scalar Operator
 
@@ -859,21 +892,24 @@ The C<scalar> operator returns its operand.
 
   scalar OPERAND
 
-This operator returns the operand I<OPERAND>. I<OPERAND> must be L<array length operator|/"Array Length Operator">.
+This operator returns the operand I<OPERAND>. I<OPERAND> must be L<array dereference|/"Array Dereference"> or L<hash dereference|/"Hash Dereference">.
 
-This operator exists only for readability.
+This operator exists only for readability and disambiguation.
 
-The return type is int type.
+The return type is C<int> type.
 
 Compilation Errors:
 
-I<OPERAND> must be L<array length operator|/"Array Length Operator">. Otherwise, a compilation error occurs.
+I<OPERAND> must be L<array dereference|/"Array Dereference"> or L<hash dereference|/"Hash Dereference">. Otherwise, a compilation error occurs.
 
 Examples:
   
   # Examples of scalar operator
   my $nums = new int[3];
   say scalar @$nums;
+
+  my $hash = Hash->new({a => 1, b => 2});
+  say scalar %$hash;
 
 =head2 Sequential Operator
 
