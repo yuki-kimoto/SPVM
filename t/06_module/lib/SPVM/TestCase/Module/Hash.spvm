@@ -1098,4 +1098,51 @@ class TestCase::Module::Hash {
     return 1;
   }
   
+  static method keys_length : int () {
+    {
+      my $hash = Hash->new;
+      
+      unless ($hash->keys_length == 0) {
+        return 0;
+      }
+      
+      # Test %$hash syntax
+      {
+        my $keys_length = scalar %$hash;
+        
+        unless ($keys_length == 0) {
+          return 0;
+        }
+      }
+    }
+    
+    {
+      my $hash = Hash->new({a => 1, b => 2, c => 3});
+      
+      unless ($hash->keys_length == 3) {
+        return 0;
+      }
+      
+      # Test %$hash syntax
+      {
+        my $keys_length = scalar %$hash;
+        
+        unless ($keys_length == 3) {
+          return 0;
+        }
+      }
+      
+      # Test %{$hash} syntax
+      {
+        my $keys_length = scalar %{$hash};
+        
+        unless ($keys_length == 3) {
+          return 0;
+        }
+      }
+    }
+    
+    return 1;
+  }
+  
 }

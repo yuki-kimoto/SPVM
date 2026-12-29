@@ -37,6 +37,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::Module::Hash->new_from_keys);
   ok(SPVM::TestCase::Module::Hash->merge);
   ok(SPVM::TestCase::Module::Hash->merge_options);
+  ok(SPVM::TestCase::Module::Hash->keys_length);
 }
 
 # All object is freed

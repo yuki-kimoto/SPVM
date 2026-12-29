@@ -2590,7 +2590,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   compiler->ch_ptr++;
                   SPVM_OP* op = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_SCALAR);
                   yylvalp->opval = op;
-                  
+                  compiler->expect_hash_dereference = 1;
                   keyword_token = SCALAR;
                 }
                 break;
