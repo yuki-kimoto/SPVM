@@ -848,6 +848,57 @@ class TestCase::Module::List {
       return 0;
     }
     
+    # unshift operator
+    {
+      # unshift @$list, ...
+      {
+        my $list = List->new_len(new Int[0], 0);
+        
+        my $v1 = Int->new(1);
+        unshift @$list, $v1;
+        
+        my $v2 = Int->new(2);
+        unshift @$list, $v2;
+        
+        my $v3 = Int->new(3);
+        unshift @$list, $v3;
+        
+        my $v4 = Int->new(4);
+        unshift @$list, $v4;
+        
+        my $v5 = Int->new(5);
+        unshift @$list, $v5;
+        
+        unless (TestCase::Module::List->equals_list($list, List->new([$v5, $v4, $v3, $v2, $v1]))) {
+          return 0;
+        }
+      }
+      
+      # unshift(@$list, ...)
+      {
+        my $list = List->new_len(new Int[0], 0);
+        
+        my $v1 = Int->new(1);
+        unshift(@$list, $v1);
+        
+        my $v2 = Int->new(2);
+        unshift(@$list, $v2);
+        
+        my $v3 = Int->new(3);
+        unshift(@$list, $v3);
+        
+        my $v4 = Int->new(4);
+        unshift(@$list, $v4);
+        
+        my $v5 = Int->new(5);
+        unshift(@$list, $v5);
+        
+        unless (TestCase::Module::List->equals_list($list, List->new([$v5, $v4, $v3, $v2, $v1]))) {
+          return 0;
+        }
+      }
+    }
+    
     return 1;
   }
   
