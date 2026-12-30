@@ -4040,6 +4040,112 @@ Examples:
   my $keys = keys %$hash;
   my $keys_brace = keys %{$hash};
 
+=head2 push Operator
+
+The C<push> operator appends an element to the end of a list referenced by an array dereference.
+
+  push @OPERAND, VALUE
+  push(@OPERAND, VALUE)
+
+This operation is replaced with C<push> method call.
+
+  OPERAND->push(VALUE)
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<push> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $list = List->new([1, 2]);
+  push @$list, 3;
+  push(@{$list}, 4);
+
+=head2 pop Operator
+
+The C<pop> operator removes and returns the last element of a list referenced by an array dereference.
+
+  pop @OPERAND
+  pop(@OPERAND)
+
+This operation is replaced with C<pop> method call.
+
+  OPERAND->pop
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<pop> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $list = List->new([1, 2, 3]);
+  my $last = pop @$list;
+  my $last_brace = pop(@{$list});
+
+=head2 unshift Operator
+
+The C<unshift> operator prepends an element to the beginning of a list referenced by an array dereference.
+
+  unshift @OPERAND, VALUE
+  unshift(@OPERAND, VALUE)
+
+This operation is replaced with C<unshift> method call.
+
+  OPERAND->unshift(VALUE)
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<unshift> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $list = List->new([2, 3]);
+  unshift @$list, 1;
+  unshift(@{$list}, 0);
+
+=head2 shift Operator
+
+The C<shift> operator removes and returns the first element of a list referenced by an array dereference.
+
+  shift @OPERAND
+  shift(@OPERAND)
+
+This operation is replaced with C<shift> method call.
+
+  OPERAND->shift
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<shift> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $list = List->new([1, 2, 3]);
+  my $first = shift @$list;
+  my $first_brace = shift(@{$list});
+
+=head2 splice Operator
+
+The C<splice> operator removes elements from a list referenced by an array dereference and optionally replaces them.
+
+  splice(@OPERAND, OFFSET)
+  splice(@OPERAND, OFFSET, LENGTH)
+  splice(@OPERAND, OFFSET, LENGTH, REPLACEMENT)
+
+This operation is replaced with C<splice> method call.
+
+  OPERAND->splice(OFFSET, LENGTH, REPLACEMENT)
+
+Compilation Errors:
+
+The type of I<OPERAND> must have C<splice> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $list = (List of string)List->new([(string)1, 2, 3, 4]);
+  my $removed = splice(@$list, 1, 2, [(string)20, 30]);
+  my $removed_brace = splice(@{$list}, 1, 2);
+  
 =head1 Scope Operations
 
 See the doc of L<scope|SPVM::Document::Language::GarbageCollection/"Scope"> about scope operations.
