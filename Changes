@@ -1,5 +1,14 @@
 Version history for SPVM
 
+0.990213 2026-12-30
+  [New Features]
+    - Add `keys` operator to call `keys` method on hash dereferences and support `scalar keys %$hash` lowering to `keys_length`.
+      Reject standalone direct hash dereference evaluation as a compilation error.
+    - Add `push`, `pop`, `unshift`, `shift`, and `splice` operators lowering to their corresponding list method calls.
+  [Internal Changes]
+    - Unify array length handling into array dereference AST nodes and builders.
+    - Rename `SHIFT` token to `BIT_SHIFT` for bitwise shift operators.
+
 0.990212 2026-12-27
   [Changes]
     - Dump weak object fields with `weak=>` in `SPVM_API_dump_recursive`.
