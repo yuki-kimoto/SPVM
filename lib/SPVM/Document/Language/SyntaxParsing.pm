@@ -19,12 +19,13 @@ Syntax parsing is performed according to the grammer of the SPVM language.
 The grammer of the SPVM language is described using L<GNU Bison|https://en.wikipedia.org/wiki/GNU_Bison> syntax.
 
   %token <opval> CLASS HAS GET SET METHOD OUR ENUM MY USE AS REQUIRE ALIAS ALLOW OUTMOST_CLASS MUTABLE
-  %token <opval> ATTRIBUTE MAKE_READ_ONLY MAKE_FIXED_LENGTH INTERFACE EVAL_ERROR_ID EVAL_ERROR_NAME ARGS_WIDTH VERSION_DECL VERSION_FROM
+  %token <opval> ATTRIBUTE MAKE_READ_ONLY MAKE_FIXED_LENGTH INTERFACE ERROR_ID ERROR_NAME ARGS_WIDTH VERSION_DECL VERSION_FROM
   %token <opval> IF UNLESS ELSIF ELSE FOR WHILE LAST NEXT SWITCH CASE DEFAULT BREAK EVAL BREAK_POINT
   %token <opval> SYMBOL_NAME VAR_NAME CONSTANT EXCEPTION_VAR COPY_FIELDS EXISTS DELETE
   %token <opval> UNDEF VOID BYTE SHORT INT LONG FLOAT DOUBLE STRING OBJECT ELEMENT TRUE FALSE END_OF_FILE
   %token <opval> RW RO WO INIT END NEW OF BASIC_TYPE_ID EXTENDS SUPER SET_LENGTH SET_CAPACITY
   %token <opval> RETURN WEAKEN DIE WARN WARN_LEVEL DIAG PRINT SAY STDERR OUTMOST_CLASS_NAME UNWEAKEN ENABLE_OPTIONS DISABLE_OPTIONS
+  %token <opval> PUSH UNSHIFT SPLICE
   %type <opval> grammar
   %type <opval> field_name method_name class_name
   %type <opval> basic_type  opt_basic_type array_type array_type_with_length type runtime_type ref_type return_type opt_return_type opt_method_args
@@ -43,7 +44,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %type <opval> var_decl var
   %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
   %type <opval> void_return_operator warn warn_level
-  %type <opval> unary_operator array_length
+  %type <opval> unary_operator array_dereference hash_dereference
   %type <opval> inc dec
   %type <opval> binary_operator arithmetic_operator bit_operator comparison_operator string_concatenation logical_operator defined_or ternary_operator
   %type <opval> assign
@@ -52,8 +53,8 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %type <opval> call_method caller
   %type <opval> array_element_access field_access hash_value_access
   %type <opval> weaken_field unweaken_field isweak_field
-  %type <opval> sequential copy_fields break_point
-  
+  %type <opval> sequential copy_fields break_point keys
+  %type <opval> push pop shift unshift splice
   %left <opval> ',' FATCAMMA
   %right <opval> ASSIGN SPECIAL_ASSIGN
   %right <oval> '?' ':'
@@ -66,7 +67,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
-  %right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
+  %right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS POP SHIFT
   %nonassoc <opval> INC DEC
   %left <opval> ARROW
   %nonassoc <opval> ')'
@@ -367,13 +368,14 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | SET_LENGTH '(' operator ',' operator ')'
     | SET_CAPACITY '(' operator ',' operator ')'
     | break_point
+    | push
+    | unshift
 
   for_statement
     : FOR '(' opt_operator ';' opt_operator ';' opt_operator ')' block
 
   foreach_statement
-    : FOR var_decl '(' '@' operator ')' block
-    | FOR var_decl '(' '@' '{' operator '}' ')' block
+    : FOR var_decl '(' array_dereference ')' block
 
   while_statement
     : WHILE '(' operator ')' block
@@ -443,8 +445,8 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | type_cast
     | new
     | var_decl
-    | EVAL_ERROR_ID
-    | EVAL_ERROR_NAME
+    | ERROR_ID
+    | ERROR_NAME
     | ARGS_WIDTH
     | TRUE
     | FALSE
@@ -467,6 +469,10 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | sequential
     | exists
     | caller
+    | keys
+    | pop
+    | shift
+    | splice
 
   sequential
     : '(' operators ')'
@@ -494,16 +500,24 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | COPY operator
     | IS_READ_ONLY operator
     | IS_FIXED_LENGTH operator
-    | array_length
+    | array_dereference
+    | hash_dereference
     | ADDRESS operator
     | IS_OPTIONS operator
     | CAPACITY operator
 
-  array_length
+  keys
+    : KEYS hash_dereference
+    | SCALAR keys
+
+  array_dereference
     : '@' operator
     | '@' '{' operator '}'
-    | SCALAR '@' operator
-    | SCALAR '@' '{' operator '}'
+    | SCALAR array_dereference
+
+  hash_dereference
+    : '%' operator
+    | '%' '{' operator '}'
 
   inc
     : INC operator
@@ -655,6 +669,27 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
 
   break_point
     : BREAK_POINT
+
+  push
+    : PUSH '(' array_dereference ',' operators ')'
+    | PUSH array_dereference ',' operators
+
+  pop
+    : POP array_dereference
+    | POP '(' array_dereference ')'
+
+  unshift
+    : UNSHIFT '(' array_dereference ',' operators ')'
+    | UNSHIFT array_dereference ',' operators
+
+  shift
+    : SHIFT array_dereference
+    | SHIFT '(' array_dereference ')'
+
+  splice
+    : SPLICE '(' array_dereference ',' operator ')'
+    | SPLICE '(' array_dereference ',' operator ',' operator ')'
+    | SPLICE '(' array_dereference ',' operator ',' operator ',' operators ')'
 
 =head2 Grammer Token
 
@@ -871,6 +906,9 @@ These are tokens for L<grammer/"Grammer">.
     <td>IS_READ_ONLY</td><td>is_read_only</td>
   </tr>
   <tr>
+    <td>KEYS</td><td>keys</td>
+  </tr>
+  <tr>
     <td>LAST</td><td>last</td>
   </tr>
   <tr>
@@ -952,7 +990,13 @@ These are tokens for L<grammer/"Grammer">.
     <td>PLUS</td><td>+</td>
   </tr>
   <tr>
+    <td>POP</td><td>pop</td>
+  </tr>
+  <tr>
     <td>PRINT</td><td>print</td>
+  </tr>
+  <tr>
+    <td>PUSH</td><td>push</td>
   </tr>
   <tr>
     <td>REF</td><td>\</td>
@@ -997,6 +1041,9 @@ These are tokens for L<grammer/"Grammer">.
     <td>SET_LENGTH</td><td>set_length</td>
   </tr>
   <tr>
+    <td>SHIFT</td><td>shift</td>
+  </tr>
+  <tr>
     <td>BIT_SHIFT</td><td>&lt;&lt;<br>&gt;&gt;<br>&gt;&gt;&gt;</td>
   </tr>
   <tr>
@@ -1004,6 +1051,9 @@ These are tokens for L<grammer/"Grammer">.
   </tr>
   <tr>
     <td>SPECIAL_ASSIGN</td><td>+=<br>-=<br>*=<br>/=<br>&=<br>|=<br>^=<br>%=<br>&lt;&lt;=<br>&gt;&gt;=<br>&gt;&gt;&gt;=<br>.=</td>
+  </tr>
+  <tr>
+    <td>SPLICE</td><td>splice</td>
   </tr>
   <tr>
     <td>SRING_CMP</td><td>cmp</td>
@@ -1043,6 +1093,9 @@ These are tokens for L<grammer/"Grammer">.
   </tr>
   <tr>
     <td>UNLESS</td><td>unless</td>
+  </tr>
+  <tr>
+    <td>UNSHIFT</td><td>unshift</td>
   </tr>
   <tr>
     <td>UNWEAKEN</td><td>unweaken</td>
@@ -1099,13 +1152,12 @@ The bottom is the highest precidence and the top is the lowest precidence.
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
-  %right <opval> LOGICAL_NOT BIT_NOT '@' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER
+  %right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS POP SHIFT
   %nonassoc <opval> INC DEC
   %left <opval> ARROW
   %nonassoc <opval> ')'
   %left <opval> '('
   %left <opval> '[' '{'
-
 
 The operator precidence can be increased using C<()>.
 
