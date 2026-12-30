@@ -687,6 +687,67 @@ class TestCase::Module::List {
       }
     }
     
+    # splice operator
+    {
+      # splice(@$list, $offset, $length, $replacement)
+      {
+        my $list = (List of string)List->new([(string)1, 2, 3, 4]);
+        my $removed = splice(@$list, 1, 2, [(string)20, 30]);
+        
+        unless ($removed is_compile_type string[]) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($list->to_array, [(string)1, 20, 30, 4])) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($removed, [(string)2, 3])) {
+          return 0;
+        }
+      }
+
+=pod TODO
+
+      # splice(@$list, $offset)
+      {
+        my $list = (List of string)List->new([(string)1, 2, 3, 4]);
+        my $removed = splice(@$list, 1);
+        
+        unless ($removed is_compile_type string[]) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($list->to_array, [(string)1])) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($removed, [(string)2, 3, 4])) {
+          return 0;
+        }
+      }
+
+=cut
+
+      # splice(@$list, $offset, $length)
+      {
+        my $list = (List of string)List->new([(string)1, 2, 3, 4]);
+        my $removed = splice(@$list, 1, 2);
+        
+        unless ($removed is_compile_type string[]) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($list->to_array, [(string)1, 4])) {
+          return 0;
+        }
+        
+        unless (Array->equals_string($removed, [(string)2, 3])) {
+          return 0;
+        }
+      }
+    }
+    
     return 1;
   }
   
