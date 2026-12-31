@@ -3820,30 +3820,31 @@ Examples:
 
 =head2 delete Operator
 
-The C<delete> operator delete a field value.
+The C<delete> operator deletes a field value and returns the deleted value.
 
-  delete INVOCANT->{FIELD_NAME};
+  my $deleted = delete INVOCANT->{FIELD_NAME};
 
-The field existence flag is set to 0, and the value of the field is set to 0 in the case of numeric types or undef in the case of object types.
+The field existence flag is set to 0, and the value of the field is set to 0 in the case of numeric types or C<undef> in the case of object types.
 
 I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
 
-This operator enable a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
+This operator enables a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
 
-The return type is the void type.
+The return type is the type of I<INVOCANT-E<gt>{FIELD_NAME}>.
 
 Compilation Errors:
 
-Compiliation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
 
-The incovant of the field access must be a class type.
+The invocant of the field access must be a class type.
 
 The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type or a numeric type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  # Exmaples of delete operator
+  # Examples of delete operator
   delete $object->{point};
+  my $point = delete $object->{point};
 
 =head2 copy_fields Operator
 
