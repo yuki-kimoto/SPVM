@@ -519,7 +519,6 @@ const char* const* SPVM_OPCODE_C_ID_NAMES(void) {
     "DELETE_LONG",
     "DELETE_FLOAT",
     "DELETE_DOUBLE",
-    "DELETE_STRING",
     "DELETE_OBJECT",
     "CAPACITY",
     "SET_LENGTH",
