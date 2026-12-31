@@ -47,7 +47,7 @@
 %type <opval> for_statement while_statement foreach_statement
 %type <opval> switch_statement case_statement case_statements opt_case_statements default_statement
 %type <opval> block eval_block init_block end_block switch_block if_require_statement
-%type <opval> die exists delete
+%type <opval> die exists_field delete
 %type <opval> var_decl var
 %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
 %type <opval> void_return_operator warn warn_level
@@ -1104,7 +1104,7 @@ operator
   | isweak_field
   | call_method
   | sequential
-  | exists
+  | exists_field
   | caller
   | keys
   | pop
@@ -1686,10 +1686,10 @@ isweak_field
       $$ = SPVM_OP_build_isweak_field(compiler, $1, $2);
     }
 
-exists
+exists_field
   : EXISTS field_access_from_var
     {
-      $$ = SPVM_OP_build_exists(compiler, $1, $2);
+      $$ = SPVM_OP_build_exists_field(compiler, $1, $2);
     }
 
 delete
