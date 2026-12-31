@@ -2179,6 +2179,83 @@ void SPVM_PRECOMPILE_build_method_source(SPVM_PRECOMPILE* precompile, SPVM_STRIN
         
         break;
       }
+      case SPVM_OPCODE_C_ID_DELETE_BYTE:
+      case SPVM_OPCODE_C_ID_DELETE_SHORT:
+      case SPVM_OPCODE_C_ID_DELETE_INT:
+      case SPVM_OPCODE_C_ID_DELETE_LONG:
+      case SPVM_OPCODE_C_ID_DELETE_FLOAT:
+      case SPVM_OPCODE_C_ID_DELETE_DOUBLE:
+      case SPVM_OPCODE_C_ID_DELETE_OBJECT:
+      {
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = SPVM_API_RUNTIME_get_basic_type_by_id(runtime, field_current_basic_type_id);
+        SPVM_RUNTIME_FIELD* field = SPVM_API_BASIC_TYPE_get_field_by_index(runtime, field_current_basic_type, field_index);
+        const char* field_abs_name = field->abs_name;
+        
+        SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_OBJ* object = ");
+        SPVM_PRECOMPILE_add_operand(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_OBJECT, opcode->operand1);
+        SPVM_STRING_BUFFER_add(string_buffer, ";\n");
+        
+        SPVM_STRING_BUFFER_add(string_buffer, "  int32_t decl_field_offset = ");
+        SPVM_PRECOMPILE_add_cvar_for_field_offset(precompile, string_buffer, field_abs_name);
+        SPVM_STRING_BUFFER_add(string_buffer, ";\n");
+        
+        SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_NATIVE_FIELD* decl_field = ");
+        SPVM_PRECOMPILE_add_cvar_for_field(precompile, string_buffer, field_abs_name);
+        SPVM_STRING_BUFFER_add(string_buffer, ";\n");
+        
+        switch (opcode_id) {
+          case SPVM_OPCODE_C_ID_DELETE_BYTE: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_BYTE(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_BYTE, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_SHORT: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_SHORT(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_SHORT, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_INT: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_INT(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_INT, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_LONG: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_LONG(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_LONG, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_FLOAT: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_FLOAT(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_FLOAT, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_DOUBLE: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_DOUBLE(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_DOUBLE, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          case SPVM_OPCODE_C_ID_DELETE_OBJECT: {
+            SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE_OBJECT(env, stack, ");
+            SPVM_PRECOMPILE_add_operand_address(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_OBJECT, opcode->operand0);
+            SPVM_STRING_BUFFER_add(string_buffer, ", object, decl_field_offset, decl_field, &error_id);\n");
+            break;
+          }
+          default: {
+            assert(0);
+          }
+        }
+        
+        break;
+      }
       case SPVM_OPCODE_C_ID_GET_CLASS_VAR_BYTE:
       case SPVM_OPCODE_C_ID_GET_CLASS_VAR_SHORT:
       case SPVM_OPCODE_C_ID_GET_CLASS_VAR_INT:
