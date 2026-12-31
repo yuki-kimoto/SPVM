@@ -1,5 +1,13 @@
 Version history for SPVM
 
+0.990214 2026-12-31
+  [New Features]
+    - Add `weaken`, `unweaken`, `isweak`, `exists`, and `delete` hash-value operators lowering to corresponding method calls (`$var->{key}` syntax).
+    - Change field `delete` operator to return the deleted value with the field's type instead of `void`.
+  [Internal Changes]
+    - Add typed `DELETE_*` field opcodes (`byte`, `short`, `int`, `long`, `float`, `double`, `object`) across opcode builder, VM dispatch, precompiler, and `SPVM_IMPLEMENT_DELETE_*` helpers; remove untyped `DELETE` and unused `DELETE_STRING`.
+    - Add `field_access_from_var` and `hash_value_access_from_var` grammar rules and AST builders, and update `Operators` and `SyntaxParsing` POD documentation.
+
 0.990213 2026-12-30
   [New Features]
     - Add `keys` operator to call `keys` method on hash dereferences and support `scalar keys %$hash` lowering to `keys_length`.
