@@ -898,6 +898,25 @@ class TestCase::Module::Hash {
       }
     }
     
+    # weaken operator
+    {
+      my $hash = Hash->new;
+      my $value = Int->new(1);
+      $hash->{"key"} = $value;
+      
+      weaken $hash->{"key"};
+      
+      unless (isweak $hash->{"key"}) {
+        return 0;
+      }
+      
+      unweaken $hash->{"key"};
+      
+      if (isweak $hash->{"key"}) {
+        return 0;
+      }
+    }
+    
     return 1;
   }
   
@@ -952,6 +971,25 @@ class TestCase::Module::Hash {
       }
     }
     
+    # unweaken operator
+    {
+      my $hash = Hash->new;
+      my $value = Int->new(1);
+      $hash->{"key"} = $value;
+      
+      weaken $hash->{"key"};
+      
+      unless (isweak $hash->{"key"}) {
+        return 0;
+      }
+      
+      unweaken $hash->{"key"};
+      
+      if (isweak $hash->{"key"}) {
+        return 0;
+      }
+    }
+    
     return 1;
   }
   
@@ -1002,6 +1040,29 @@ class TestCase::Module::Hash {
       eval { $hash->isweak(undef); }
       
       unless (Fn->contains($@, "The key \$key must be defined.")) {
+        return 0;
+      }
+    }
+    
+    # isweak operator
+    {
+      my $hash = Hash->new;
+      my $value = Int->new(1);
+      $hash->{"key"} = $value;
+      
+      if (isweak $hash->{"key"}) {
+        return 0;
+      }
+      
+      weaken $hash->{"key"};
+      
+      unless (isweak $hash->{"key"}) {
+        return 0;
+      }
+      
+      unweaken $hash->{"key"};
+      
+      if (isweak $hash->{"key"}) {
         return 0;
       }
     }
