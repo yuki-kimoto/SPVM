@@ -1461,6 +1461,55 @@ static inline void SPVM_IMPLEMENT_DELETE(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_
   }
 }
 
+static inline void SPVM_IMPLEMENT_DELETE_BYTE(SPVM_ENV* env, SPVM_VALUE* stack, int8_t* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_BYTE(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_SHORT(SPVM_ENV* env, SPVM_VALUE* stack, int16_t* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_SHORT(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_INT(SPVM_ENV* env, SPVM_VALUE* stack, int32_t* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_INT(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_LONG(SPVM_ENV* env, SPVM_VALUE* stack, int64_t* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_LONG(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_FLOAT(SPVM_ENV* env, SPVM_VALUE* stack, float* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_FLOAT(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_DOUBLE(SPVM_ENV* env, SPVM_VALUE* stack, double* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_DOUBLE(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
+static inline void SPVM_IMPLEMENT_DELETE_OBJECT(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJ** out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
+  SPVM_IMPLEMENT_GET_FIELD_OBJECT(env, stack, out, object, field_offset, error_id);
+  if (*error_id == 0) {
+    env->delete_field(env, stack, object, field);
+  }
+}
+
 #define SPVM_IMPLEMENT_GET_CLASS_VAR_BYTE(env, stack, out, class_var) (out = env->get_class_var_byte(env, stack, class_var))
 #define SPVM_IMPLEMENT_GET_CLASS_VAR_SHORT(env, stack, out, class_var) (out = env->get_class_var_short(env, stack, class_var))
 #define SPVM_IMPLEMENT_GET_CLASS_VAR_INT(env, stack, out, class_var) (out = env->get_class_var_int(env, stack, class_var))
