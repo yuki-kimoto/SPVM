@@ -278,6 +278,7 @@ enum {
   SPVM_OP_C_ID_STDERR,
   SPVM_OP_C_ID_CALLER,
   SPVM_OP_C_ID_BREAK_POINT,
+  SPVM_OP_C_ID_REPEAT,
   SPVM_OP_C_ID_END,
 };
 
@@ -333,6 +334,10 @@ enum {
 
 enum {
   SPVM_OP_C_FLAG_KEYS_SCALAR_EVALUATION = 1,
+};
+
+enum {
+  SPVM_OP_C_FLAG_REPEAT_ARRAY = 1,
 };
 
 struct spvm_op {
@@ -706,5 +711,7 @@ SPVM_OP* SPVM_OP_build_isweak_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_is
 SPVM_OP* SPVM_OP_build_exists_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_exists, SPVM_OP* op_field_access);
 
 SPVM_OP* SPVM_OP_build_delete_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_delete, SPVM_OP* op_field_access);
+
+SPVM_OP* SPVM_OP_build_repeat(SPVM_COMPILER* compiler, SPVM_OP* op_repeat, SPVM_OP* op_left_operand, SPVM_OP* op_right_operand);
 
 #endif

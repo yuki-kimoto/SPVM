@@ -278,6 +278,7 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "STDERR",
     "CALLER",
     "BREAK_POINT",
+    "REPEAT",
     "END",
   };
   
@@ -4600,3 +4601,15 @@ SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_
   return op_splice;
 }
 
+SPVM_OP* SPVM_OP_build_repeat(SPVM_COMPILER* compiler, SPVM_OP* op_repeat, SPVM_OP* op_left_operand, SPVM_OP* op_right_operand) {
+  
+  if (op_left_operand->id == SPVM_OP_C_ID_ARRAY_DEREFERENCE) {
+    op_repeat->flag |= SPVM_OP_C_FLAG_REPEAT_ARRAY;
+    op_left_operand = op_left_operand->first;
+  }
+  
+  SPVM_OP_insert_child(compiler, op_repeat, op_repeat->last, op_left_operand);
+  SPVM_OP_insert_child(compiler, op_repeat, op_repeat->last, op_right_operand);
+  
+  return op_repeat;
+}

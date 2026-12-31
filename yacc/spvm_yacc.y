@@ -6,7 +6,7 @@
 %lex-param  { SPVM_COMPILER* compiler }
 
 // Expect exact shift/reduce conflicts to prevent regressions
-%expect 11
+%expect 12
 
 %{
   #include <stdio.h>
@@ -62,7 +62,7 @@
 %type <opval> weaken_field unweaken_field isweak_field exists_field delete_field
 %type <opval> weaken_hash_value unweaken_hash_value isweak_hash_value exists_hash_value delete_hash_value
 %type <opval> sequential copy_fields break_point keys
-%type <opval> push pop shift unshift splice
+%type <opval> push pop shift unshift splice repeat
 
 %left <opval> ',' FATCAMMA
 %right <opval> ASSIGN SPECIAL_ASSIGN
@@ -75,7 +75,7 @@
 %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
 %left <opval> BIT_SHIFT
 %left <opval> '+' '-' '.'
-%left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
+%left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG REPEAT
 %right <opval> LOGICAL_NOT BIT_NOT '@' '%' REFERENCE DEREFERENCE PLUS MINUS CONVERT SCALAR STRING_LENGTH ISWEAK TYPE_NAME COMPILE_TYPE_NAME DUMP NEW_STRING_LEN IS_READ_ONLY IS_FIXED_LENGTH COPY ADDRESS IS_OPTIONS CAPACITY CALLER KEYS POP SHIFT
 %nonassoc <opval> INC DEC
 %left <opval> ARROW
@@ -1311,6 +1311,7 @@ binary_operator
   | string_concatenation
   | logical_operator
   | defined_or
+  | repeat
 
 arithmetic_operator
   : operator '+' operator
@@ -1440,6 +1441,16 @@ string_concatenation
   : operator '.' operator
     {
       $$ = SPVM_OP_build_binary_op(compiler, $2, $1, $3);
+    }
+
+repeat
+  : operator REPEAT operator
+    {
+      $$ = SPVM_OP_build_repeat(compiler, $2, $1, $3);
+    }
+  | array_dereference REPEAT operator
+    {
+      $$ = SPVM_OP_build_repeat(compiler, $2, $1, $3);
     }
 
 logical_operator
