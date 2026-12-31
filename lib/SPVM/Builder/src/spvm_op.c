@@ -2752,9 +2752,9 @@ SPVM_OP* SPVM_OP_build_exists_field(SPVM_COMPILER* compiler, SPVM_OP* op_exists_
   return op_field_access;
 }
 
-SPVM_OP* SPVM_OP_build_delete(SPVM_COMPILER* compiler, SPVM_OP* op_delete, SPVM_OP* op_field_access) {
+SPVM_OP* SPVM_OP_build_delete_field(SPVM_COMPILER* compiler, SPVM_OP* op_delete_field, SPVM_OP* op_field_access) {
   
-  SPVM_OP_insert_child(compiler, op_delete, op_delete->last, op_field_access);
+  SPVM_OP_insert_child(compiler, op_delete_field, op_delete_field->last, op_field_access);
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_DELETE;
   
   return op_field_access;

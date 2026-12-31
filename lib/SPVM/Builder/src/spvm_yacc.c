@@ -694,8 +694,8 @@ static const char *const yytname[] =
   "assign", "new", "array_init", "call_method", "array_element_access",
   "field_access", "hash_value_access", "field_access_from_var",
   "weaken_field", "unweaken_field", "isweak_field", "exists_field",
-  "delete", "warn", "warn_level", "copy_fields", "caller", "break_point",
-  "push", "pop", "unshift", "shift", "splice", YY_NULLPTR
+  "delete_field", "warn", "warn_level", "copy_fields", "caller",
+  "break_point", "push", "pop", "unshift", "shift", "splice", YY_NULLPTR
 };
 #endif
 
@@ -5581,7 +5581,7 @@ yyreduce:
   case 355:
 #line 1697 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = SPVM_OP_build_delete(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
+      (yyval.opval) = SPVM_OP_build_delete_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5587 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;

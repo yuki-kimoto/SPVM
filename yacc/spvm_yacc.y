@@ -47,7 +47,7 @@
 %type <opval> for_statement while_statement foreach_statement
 %type <opval> switch_statement case_statement case_statements opt_case_statements default_statement
 %type <opval> block eval_block init_block end_block switch_block if_require_statement
-%type <opval> die exists_field delete
+%type <opval> die
 %type <opval> var_decl var
 %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
 %type <opval> void_return_operator warn warn_level
@@ -59,7 +59,7 @@
 %type <opval> type_check type_cast can
 %type <opval> call_method caller
 %type <opval> array_element_access field_access field_access_from_var hash_value_access
-%type <opval> weaken_field unweaken_field isweak_field
+%type <opval> weaken_field unweaken_field isweak_field exists_field delete_field
 %type <opval> sequential copy_fields break_point keys
 %type <opval> push pop shift unshift splice
 
@@ -854,7 +854,7 @@ void_return_operator
       $$ = SPVM_OP_build_disable_options(compiler, $1, $2);
     }
   | copy_fields
-  | delete
+  | delete_field
   | SET_LENGTH '(' operator ',' operator ')'
     {
       $$ = SPVM_OP_build_binary_op(compiler, $1, $3, $5);
@@ -1692,10 +1692,10 @@ exists_field
       $$ = SPVM_OP_build_exists_field(compiler, $1, $2);
     }
 
-delete
+delete_field
   : DELETE field_access_from_var
     {
-      $$ = SPVM_OP_build_delete(compiler, $1, $2);
+      $$ = SPVM_OP_build_delete_field(compiler, $1, $2);
     }
 
 warn
