@@ -512,7 +512,6 @@ const char* const* SPVM_OPCODE_C_ID_NAMES(void) {
     "DISABLE_OPTIONS",
     "IS_OPTIONS",
     "EXISTS",
-    "DELETE",
     "DELETE_BYTE",
     "DELETE_SHORT",
     "DELETE_INT",

@@ -1172,17 +1172,6 @@ int32_t SPVM_VM_call_method(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_RUNTIME_METHO
         SPVM_IMPLEMENT_EXISTS(env, stack, &int_vars[opcode->operand0], object, field_exists_offset, field_exists_bit, &error_id);
         break;
       }
-      case SPVM_OPCODE_C_ID_DELETE: {
-        int32_t field_current_basic_type_id = opcode->operand2;
-        int32_t field_index = (uint16_t)opcode->operand3;
-        SPVM_OBJ* object = object_vars[opcode->operand0];
-        
-        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
-        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
-        
-        SPVM_IMPLEMENT_DELETE(env, stack, object, (SPVM_NATIVE_FIELD*)field, &error_id);
-        break;
-      }
       case SPVM_OPCODE_C_ID_DELETE_BYTE: {
         SPVM_OBJ* object = object_vars[opcode->operand1];
         int32_t field_current_basic_type_id = opcode->operand2;

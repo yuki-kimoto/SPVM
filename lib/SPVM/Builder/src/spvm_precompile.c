@@ -2159,26 +2159,6 @@ void SPVM_PRECOMPILE_build_method_source(SPVM_PRECOMPILE* precompile, SPVM_STRIN
         
         break;
       }
-      case SPVM_OPCODE_C_ID_DELETE: {
-        int32_t field_current_basic_type_id = opcode->operand2;
-        int32_t field_index = (uint16_t)opcode->operand3;
-        
-        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = SPVM_API_RUNTIME_get_basic_type_by_id(runtime, field_current_basic_type_id);
-        SPVM_RUNTIME_FIELD* field = SPVM_API_BASIC_TYPE_get_field_by_index(runtime, field_current_basic_type, field_index);
-        const char* field_abs_name = field->abs_name;
-        
-        SPVM_STRING_BUFFER_add(string_buffer, " SPVM_OBJ* object = ");
-        SPVM_PRECOMPILE_add_operand(precompile, string_buffer, SPVM_PRECOMPILE_C_CTYPE_ID_OBJECT, opcode->operand0);
-        SPVM_STRING_BUFFER_add(string_buffer, ";\n");
-        
-        SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_NATIVE_FIELD* decl_field = ");
-        SPVM_PRECOMPILE_add_cvar_for_field(precompile, string_buffer, field_abs_name);
-        SPVM_STRING_BUFFER_add(string_buffer, ";\n");
-        
-        SPVM_STRING_BUFFER_add(string_buffer, "  SPVM_IMPLEMENT_DELETE(env, stack, object, decl_field, &error_id);\n");
-        
-        break;
-      }
       case SPVM_OPCODE_C_ID_DELETE_BYTE:
       case SPVM_OPCODE_C_ID_DELETE_SHORT:
       case SPVM_OPCODE_C_ID_DELETE_INT:

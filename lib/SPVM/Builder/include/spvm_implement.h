@@ -1450,17 +1450,6 @@ static inline void SPVM_IMPLEMENT_EXISTS(SPVM_ENV* env, SPVM_VALUE* stack, int32
   }
 }
 
-static inline void SPVM_IMPLEMENT_DELETE(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJ* object, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
-  if (object == NULL) {
-    SPVM_OBJ* exception = env->new_string_nolen_no_mortal(env, stack, SPVM_IMPLEMENT_STRING_LITERALS[SPVM_IMPLEMENT_C_EXCEPTION_FIELD_ACCESS_INVOCANT_UNDEFINED]);
-    env->set_exception(env, stack, exception);
-    *error_id = SPVM_NATIVE_C_BASIC_TYPE_ID_ERROR_CLASS;
-  }
-  else {
-    env->delete_field(env, stack, object, field);
-  }
-}
-
 static inline void SPVM_IMPLEMENT_DELETE_BYTE(SPVM_ENV* env, SPVM_VALUE* stack, int8_t* out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
   SPVM_IMPLEMENT_GET_FIELD_BYTE(env, stack, out, object, field_offset, error_id);
   if (*error_id == 0) {
