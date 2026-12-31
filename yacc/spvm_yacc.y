@@ -1654,6 +1654,12 @@ hash_value_access
       $$ = SPVM_OP_build_binary_op(compiler, op_hash_value_access, $1, $3);
     }
 
+/*
+  The five field-access operators (weaken, unweaken, isweak, exists, delete)
+  must start from a variable rather than a general operator because LALR(1)
+  only looks ahead one token; allowing arbitrary expressions in operator
+  position causes reduce/reduce conflicts with chained field_access rules.
+*/
 field_access_from_var
   : var ARROW '{' field_name '}'
     {

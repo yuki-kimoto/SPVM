@@ -629,9 +629,9 @@ static const yytype_uint16 yyrline[] =
     1487,  1494,  1498,  1504,  1508,  1514,  1518,  1524,  1530,  1536,
     1542,  1551,  1556,  1562,  1567,  1573,  1578,  1584,  1592,  1597,
     1602,  1607,  1614,  1619,  1624,  1629,  1636,  1641,  1646,  1651,
-    1658,  1666,  1672,  1678,  1684,  1690,  1696,  1700,  1706,  1712,
-    1718,  1722,  1728,  1734,  1738,  1744,  1748,  1754,  1758,  1764,
-    1768,  1774,  1778,  1782
+    1664,  1672,  1678,  1684,  1690,  1696,  1702,  1706,  1712,  1718,
+    1724,  1728,  1734,  1740,  1744,  1750,  1754,  1760,  1764,  1770,
+    1774,  1780,  1784,  1788
 };
 #endif
 
@@ -5537,7 +5537,7 @@ yyreduce:
     break;
 
   case 350:
-#line 1659 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1665 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
       SPVM_OP_build_field_access(compiler, op_field_access, (yyvsp[-4].opval), (yyvsp[-1].opval));
@@ -5547,7 +5547,7 @@ yyreduce:
     break;
 
   case 351:
-#line 1667 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1673 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_weaken_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5555,7 +5555,7 @@ yyreduce:
     break;
 
   case 352:
-#line 1673 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1679 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_unweaken_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5563,7 +5563,7 @@ yyreduce:
     break;
 
   case 353:
-#line 1679 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1685 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_isweak_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5571,7 +5571,7 @@ yyreduce:
     break;
 
   case 354:
-#line 1685 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1691 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_exists(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5579,7 +5579,7 @@ yyreduce:
     break;
 
   case 355:
-#line 1691 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1697 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_delete(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5587,7 +5587,7 @@ yyreduce:
     break;
 
   case 356:
-#line 1697 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1703 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_warn(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5595,7 +5595,7 @@ yyreduce:
     break;
 
   case 357:
-#line 1701 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1707 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_warn(compiler, (yyvsp[0].opval), NULL);
     }
@@ -5603,7 +5603,7 @@ yyreduce:
     break;
 
   case 358:
-#line 1707 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1713 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_warn_level(compiler, (yyvsp[-3].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
@@ -5611,7 +5611,7 @@ yyreduce:
     break;
 
   case 359:
-#line 1713 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1719 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_copy_fields(compiler, (yyvsp[-5].opval), (yyvsp[-4].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
@@ -5619,7 +5619,7 @@ yyreduce:
     break;
 
   case 360:
-#line 1719 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1725 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_caller(compiler, (yyvsp[0].opval), NULL);
     }
@@ -5627,7 +5627,7 @@ yyreduce:
     break;
 
   case 361:
-#line 1723 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1729 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_caller(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5635,7 +5635,7 @@ yyreduce:
     break;
 
   case 362:
-#line 1729 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1735 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_caller(compiler, (yyvsp[0].opval), NULL);
     }
@@ -5643,7 +5643,7 @@ yyreduce:
     break;
 
   case 363:
-#line 1735 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1741 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_push(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
@@ -5651,7 +5651,7 @@ yyreduce:
     break;
 
   case 364:
-#line 1739 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1745 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_push(compiler, (yyvsp[-3].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
@@ -5659,7 +5659,7 @@ yyreduce:
     break;
 
   case 365:
-#line 1745 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1751 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_pop(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5667,7 +5667,7 @@ yyreduce:
     break;
 
   case 366:
-#line 1749 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1755 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_pop(compiler, (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
@@ -5675,7 +5675,7 @@ yyreduce:
     break;
 
   case 367:
-#line 1755 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1761 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_unshift(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
@@ -5683,7 +5683,7 @@ yyreduce:
     break;
 
   case 368:
-#line 1759 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1765 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_unshift(compiler, (yyvsp[-3].opval), (yyvsp[-2].opval), (yyvsp[0].opval));
     }
@@ -5691,7 +5691,7 @@ yyreduce:
     break;
 
   case 369:
-#line 1765 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1771 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_shift(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
@@ -5699,7 +5699,7 @@ yyreduce:
     break;
 
   case 370:
-#line 1769 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1775 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_shift(compiler, (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
@@ -5707,7 +5707,7 @@ yyreduce:
     break;
 
   case 371:
-#line 1775 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1781 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval), NULL, NULL);
     }
@@ -5715,7 +5715,7 @@ yyreduce:
     break;
 
   case 372:
-#line 1779 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1785 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-7].opval), (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval), NULL);
     }
@@ -5723,7 +5723,7 @@ yyreduce:
     break;
 
   case 373:
-#line 1783 "yacc/spvm_yacc.y" /* yacc.c:1646  */
+#line 1789 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
       (yyval.opval) = SPVM_OP_build_splice(compiler, (yyvsp[-9].opval), (yyvsp[-7].opval), (yyvsp[-5].opval), (yyvsp[-3].opval), (yyvsp[-1].opval));
     }
@@ -5959,5 +5959,5 @@ yyreturn:
 #endif
   return yyresult;
 }
-#line 1787 "yacc/spvm_yacc.y" /* yacc.c:1906  */
+#line 1793 "yacc/spvm_yacc.y" /* yacc.c:1906  */
 
