@@ -291,7 +291,34 @@ class TestCase::Module::Hash {
       }
     }
     
-    
+    # exists operator
+    {
+      # Existing key with value
+      {
+        my $hash = Hash->new;
+        $hash->{"foo"} = 1;
+        
+        unless (exists $hash->{"foo"}) {
+          return 0;
+        }
+        if (exists $hash->{"bar"}) {
+          return 0;
+        }
+      }
+      
+      # Existing key with undef
+      {
+        my $hash = Hash->new;
+        $hash->{"foo"} = (object)undef;
+        
+        unless (exists $hash->{"foo"}) {
+          return 0;
+        }
+        if (exists $hash->{"bar"}) {
+          return 0;
+        }
+      }
+    }
     
     return 1;
   }
