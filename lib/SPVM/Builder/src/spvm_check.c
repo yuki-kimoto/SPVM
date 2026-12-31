@@ -2147,6 +2147,35 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               break;
             }
+            case SPVM_OP_C_ID_REPEAT: {
+              SPVM_TYPE* left_operand_type = SPVM_CHECK_get_type(compiler, op_cur->first);
+              SPVM_TYPE* right_operand_type = SPVM_CHECK_get_type(compiler, op_cur->last);
+              
+              if (op_cur->flag & SPVM_OP_C_FLAG_REPEAT_ARRAY) {
+                if (!SPVM_TYPE_is_array_type(compiler, left_operand_type->basic_type->id, left_operand_type->dimension, left_operand_type->flag)) {
+                  SPVM_COMPILER_error(compiler, "The left operand type of x operator with array repetition must be an array type.\n  at %s line %d", op_cur->file, op_cur->line);
+                  return;
+                }
+              }
+              else {
+                if (!SPVM_TYPE_is_string_type(compiler, left_operand_type->basic_type->id, left_operand_type->dimension, left_operand_type->flag)) {
+                  SPVM_COMPILER_error(compiler, "The left operand type of x operator must be string type.\n  at %s line %d", op_cur->file, op_cur->line);
+                  return;
+                }
+              }
+              
+              if (!SPVM_TYPE_is_integer_type_within_int(compiler, right_operand_type->basic_type->id, right_operand_type->dimension, right_operand_type->flag)) {
+                SPVM_COMPILER_error(compiler, "The right operand type of x operator must be an integer type within int.\n  at %s line %d", op_cur->file, op_cur->line);
+                return;
+              }
+              
+              SPVM_CHECK_perform_integer_promotional_conversion(compiler, op_cur->last);
+              if (SPVM_COMPILER_get_error_messages_length(compiler) > 0) {
+                return;
+              }
+              
+              break;
+            }
             case SPVM_OP_C_ID_CONSTANT : {
               SPVM_OP* op_constant = op_cur;
               
@@ -4616,6 +4645,7 @@ void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* 
               case SPVM_OP_C_ID_ERROR_NAME:
               case SPVM_OP_C_ID_ARGS_WIDTH:
               case SPVM_OP_C_ID_STRING_CONCAT:
+              case SPVM_OP_C_ID_REPEAT:
               case SPVM_OP_C_ID_TYPE_NAME:
               case SPVM_OP_C_ID_COMPILE_TYPE_NAME:
               case SPVM_OP_C_ID_DUMP:
@@ -6247,6 +6277,7 @@ SPVM_TYPE* SPVM_CHECK_get_type(SPVM_COMPILER* compiler, SPVM_OP* op) {
     case SPVM_OP_C_ID_MINUS:
     case SPVM_OP_C_ID_ARRAY_INIT:
     case SPVM_OP_C_ID_COPY:
+    case SPVM_OP_C_ID_REPEAT:
     {
       type = SPVM_CHECK_get_type(compiler, op->first);
       break;
