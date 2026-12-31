@@ -58,8 +58,9 @@
 %type <opval> new array_init
 %type <opval> type_check type_cast can
 %type <opval> call_method caller
-%type <opval> array_element_access field_access field_access_from_var hash_value_access
+%type <opval> array_element_access field_access field_access_from_var hash_value_access hash_value_access_from_var
 %type <opval> weaken_field unweaken_field isweak_field exists_field delete_field
+%type <opval> weaken_hash_value unweaken_hash_value isweak_hash_value exists_hash_value delete_hash_value
 %type <opval> sequential copy_fields break_point keys
 %type <opval> push pop shift unshift splice
 
@@ -837,6 +838,9 @@ void_return_operator
     }
   | weaken_field
   | unweaken_field
+  | delete_field
+  | weaken_hash_value
+  | unweaken_hash_value
   | MAKE_READ_ONLY operator
     {
       $$ = SPVM_OP_build_make_read_only(compiler, $1, $2);
@@ -854,7 +858,6 @@ void_return_operator
       $$ = SPVM_OP_build_disable_options(compiler, $1, $2);
     }
   | copy_fields
-  | delete_field
   | SET_LENGTH '(' operator ',' operator ')'
     {
       $$ = SPVM_OP_build_binary_op(compiler, $1, $3, $5);
@@ -1102,9 +1105,12 @@ operator
   | field_access
   | hash_value_access
   | isweak_field
+  | exists_field
+  | isweak_hash_value
+  | exists_hash_value
+  | delete_hash_value
   | call_method
   | sequential
-  | exists_field
   | caller
   | keys
   | pop
@@ -1655,7 +1661,7 @@ hash_value_access
     }
 
 /*
-  The five field-access operators (weaken, unweaken, isweak, exists, delete)
+  The five field-access and hash-value-access operators (weaken, unweaken, isweak, exists, delete)
   must start from a variable rather than a general operator because LALR(1)
   only looks ahead one token; allowing arbitrary expressions in operator
   position causes reduce/reduce conflicts with chained field_access rules.
@@ -1696,6 +1702,43 @@ delete_field
   : DELETE field_access_from_var
     {
       $$ = SPVM_OP_build_delete_field(compiler, $1, $2);
+    }
+
+hash_value_access_from_var
+  : var ARROW '{' operator '}'
+    {
+      SPVM_OP* op_hash_value_access = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_HASH_VALUE_ACCESS, compiler->current_file, compiler->current_line);
+      $$ = SPVM_OP_build_binary_op(compiler, op_hash_value_access, $1, $4);
+    }
+
+weaken_hash_value
+  : WEAKEN hash_value_access_from_var
+    {
+      $$ = SPVM_OP_build_weaken_hash_value(compiler, $1, $2);
+    }
+
+unweaken_hash_value
+  : UNWEAKEN hash_value_access_from_var
+    {
+      $$ = SPVM_OP_build_unweaken_hash_value(compiler, $1, $2);
+    }
+
+isweak_hash_value
+  : ISWEAK hash_value_access_from_var
+    {
+      $$ = SPVM_OP_build_isweak_hash_value(compiler, $1, $2);
+    }
+
+exists_hash_value
+  : EXISTS hash_value_access_from_var
+    {
+      $$ = SPVM_OP_build_exists_hash_value(compiler, $1, $2);
+    }
+
+delete_hash_value
+  : DELETE hash_value_access_from_var
+    {
+      $$ = SPVM_OP_build_delete_hash_value(compiler, $1, $2);
     }
 
 warn
