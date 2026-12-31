@@ -2747,6 +2747,86 @@ SPVM_OP* SPVM_OP_build_delete_field(SPVM_COMPILER* compiler, SPVM_OP* op_delete_
   return op_field_access;
 }
 
+SPVM_OP* SPVM_OP_build_weaken_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_weaken, SPVM_OP* op_field_access) {
+  
+  SPVM_OP* op_invocant = op_field_access->first;
+  SPVM_OP* op_key = op_field_access->last;
+  
+  SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_weaken->file, op_weaken->line);
+  SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "weaken", op_weaken->file, op_weaken->line);
+  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_weaken->file, op_weaken->line);
+  
+  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_key);
+  
+  SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+  
+  return op_call_method;
+}
+
+SPVM_OP* SPVM_OP_build_unweaken_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_unweaken, SPVM_OP* op_field_access) {
+  
+  SPVM_OP* op_invocant = op_field_access->first;
+  SPVM_OP* op_key = op_field_access->last;
+  
+  SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_unweaken->file, op_unweaken->line);
+  SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "unweaken", op_unweaken->file, op_unweaken->line);
+  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_unweaken->file, op_unweaken->line);
+  
+  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_key);
+  
+  SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+  
+  return op_call_method;
+}
+
+SPVM_OP* SPVM_OP_build_isweak_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_isweak, SPVM_OP* op_field_access) {
+  
+  SPVM_OP* op_invocant = op_field_access->first;
+  SPVM_OP* op_key = op_field_access->last;
+  
+  SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_isweak->file, op_isweak->line);
+  SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "isweak", op_isweak->file, op_isweak->line);
+  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_isweak->file, op_isweak->line);
+  
+  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_key);
+  
+  SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+  
+  return op_call_method;
+}
+
+SPVM_OP* SPVM_OP_build_exists_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_exists, SPVM_OP* op_field_access) {
+  
+  SPVM_OP* op_invocant = op_field_access->first;
+  SPVM_OP* op_key = op_field_access->last;
+  
+  SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_exists->file, op_exists->line);
+  SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "exists", op_exists->file, op_exists->line);
+  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_exists->file, op_exists->line);
+  
+  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_key);
+  
+  SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+  
+  return op_call_method;
+}
+
+SPVM_OP* SPVM_OP_build_delete_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_delete, SPVM_OP* op_field_access) {
+  
+  SPVM_OP* op_invocant = op_field_access->first;
+  SPVM_OP* op_key = op_field_access->last;
+  
+  SPVM_OP* op_call_method = SPVM_OP_new_op_call_method(compiler, op_delete->file, op_delete->line);
+  SPVM_OP* op_name_method = SPVM_OP_new_op_name(compiler, "delete", op_delete->file, op_delete->line);
+  SPVM_OP* op_args = SPVM_OP_new_op_list(compiler, op_delete->file, op_delete->line);
+  
+  SPVM_OP_insert_child(compiler, op_args, op_args->last, op_key);
+  
+  SPVM_OP_build_call_method(compiler, op_call_method, op_invocant, op_name_method, op_args);
+  
+  return op_call_method;
+}
+
 SPVM_OP* SPVM_OP_build_type_cast(SPVM_COMPILER* compiler, SPVM_OP* op_type_cast, SPVM_OP* op_type, SPVM_OP* op_operand) {
   
   SPVM_OP_insert_child(compiler, op_type_cast, op_type_cast->last, op_operand);

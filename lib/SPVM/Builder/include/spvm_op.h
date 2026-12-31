@@ -697,5 +697,14 @@ SPVM_OP* SPVM_OP_build_shift(SPVM_COMPILER* compiler, SPVM_OP* op_shift, SPVM_OP
 
 SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_OP* op_array_dereference, SPVM_OP* op_offset, SPVM_OP* op_length, SPVM_OP* op_replace);
 
+SPVM_OP* SPVM_OP_build_weaken_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_weaken, SPVM_OP* op_field_access);
+
+SPVM_OP* SPVM_OP_build_unweaken_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_unweaken, SPVM_OP* op_field_access);
+
+SPVM_OP* SPVM_OP_build_isweak_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_isweak, SPVM_OP* op_field_access);
+
+SPVM_OP* SPVM_OP_build_exists_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_exists, SPVM_OP* op_field_access);
+
+SPVM_OP* SPVM_OP_build_delete_hash_value(SPVM_COMPILER* compiler, SPVM_OP* op_delete, SPVM_OP* op_field_access);
 
 #endif
