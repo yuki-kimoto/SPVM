@@ -4019,6 +4019,103 @@ Examples:
   # Set a break point for debugging
   break_point;
 
+=head2 exists Operator
+
+The C<exists> operator checks whether the specified key exists in a hash.
+
+  exists VAR->{KEY}
+
+This operation is replaced with C<exists> method call.
+
+  VAR->exists(KEY)
+
+Compilation Errors:
+
+The type of I<VAR> must have C<exists> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1, y => 2});
+  my $exists = exists $hash->{"x"};
+
+=head2 delete Operator
+
+The C<delete> operator removes the specified key and its associated value from a hash and returns the removed value.
+
+  delete VAR->{KEY}
+
+This operation is replaced with C<delete> method call.
+
+  VAR->delete(KEY)
+
+Compilation Errors:
+
+The type of I<VAR> must have C<delete> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1, y => 2});
+  my $deleted = delete $hash->{"x"};
+
+=head2 weaken Operator
+
+The C<weaken> operator weakens the reference stored at the specified key in a hash.
+
+  weaken VAR->{KEY}
+
+This operation is replaced with C<weaken> method call.
+
+  VAR->weaken(KEY)
+
+Compilation Errors:
+
+The type of I<VAR> must have C<weaken> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1});
+  weaken $hash->{"x"};
+
+=head2 unweaken Operator
+
+The C<unweaken> operator strengthens a weakened reference stored at the specified key in a hash.
+
+  unweaken VAR->{KEY}
+
+This operation is replaced with C<unweaken> method call.
+
+  VAR->unweaken(KEY)
+
+Compilation Errors:
+
+The type of I<VAR> must have C<unweaken> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1});
+  weaken $hash->{"x"};
+  unweaken $hash->{"x"};
+
+=head2 isweak Operator
+
+The C<isweak> operator checks whether the reference stored at the specified key in a hash is weakened.
+
+  isweak VAR->{KEY}
+
+This operation is replaced with C<isweak> method call.
+
+  VAR->isweak(KEY)
+
+Compilation Errors:
+
+The type of I<VAR> must have C<isweak> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1});
+  weaken $hash->{"x"};
+  my $isweak = isweak $hash->{"x"};
+
 =head2 keys Operator
 
 The C<keys> operator returns the keys of a hash referenced by a hash dereference.
