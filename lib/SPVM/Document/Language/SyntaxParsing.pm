@@ -40,7 +40,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %type <opval> for_statement while_statement foreach_statement
   %type <opval> switch_statement case_statement case_statements opt_case_statements default_statement
   %type <opval> block eval_block init_block end_block switch_block if_require_statement
-  %type <opval> die exists delete
+  %type <opval> die
   %type <opval> var_decl var
   %type <opval> operator opt_operators operators operators_without_last_comma opt_operator
   %type <opval> void_return_operator warn warn_level
@@ -51,8 +51,9 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %type <opval> new array_init
   %type <opval> type_check type_cast can
   %type <opval> call_method caller
-  %type <opval> array_element_access field_access hash_value_access
-  %type <opval> weaken_field unweaken_field isweak_field
+  %type <opval> array_element_access field_access field_access_from_var hash_value_access hash_value_access_from_var
+  %type <opval> weaken_field unweaken_field isweak_field exists_field delete_field
+  %type <opval> weaken_hash_value unweaken_hash_value isweak_hash_value exists_hash_value delete_hash_value
   %type <opval> sequential copy_fields break_point keys
   %type <opval> push pop shift unshift splice
   %left <opval> ',' FATCAMMA
@@ -359,12 +360,13 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | SAY STDERR operator
     | weaken_field
     | unweaken_field
+    | weaken_hash_value
+    | unweaken_hash_value
     | MAKE_READ_ONLY operator
     | MAKE_FIXED_LENGTH operator
     | ENABLE_OPTIONS operator
     | DISABLE_OPTIONS operator
     | copy_fields
-    | delete
     | SET_LENGTH '(' operator ',' operator ')'
     | SET_CAPACITY '(' operator ',' operator ')'
     | break_point
@@ -465,9 +467,13 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | field_access
     | hash_value_access
     | isweak_field
+    | exists_field
+    | delete_field
+    | isweak_hash_value
+    | exists_hash_value
+    | delete_hash_value
     | call_method
     | sequential
-    | exists
     | caller
     | keys
     | pop
@@ -638,14 +644,41 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | field_access '{' operator '}'
     | hash_value_access '{' operator '}'
 
+  field_access_from_var
+    : var ARROW '{' field_name '}'
+
   weaken_field
-    : WEAKEN var ARROW '{' field_name '}'
+    : WEAKEN field_access_from_var
 
   unweaken_field
-    : UNWEAKEN var ARROW '{' field_name '}'
+    : UNWEAKEN field_access_from_var
 
   isweak_field
-    : ISWEAK var ARROW '{' field_name '}'
+    : ISWEAK field_access_from_var
+
+  exists_field
+    : EXISTS field_access_from_var
+
+  delete_field
+    : DELETE field_access_from_var
+
+  hash_value_access_from_var
+    : var ARROW '{' operator '}'
+
+  weaken_hash_value
+    : WEAKEN hash_value_access_from_var
+
+  unweaken_hash_value
+    : UNWEAKEN hash_value_access_from_var
+
+  isweak_hash_value
+    : ISWEAK hash_value_access_from_var
+
+  exists_hash_value
+    : EXISTS hash_value_access_from_var
+
+  delete_hash_value
+    : DELETE hash_value_access_from_var
 
   warn
     : WARN operator
@@ -656,12 +689,6 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
 
   copy_fields
     : COPY_FIELDS operator ',' operator ',' type
-
-  exists
-    : EXISTS var ARROW '{' field_name '}'
-
-  delete
-    : DELETE var ARROW '{' field_name '}'
 
   caller
     : CALLER
