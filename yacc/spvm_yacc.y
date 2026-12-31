@@ -59,7 +59,7 @@
 %type <opval> type_check type_cast can
 %type <opval> call_method caller
 %type <opval> array_element_access field_access field_access_from_var hash_value_access
-%type <opval> weaken_field unweaken_field isweak_field
+%type <opval> weaken unweaken isweak
 %type <opval> sequential copy_fields break_point keys
 %type <opval> push pop shift unshift splice
 
@@ -835,8 +835,8 @@ void_return_operator
     {
       $$ = SPVM_OP_build_print(compiler, $1, $3, 1);
     }
-  | weaken_field
-  | unweaken_field
+  | weaken
+  | unweaken
   | MAKE_READ_ONLY operator
     {
       $$ = SPVM_OP_build_make_read_only(compiler, $1, $2);
@@ -1101,7 +1101,7 @@ operator
   | array_element_access
   | field_access
   | hash_value_access
-  | isweak_field
+  | isweak
   | call_method
   | sequential
   | exists
@@ -1668,22 +1668,22 @@ field_access_from_var
       $$ = op_field_access;
     }
     
-weaken_field
+weaken
   : WEAKEN field_access_from_var
     {
-      $$ = SPVM_OP_build_weaken_field(compiler, $1, $2);
+      $$ = SPVM_OP_build_weaken(compiler, $1, $2);
     }
 
-unweaken_field
+unweaken
   : UNWEAKEN field_access_from_var
     {
-      $$ = SPVM_OP_build_unweaken_field(compiler, $1, $2);
+      $$ = SPVM_OP_build_unweaken(compiler, $1, $2);
     }
 
-isweak_field
+isweak
   : ISWEAK field_access_from_var
     {
-      $$ = SPVM_OP_build_isweak_field(compiler, $1, $2);
+      $$ = SPVM_OP_build_isweak(compiler, $1, $2);
     }
 
 exists

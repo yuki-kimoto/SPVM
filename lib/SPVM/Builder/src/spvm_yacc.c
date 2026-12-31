@@ -692,10 +692,10 @@ static const char *const yytname[] =
   "bit_operator", "comparison_operator", "string_concatenation",
   "logical_operator", "defined_or", "type_check", "type_cast", "can",
   "assign", "new", "array_init", "call_method", "array_element_access",
-  "field_access", "hash_value_access", "field_access_from_var",
-  "weaken_field", "unweaken_field", "isweak_field", "exists", "delete",
-  "warn", "warn_level", "copy_fields", "caller", "break_point", "push",
-  "pop", "unshift", "shift", "splice", YY_NULLPTR
+  "field_access", "hash_value_access", "field_access_from_var", "weaken",
+  "unweaken", "isweak", "exists", "delete", "warn", "warn_level",
+  "copy_fields", "caller", "break_point", "push", "pop", "unshift",
+  "shift", "splice", YY_NULLPTR
 };
 #endif
 
@@ -5549,7 +5549,7 @@ yyreduce:
   case 351:
 #line 1673 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = SPVM_OP_build_weaken_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
+      (yyval.opval) = SPVM_OP_build_weaken(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5555 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5557,7 +5557,7 @@ yyreduce:
   case 352:
 #line 1679 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = SPVM_OP_build_unweaken_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
+      (yyval.opval) = SPVM_OP_build_unweaken(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5563 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
@@ -5565,7 +5565,7 @@ yyreduce:
   case 353:
 #line 1685 "yacc/spvm_yacc.y" /* yacc.c:1646  */
     {
-      (yyval.opval) = SPVM_OP_build_isweak_field(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
+      (yyval.opval) = SPVM_OP_build_isweak(compiler, (yyvsp[-1].opval), (yyvsp[0].opval));
     }
 #line 5571 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
