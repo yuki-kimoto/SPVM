@@ -4584,7 +4584,6 @@ void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* 
               case SPVM_OP_C_ID_IS_READ_ONLY:
               case SPVM_OP_C_ID_IS_FIXED_LENGTH:
               case SPVM_OP_C_ID_IS_OPTIONS:
-              case SPVM_OP_C_ID_ISWEAK_FIELD:
               case SPVM_OP_C_ID_EXISTS:
               case SPVM_OP_C_ID_DELETE:
               case SPVM_OP_C_ID_CAN:
@@ -4684,8 +4683,6 @@ void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* 
               case SPVM_OP_C_ID_EVAL:
               case SPVM_OP_C_ID_UNDEF:
               case SPVM_OP_C_ID_DO_NOTHING:
-              case SPVM_OP_C_ID_WEAKEN_FIELD:
-              case SPVM_OP_C_ID_UNWEAKEN_FIELD:
               case SPVM_OP_C_ID_USE:
               {
                 // Do nothing
@@ -6191,7 +6188,6 @@ SPVM_TYPE* SPVM_CHECK_get_type(SPVM_COMPILER* compiler, SPVM_OP* op) {
     case SPVM_OP_C_ID_IS_TYPE:
     case SPVM_OP_C_ID_IS_ERROR:
     case SPVM_OP_C_ID_IF:
-    case SPVM_OP_C_ID_ISWEAK_FIELD:
     case SPVM_OP_C_ID_EXISTS:
     case SPVM_OP_C_ID_IS_READ_ONLY:
     case SPVM_OP_C_ID_IS_FIXED_LENGTH:
