@@ -27,26 +27,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_byte}) {
+          diag "field_byte should not exist initially";
           return 0;
         }
         
         $object->{field_byte} = 1;
         
         unless ($object->{field_byte} == 1) {
+          diag "field_byte should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_byte} == 1) {
+          diag "field_byte should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_byte};
+        my $deleted = delete $object->{field_byte};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_byte should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_byte}) {
+          diag "field_byte should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_byte} == 0) {
+          diag "field_byte should be 0 after delete";
           return 0;
         }
         
@@ -54,26 +64,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_short}) {
+          diag "field_short should not exist initially";
           return 0;
         }
         
         $object->{field_short} = 1;
         
         unless ($object->{field_short} == 1) {
+          diag "field_short should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_short} == 1) {
+          diag "field_short should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_short};
+        my $deleted = delete $object->{field_short};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_short should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_short}) {
+          diag "field_short should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_short} == 0) {
+          diag "field_short should be 0 after delete";
           return 0;
         }
         
@@ -81,26 +101,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_int}) {
+          diag "field_int should not exist initially";
           return 0;
         }
         
         $object->{field_int} = 1;
         
         unless ($object->{field_int} == 1) {
+          diag "field_int should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_int} == 1) {
+          diag "field_int should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_int};
+        my $deleted = delete $object->{field_int};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_int should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_int}) {
+          diag "field_int should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_int} == 0) {
+          diag "field_int should be 0 after delete";
           return 0;
         }
         
@@ -108,26 +138,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_long}) {
+          diag "field_long should not exist initially";
           return 0;
         }
         
         $object->{field_long} = 1;
         
         unless ($object->{field_long} == 1) {
+          diag "field_long should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_long} == 1) {
+          diag "field_long should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_long};
+        my $deleted = delete $object->{field_long};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_long should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_long}) {
+          diag "field_long should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_long} == 0) {
+          diag "field_long should be 0 after delete";
           return 0;
         }
         
@@ -135,26 +175,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_float}) {
+          diag "field_float should not exist initially";
           return 0;
         }
         
         $object->{field_float} = 1;
         
         unless ($object->{field_float} == 1) {
+          diag "field_float should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_float} == 1) {
+          diag "field_float should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_float};
+        my $deleted = delete $object->{field_float};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_float should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_float}) {
+          diag "field_float should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_float} == 0) {
+          diag "field_float should be 0 after delete";
           return 0;
         }
         
@@ -162,26 +212,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_double}) {
+          diag "field_double should not exist initially";
           return 0;
         }
         
         $object->{field_double} = 1;
         
         unless ($object->{field_double} == 1) {
+          diag "field_double should be 1 after assignment";
           return 0;
         }
         
         unless (exists $object->{field_double} == 1) {
+          diag "field_double should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_double};
+        my $deleted = delete $object->{field_double};
+        
+        unless ($deleted == 1) {
+          diag "deleted field_double should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_double}) {
+          diag "field_double should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_double} == 0) {
+          diag "field_double should be 0 after delete";
           return 0;
         }
         
@@ -189,26 +249,36 @@ class TestCase::Operator::Delete {
       
       {
         if (exists $object->{field_object}) {
+          diag "field_object should not exist initially";
           return 0;
         }
         
         $object->{field_object} = Int->new(1);
         
         unless ($object->{field_object}) {
+          diag "field_object should be defined after assignment";
           return 0;
         }
         
         unless (exists $object->{field_object} == 1) {
+          diag "field_object should exist after assignment";
           return 0;
         }
         
-        delete $object->{field_object};
+        my $deleted = delete $object->{field_object};
+        
+        unless ($deleted->(int) == 1) {
+          diag "deleted field_object value should be 1";
+          return 0;
+        }
         
         if (exists $object->{field_object}) {
+          diag "field_object should not exist after delete";
           return 0;
         }
         
         unless ($object->{field_object} == undef) {
+          diag "field_object should be undef after delete";
           return 0;
         }
         

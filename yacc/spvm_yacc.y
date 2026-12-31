@@ -838,7 +838,6 @@ void_return_operator
     }
   | weaken_field
   | unweaken_field
-  | delete_field
   | weaken_hash_value
   | unweaken_hash_value
   | MAKE_READ_ONLY operator
@@ -1106,6 +1105,7 @@ operator
   | hash_value_access
   | isweak_field
   | exists_field
+  | delete_field
   | isweak_hash_value
   | exists_hash_value
   | delete_hash_value

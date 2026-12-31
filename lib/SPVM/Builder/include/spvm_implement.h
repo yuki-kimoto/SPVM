@@ -1495,7 +1495,6 @@ static inline void SPVM_IMPLEMENT_DELETE_DOUBLE(SPVM_ENV* env, SPVM_VALUE* stack
 static inline void SPVM_IMPLEMENT_DELETE_OBJECT(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJ** out, SPVM_OBJ* object, int32_t field_offset, SPVM_NATIVE_FIELD* field, int32_t* error_id) {
   SPVM_IMPLEMENT_GET_FIELD_OBJECT(env, stack, out, object, field_offset, error_id);
   if (*error_id == 0) {
-    env->assign_object(env, stack, out, NULL);
     env->delete_field(env, stack, object, field);
   }
 }
