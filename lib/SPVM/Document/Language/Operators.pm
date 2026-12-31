@@ -3718,134 +3718,6 @@ The C<error_name> operatoer gets the type name of C<error_id>.
 
   error_name
 
-=head2 weaken Operator
-
-The C<weaken> operator enables a L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference">.
-
-  weaken INVOCANT->{FIELD_NAME};
-
-I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
-
-This operator enable a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
-
-The return type is the void type.
-
-Compilation Errors:
-
-Compiliation errors caused by the syntax of L<field access|/"Field Access"> could occur.
-
-The incovant of the field access must be a class type.
-
-The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
-
-Examples:
-
-  # Exmaples of weaken operator
-  weaken $object->{point};
-
-=head2 unweaken Operator
-
-The C<unweaken> operator disables a L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference">.
-
-  unweaken INVOCANT->{FIELD_NAME};
-
-I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
-
-This operator enable a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
-
-The return type is the void type.
-
-Compilation Errors:
-
-Compiliation errors caused by the syntax of L<field access|/"Field Access"> could occur.
-
-The incovant of the field access must be a class type.
-
-The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
-
-Examples:
-
-  # Exmaples of unweaken operator
-  unweaken $object->{point};
-
-=head2 isweak Operator
-
-The C<isweak> operator checks if L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference"> of a field is enabled.
-
-  isweak INVOCANT->{FIELD_NAME};
-
-I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
-
-If the field specified by I<FIELD_NAME> of the object I<INVOCANT> is weaken, this operator returns 1, otherwise returns 0.
-
-The return type is int type.
-
-Compilation Errors:
-
-Compiliation errors caused by the syntax of L<field access|/"Field Access"> could occur.
-
-The incovant of the field access must be a class type.
-
-The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
-
-Examples:
-
-  # Exmaples of isweak operator
-  my $isweak = isweak $object->{point};
-
-=head2 exists Operator
-
-The C<exists> operator checks if a field value exists.
-
-  exists INVOCANT->{FIELD_NAME};
-
-I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
-
-If the field specified by I<FIELD_NAME> of the object I<INVOCANT> exists, this operator returns 1, otherwise returns 0.
-
-The return type is int type.
-
-Compilation Errors:
-
-Compiliation errors caused by the syntax of L<field access|/"Field Access"> could occur.
-
-The incovant of the field access must be a class type.
-
-The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type or a numeric type. Otherwise, a compilation error occurs.
-
-Examples:
-
-  # Exmaples of exists operator
-  my $exists = exists $object->{point};
-
-=head2 delete Operator
-
-The C<delete> operator deletes a field value and returns the deleted value.
-
-  my $deleted = delete INVOCANT->{FIELD_NAME};
-
-The field existence flag is set to 0, and the value of the field is set to 0 in the case of numeric types or C<undef> in the case of object types.
-
-I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
-
-This operator enables a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
-
-The return type is the type of I<INVOCANT-E<gt>{FIELD_NAME}>.
-
-Compilation Errors:
-
-Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
-
-The invocant of the field access must be a class type.
-
-The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type or a numeric type. Otherwise, a compilation error occurs.
-
-Examples:
-
-  # Examples of delete operator
-  delete $object->{point};
-  my $point = delete $object->{point};
-
 =head2 copy_fields Operator
 
 The C<copy_fields> operator copies fields.
@@ -4020,57 +3892,48 @@ Examples:
   # Set a break point for debugging
   break_point;
 
-=head2 exists Operator
-
-The C<exists> operator checks whether the specified key exists in a hash.
-
-  exists VAR->{KEY}
-
-This operation is replaced with C<exists> method call.
-
-  VAR->exists(KEY)
-
-Compilation Errors:
-
-The type of I<VAR> must have C<exists> method. Otherwise, a compilation error occurs.
-
-Examples:
-
-  my $hash = Hash->new({x => 1, y => 2});
-  my $exists = exists $hash->{"x"};
-
-=head2 delete Operator
-
-The C<delete> operator removes the specified key and its associated value from a hash and returns the removed value.
-
-  delete VAR->{KEY}
-
-This operation is replaced with C<delete> method call.
-
-  VAR->delete(KEY)
-
-Compilation Errors:
-
-The type of I<VAR> must have C<delete> method. Otherwise, a compilation error occurs.
-
-Examples:
-
-  my $hash = Hash->new({x => 1, y => 2});
-  my $deleted = delete $hash->{"x"};
-
 =head2 weaken Operator
 
-The C<weaken> operator weakens the reference stored at the specified key in a hash.
+=head3 weaken Operator - Field Access
 
-  weaken VAR->{KEY}
+The C<weaken> operator enables a L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference"> of a field.
 
-This operation is replaced with C<weaken> method call.
+  weaken INVOCANT->{FIELD_NAME};
 
-  VAR->weaken(KEY)
+I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
+
+This operator enables a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
+
+The return type is the void type.
 
 Compilation Errors:
 
-The type of I<VAR> must have C<weaken> method. Otherwise, a compilation error occurs.
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+
+The invocant of the field access must be a class type.
+
+The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
+
+Examples:
+
+  # Examples of weaken operator
+  weaken $object->{point};
+
+=head3 weaken Operator - Hash Value Access
+
+The C<weaken> operator weakens the reference stored at the key specified by I<OPERAND> in a hash-like object.
+
+  weaken VAR->{OPERAND};
+
+Unlike field access where C<{FIELD_NAME}> names a field directly, C<{OPERAND}> expects a string key expression.
+
+This operation is replaced with the following method call:
+
+  VAR->weaken(OPERAND);
+
+Compilation Errors:
+
+The type of I<VAR> must have a C<weaken> method. Otherwise, a compilation error occurs.
 
 Examples:
 
@@ -4079,17 +3942,46 @@ Examples:
 
 =head2 unweaken Operator
 
-The C<unweaken> operator strengthens a weakened reference stored at the specified key in a hash.
+=head3 unweaken Operator - Field Access
 
-  unweaken VAR->{KEY}
+The C<unweaken> operator disables a L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference"> of a field.
 
-This operation is replaced with C<unweaken> method call.
+  unweaken INVOCANT->{FIELD_NAME};
 
-  VAR->unweaken(KEY)
+I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
+
+This operator disables a weak reference of the field specified by I<FIELD_NAME> of the type of I<INVOCANT>.
+
+The return type is the void type.
 
 Compilation Errors:
 
-The type of I<VAR> must have C<unweaken> method. Otherwise, a compilation error occurs.
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+
+The invocant of the field access must be a class type.
+
+The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
+
+Examples:
+
+  # Examples of unweaken operator
+  unweaken $object->{point};
+
+=head3 unweaken Operator - Hash Value Access
+
+The C<unweaken> operator strengthens a weakened reference stored at the key specified by I<OPERAND> in a hash-like object.
+
+  unweaken VAR->{OPERAND};
+
+Unlike field access where C<{FIELD_NAME}> names a field directly, C<{OPERAND}> expects a string key expression.
+
+This operation is replaced with the following method call:
+
+  VAR->unweaken(OPERAND);
+
+Compilation Errors:
+
+The type of I<VAR> must have an C<unweaken> method. Otherwise, a compilation error occurs.
 
 Examples:
 
@@ -4099,23 +3991,149 @@ Examples:
 
 =head2 isweak Operator
 
-The C<isweak> operator checks whether the reference stored at the specified key in a hash is weakened.
+=head3 isweak Operator - Field Access
 
-  isweak VAR->{KEY}
+The C<isweak> operator checks if a L<weak reference|SPVM::Document::Language::GarbageCollection/"Weak Reference"> of a field is enabled.
 
-This operation is replaced with C<isweak> method call.
+  isweak INVOCANT->{FIELD_NAME};
 
-  VAR->isweak(KEY)
+I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
+
+If the field specified by I<FIELD_NAME> of the object I<INVOCANT> is weakened, this operator returns 1; otherwise it returns 0.
+
+The return type is the C<int> type.
 
 Compilation Errors:
 
-The type of I<VAR> must have C<isweak> method. Otherwise, a compilation error occurs.
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+
+The invocant of the field access must be a class type.
+
+The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type. Otherwise, a compilation error occurs.
+
+Examples:
+
+  # Examples of isweak operator
+  my $isweak = isweak $object->{point};
+
+=head3 isweak Operator - Hash Value Access
+
+The C<isweak> operator checks whether the reference stored at the key specified by I<OPERAND> in a hash-like object is weakened.
+
+  isweak VAR->{OPERAND};
+
+Unlike field access where C<{FIELD_NAME}> names a field directly, C<{OPERAND}> expects a string key expression.
+
+This operation is replaced with the following method call:
+
+  VAR->isweak(OPERAND);
+
+Compilation Errors:
+
+The type of I<VAR> must have an C<isweak> method. Otherwise, a compilation error occurs.
 
 Examples:
 
   my $hash = Hash->new({x => 1});
   weaken $hash->{"x"};
   my $isweak = isweak $hash->{"x"};
+
+=head2 exists Operator
+
+=head3 exists Operator - Field Access
+
+The C<exists> operator checks if a field value exists.
+
+  exists INVOCANT->{FIELD_NAME};
+
+I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
+
+If the field specified by I<FIELD_NAME> of the object I<INVOCANT> exists, this operator returns 1; otherwise it returns 0.
+
+The return type is the C<int> type.
+
+Compilation Errors:
+
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+
+The invocant of the field access must be a class type.
+
+The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type or a numeric type. Otherwise, a compilation error occurs.
+
+Examples:
+
+  # Examples of exists operator
+  my $exists = exists $object->{point};
+
+=head3 exists Operator - Hash Value Access
+
+The C<exists> operator checks whether the key specified by I<OPERAND> exists in a hash-like object.
+
+  exists VAR->{OPERAND};
+
+Unlike field access where C<{FIELD_NAME}> names a field directly, C<{OPERAND}> expects a string key expression.
+
+This operation is replaced with the following method call:
+
+  VAR->exists(OPERAND);
+
+Compilation Errors:
+
+The type of I<VAR> must have an C<exists> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1, y => 2});
+  my $exists = exists $hash->{"x"};
+
+=head2 delete Operator
+
+=head3 delete Operator - Field Access
+
+The C<delete> operator deletes a field value and returns the deleted value.
+
+  my $deleted = delete INVOCANT->{FIELD_NAME};
+
+The field existence flag is set to 0, and the value of the field is set to 0 in the case of numeric types or C<undef> in the case of object types.
+
+I<INVOCANT-E<gt>{FIELD_NAME}> is a L<field access|/"Field Access">.
+
+The return type is the type of I<INVOCANT-E<gt>{FIELD_NAME}>.
+
+Compilation Errors:
+
+Compilation errors caused by the syntax of L<field access|/"Field Access"> could occur.
+
+The invocant of the field access must be a class type.
+
+The type of I<INVOCANT-E<gt>{FIELD_NAME}> must be an object type or a numeric type. Otherwise, a compilation error occurs.
+
+Examples:
+
+  # Examples of delete operator
+  delete $object->{point};
+  my $point = delete $object->{point};
+
+=head3 delete Operator - Hash Value Access
+
+The C<delete> operator removes the key specified by I<OPERAND> and its associated value from a hash-like object and returns the removed value.
+
+  delete VAR->{OPERAND};
+
+Unlike field access where C<{FIELD_NAME}> names a field directly, C<{OPERAND}> expects a string key expression.
+
+This operation is replaced with the following method call:
+
+  VAR->delete(OPERAND);
+
+Compilation Errors:
+
+The type of I<VAR> must have a C<delete> method. Otherwise, a compilation error occurs.
+
+Examples:
+
+  my $hash = Hash->new({x => 1, y => 2});
+  my $deleted = delete $hash->{"x"};
 
 =head2 keys Operator
 
