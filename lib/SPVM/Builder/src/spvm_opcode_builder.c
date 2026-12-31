@@ -1672,20 +1672,64 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       else if (op_assign_src->flag & SPVM_OP_C_FLAG_FIELD_ACCESS_DELETE) {
                         SPVM_OPCODE opcode = {0};
                         
-                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE);
-                        
                         SPVM_OP* op_term_invocant = op_assign_src->first;
                         int32_t typed_var_index_invocant = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_term_invocant);
+                        int32_t typed_var_index_out;
                         
-                        SPVM_FIELD* field = op_assign_src->uv.field_access->field;
+                        SPVM_FIELD_ACCESS* field_access = op_assign_src->uv.field_access;
+                        SPVM_FIELD* field = field_access->field;
+                        SPVM_TYPE* field_type = field->type;
                         
-                        opcode.operand0 = typed_var_index_invocant;
+                        if (SPVM_TYPE_is_object_type(compiler, field_type->basic_type->id, field_type->dimension, field_type->flag)) {
+                          SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_OBJECT);
+                          typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                        }
+                        else {
+                          switch (field_type->basic_type->id) {
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_BYTE);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_SHORT);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_INT: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_INT);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_LONG: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_LONG);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_FLOAT);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            case SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE: {
+                              SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_DELETE_DOUBLE);
+                              typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);
+                              break;
+                            }
+                            default: {
+                              assert(0);
+                            }
+                          }
+                        }
+                        
+                        opcode.operand0 = typed_var_index_out;
+                        opcode.operand1 = typed_var_index_invocant;
                         opcode.operand2 = field->current_basic_type->id;
                         opcode.operand3 = (uint16_t)field->index;
+                        
                         SPVM_OPCODE_LIST_push_opcode(compiler, opcode_list, &opcode);
                         
                         check_exception = 1;
-                        
                       }
                       else {
                         SPVM_OP* op_field_access = op_assign_src;
