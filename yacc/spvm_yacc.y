@@ -58,7 +58,7 @@
 %type <opval> new array_init
 %type <opval> type_check type_cast can
 %type <opval> call_method caller
-%type <opval> array_element_access field_access hash_value_access
+%type <opval> array_element_access field_access field_access_from_var hash_value_access
 %type <opval> weaken_field unweaken_field isweak_field
 %type <opval> sequential copy_fields break_point keys
 %type <opval> push pop shift unshift splice
@@ -1654,28 +1654,42 @@ hash_value_access
       $$ = SPVM_OP_build_binary_op(compiler, op_hash_value_access, $1, $3);
     }
 
-weaken_field
-  : WEAKEN var ARROW '{' field_name '}'
+field_access_from_var
+  : var ARROW '{' field_name '}'
     {
       SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
-      SPVM_OP_build_field_access(compiler, op_field_access, $2, $5);
-      $$ = SPVM_OP_build_weaken_field(compiler, $1, op_field_access);
+      SPVM_OP_build_field_access(compiler, op_field_access, $1, $4);
+      $$ = op_field_access;
+    }
+    
+weaken_field
+  : WEAKEN field_access_from_var
+    {
+      $$ = SPVM_OP_build_weaken_field(compiler, $1, $2);
     }
 
 unweaken_field
-  : UNWEAKEN var ARROW '{' field_name '}'
+  : UNWEAKEN field_access_from_var
     {
-      SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
-      SPVM_OP_build_field_access(compiler, op_field_access, $2, $5);
-      $$ = SPVM_OP_build_unweaken_field(compiler, $1, op_field_access);
+      $$ = SPVM_OP_build_unweaken_field(compiler, $1, $2);
     }
 
 isweak_field
-  : ISWEAK var ARROW '{' field_name '}'
+  : ISWEAK field_access_from_var
     {
-      SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
-      SPVM_OP_build_field_access(compiler, op_field_access, $2, $5);
-      $$ = SPVM_OP_build_isweak_field(compiler, $1, op_field_access);
+      $$ = SPVM_OP_build_isweak_field(compiler, $1, $2);
+    }
+
+exists
+  : EXISTS field_access_from_var
+    {
+      $$ = SPVM_OP_build_exists(compiler, $1, $2);
+    }
+
+delete
+  : DELETE field_access_from_var
+    {
+      $$ = SPVM_OP_build_delete(compiler, $1, $2);
     }
 
 warn
@@ -1698,22 +1712,6 @@ copy_fields
   : COPY_FIELDS operator ',' operator ',' type
     {
       $$ = SPVM_OP_build_copy_fields(compiler, $1, $2, $4, $6);
-    }
-
-exists
-  : EXISTS var ARROW '{' field_name '}'
-    {
-      SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
-      SPVM_OP_build_field_access(compiler, op_field_access, $2, $5);
-      $$ = SPVM_OP_build_exists(compiler, $1, op_field_access);
-    }
-
-delete
-  : DELETE var ARROW '{' field_name '}'
-    {
-      SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, compiler->current_file, compiler->current_line);
-      SPVM_OP_build_field_access(compiler, op_field_access, $2, $5);
-      $$ = SPVM_OP_build_delete(compiler, $1, op_field_access);
     }
 
 caller
