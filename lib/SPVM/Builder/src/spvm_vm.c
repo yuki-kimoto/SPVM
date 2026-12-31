@@ -1183,6 +1183,90 @@ int32_t SPVM_VM_call_method(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_RUNTIME_METHO
         SPVM_IMPLEMENT_DELETE(env, stack, object, (SPVM_NATIVE_FIELD*)field, &error_id);
         break;
       }
+      case SPVM_OPCODE_C_ID_DELETE_BYTE: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_BYTE(env, stack, &byte_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_SHORT: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_SHORT(env, stack, &short_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_INT: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_INT(env, stack, &int_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_LONG: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_LONG(env, stack, &long_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_FLOAT: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_FLOAT(env, stack, &float_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_DOUBLE: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_DOUBLE(env, stack, &double_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
+      case SPVM_OPCODE_C_ID_DELETE_OBJECT: {
+        SPVM_OBJ* object = object_vars[opcode->operand1];
+        int32_t field_current_basic_type_id = opcode->operand2;
+        int32_t field_index = (uint16_t)opcode->operand3;
+        
+        SPVM_RUNTIME_BASIC_TYPE* field_current_basic_type = runtime->basic_types[field_current_basic_type_id];
+        SPVM_RUNTIME_FIELD* field = &field_current_basic_type->fields[field_index];
+        int32_t field_offset = field->offset;
+        
+        SPVM_IMPLEMENT_DELETE_OBJECT(env, stack, &object_vars[opcode->operand0], object, field_offset, (SPVM_NATIVE_FIELD*)field, &error_id);
+        break;
+      }
       case SPVM_OPCODE_C_ID_GET_CLASS_VAR_BYTE: {
         int32_t class_var_current_basic_type_id = opcode->operand1;
         int32_t class_var_index = opcode->operand2;
