@@ -2724,18 +2724,12 @@ SPVM_OP* SPVM_OP_build_can(SPVM_COMPILER* compiler, SPVM_OP* op_can, SPVM_OP* op
 
 SPVM_OP* SPVM_OP_build_weaken_field(SPVM_COMPILER* compiler, SPVM_OP* op_weaken, SPVM_OP* op_field_access) {
   
-  SPVM_OP* op_weaken_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_WEAKEN_FIELD, op_weaken->file, op_weaken->line);
-  SPVM_OP_insert_child(compiler, op_weaken_field, op_weaken_field->last, op_field_access);
-  
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_WEAKEN;
   
   return op_field_access;
 }
 
 SPVM_OP* SPVM_OP_build_unweaken_field(SPVM_COMPILER* compiler, SPVM_OP* op_unweaken, SPVM_OP* op_field_access) {
-  
-  SPVM_OP* op_unweaken_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_UNWEAKEN_FIELD, op_unweaken->file, op_unweaken->line);
-  SPVM_OP_insert_child(compiler, op_unweaken_field, op_unweaken_field->last, op_field_access);
   
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_UNWEAKEN;
   
@@ -2744,8 +2738,6 @@ SPVM_OP* SPVM_OP_build_unweaken_field(SPVM_COMPILER* compiler, SPVM_OP* op_unwea
 
 SPVM_OP* SPVM_OP_build_isweak_field(SPVM_COMPILER* compiler, SPVM_OP* op_isweak, SPVM_OP* op_field_access) {
   
-  SPVM_OP* op_isweak_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ISWEAK_FIELD, op_isweak->file, op_isweak->line);
-  SPVM_OP_insert_child(compiler, op_isweak_field, op_isweak_field->last, op_field_access);
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_ISWEAK;
   
   return op_field_access;
@@ -2753,7 +2745,6 @@ SPVM_OP* SPVM_OP_build_isweak_field(SPVM_COMPILER* compiler, SPVM_OP* op_isweak,
 
 SPVM_OP* SPVM_OP_build_exists_field(SPVM_COMPILER* compiler, SPVM_OP* op_exists_field, SPVM_OP* op_field_access) {
   
-  SPVM_OP_insert_child(compiler, op_exists_field, op_exists_field->last, op_field_access);
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_EXISTS;
   
   return op_field_access;
@@ -2761,7 +2752,6 @@ SPVM_OP* SPVM_OP_build_exists_field(SPVM_COMPILER* compiler, SPVM_OP* op_exists_
 
 SPVM_OP* SPVM_OP_build_delete_field(SPVM_COMPILER* compiler, SPVM_OP* op_delete_field, SPVM_OP* op_field_access) {
   
-  SPVM_OP_insert_child(compiler, op_delete_field, op_delete_field->last, op_field_access);
   op_field_access->flag |= SPVM_OP_C_FLAG_FIELD_ACCESS_DELETE;
   
   return op_field_access;
