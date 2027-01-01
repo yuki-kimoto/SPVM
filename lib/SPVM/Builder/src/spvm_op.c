@@ -2037,15 +2037,7 @@ SPVM_OP* SPVM_OP_build_anon_method(SPVM_COMPILER* compiler, SPVM_OP* op_method) 
 SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_field, SPVM_OP* op_name_field, SPVM_OP* op_attributes, SPVM_OP* op_type, SPVM_OP* op_default) {
   
   int32_t is_decl_var_in_anon_method = 0;
-  if (!op_name_field) {
-    
-    assert(op_default->id == SPVM_OP_C_ID_VAR);
-    
-    op_name_field = SPVM_OP_new_op_name(compiler, op_default->uv.var->name + 1, op_default->file, op_default->line);
-    
-    is_decl_var_in_anon_method = 1;
-  }
-  else if (op_name_field->id == SPVM_OP_C_ID_VAR) {
+  if (op_name_field->id == SPVM_OP_C_ID_VAR) {
     op_name_field = SPVM_OP_new_op_name(compiler, op_name_field->uv.var->name + 1, op_name_field->file, op_name_field->line);
     
     is_decl_var_in_anon_method = 1;

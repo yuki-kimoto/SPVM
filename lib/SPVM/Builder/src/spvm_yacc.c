@@ -4129,7 +4129,7 @@ yyreduce:
     {
       SPVM_OP* op_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_FIELD, (yyvsp[-3].opval)->file, (yyvsp[-3].opval)->line);
       
-      (yyval.opval) = SPVM_OP_build_anon_method_field(compiler, op_field, NULL, (yyvsp[-1].opval), (yyvsp[0].opval), (yyvsp[-3].opval));
+      (yyval.opval) = SPVM_OP_build_anon_method_field(compiler, op_field, (yyvsp[-3].opval), (yyvsp[-1].opval), (yyvsp[0].opval), (yyvsp[-3].opval));
     }
 #line 4135 "lib/SPVM/Builder/src/spvm_yacc.c" /* yacc.c:1646  */
     break;
