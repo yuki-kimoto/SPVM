@@ -2276,6 +2276,11 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_EXTENDS);
                   keyword_token = EXTENDS;
                 }
+                else if (strcmp(symbol_name, "error_type_is") == 0) {
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_ERROR);
+                  keyword_token = IS_ERROR;
+                }
+                
                 break;
               }
               case 'f' : {

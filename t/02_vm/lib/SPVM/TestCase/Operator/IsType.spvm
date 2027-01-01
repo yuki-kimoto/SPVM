@@ -255,7 +255,16 @@ class TestCase::Operator::IsType {
         return 0;
       }
     }
-
+    
+    # Use error_type_is. is_error is deprecated in favor of error_type_is
+    {
+      my $error_basic_type_id = basic_type_id Error;
+      
+      unless ($error_basic_type_id error_type_is Error) {
+        return 0;
+      }
+    }
+    
     {
       my $error_system_basic_type_id = basic_type_id Error::System;
       
