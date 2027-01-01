@@ -1,5 +1,13 @@
 Version history for SPVM
 
+0.990215 2027-01-01
+  [New Features]
+    - Add `compile_type_is`, `is`, and `error_type_is` keyword aliases for `is_compile_type`, `is_type`, and `is_error` operators.
+  [Changes]
+    - Unify lexer symbol-name expectation handling into `expect_symbol_name` and allow keyword-named methods in `can`.
+  [Deprecated Features]
+    - `is_compile_type`, `is_type`, and `is_error` operators are deprecated in favor of `compile_type_is`, `is`, and `error_type_is`.
+
 0.990214 2026-12-31
   [New Features]
     - Add `weaken`, `unweaken`, `isweak`, `exists`, and `delete` hash-value operators lowering to corresponding method calls (`$var->{key}` syntax).
