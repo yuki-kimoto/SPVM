@@ -13,6 +13,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Run pre.pl
+        if: ${{ hashFiles('.github/workflows/pre.pl') != '' }}
+        run: perl .github/workflows/pre.pl
       - name: Perl version
         run: perl -V
       - name: Perl config
@@ -34,8 +37,6 @@ jobs:
       - run: perl Makefile.PL INSTALL_BASE="${{ github.workspace }}/.tmp/mylib"
       - run: make
       - run: make test
-      - name: Test downstream modules
-        if: hashFiles('.github/workflows/enable/downstream') != ''
-        run: |
-          make install
-          perl cpanm -v -L .tmp/mylib --cpanfile .github/workflows/enable/downstream-cpanfile --installdeps .
+      - name: Run post.pl
+        if: ${{ hashFiles('.github/workflows/post.pl') != '' }}
+        run: perl .github/workflows/post.pl
