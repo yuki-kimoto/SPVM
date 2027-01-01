@@ -1,5 +1,13 @@
 Version history for SPVM
 
+0.990216 2027-01-01
+  [Incompatible Changes]
+    - `byte[]` operands in `.` operator are no longer concatenated as raw byte sequences; like other non-string objects and arrays, they are now stringified as `TypeName[](0x...)`.
+  [Changes]
+    - Allow object and array operands in `.` operator and stringify non-string objects/arrays as `TypeName(0x...)` in `SPVM_API_concat_no_mortal`.
+  [Internal Changes]
+    - Rename `STRING_CONCAT` to `CONCAT` across compiler, VM, and precompiler.
+
 0.990215 2027-01-01
   [New Features]
     - Add `compile_type_is`, `is`, and `error_type_is` keyword aliases for `is_compile_type`, `is_type`, and `is_error` operators.
