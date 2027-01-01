@@ -320,7 +320,12 @@ class TestCase::Interface {
       if ($pointable can not_impl) {
         return 0;
       }
-
+      
+      # Use the same name as keyword
+      if ($pointable can int) {
+        return 0;
+      }
+      
       unless ($pointable can "") {
         return 0;
       }

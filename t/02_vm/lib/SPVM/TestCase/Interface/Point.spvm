@@ -6,4 +6,5 @@ class TestCase::Interface::Point : interface_t {
   method to_string : string ();
   method not_impl : string ($num : long);
   method : string ($num : int);
+  method int : string ();
 }

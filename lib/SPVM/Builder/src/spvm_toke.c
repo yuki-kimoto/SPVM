@@ -2144,6 +2144,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                 }
                 else if (strcmp(symbol_name, "can") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_CAN);
+                  compiler->expect_symbol_name = 1;
                   keyword_token = CAN;
                 }
                 else if (strcmp(symbol_name, "caller") == 0) {
