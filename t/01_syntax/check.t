@@ -2013,7 +2013,7 @@ use Test::More;
     my $source = [
       'class MyClass { use Point; static method main : int () { my $point = Point->new; warn "AAA " . type_name $point . " " . $point can splitpath; } }',
     ];
-    compile_not_ok($source, 'The right operand type of . operator must be string type or byte[] type');
+    compile_not_ok($source, 'The invocant of can operator must be a class type or an interface type.');
   }
   
   {
