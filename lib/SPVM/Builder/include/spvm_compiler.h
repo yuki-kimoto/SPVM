@@ -79,10 +79,7 @@ struct spvm_compiler {
   char* next_string_literal_ch_ptr;
   
   // Expect method name
-  int8_t expect_method_name;
-  
-  // Expect field name
-  int8_t expect_field_name;
+  int8_t expect_symbol_name;
   
   int8_t expect_hash_dereference;
   

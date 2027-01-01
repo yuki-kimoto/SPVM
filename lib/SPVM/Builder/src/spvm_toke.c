@@ -52,12 +52,8 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
   compiler->previous_token_is_heredoc = 0;
   
   // Expect method name
-  int32_t expect_method_name = compiler->expect_method_name;
-  compiler->expect_method_name = 0;
-  
-  // Expect field name
-  int32_t expect_field_name = compiler->expect_field_name;
-  compiler->expect_field_name = 0;
+  int32_t expect_symbol_name = compiler->expect_symbol_name;
+  compiler->expect_symbol_name = 0;
   
   int32_t expect_hash_dereference = compiler->expect_hash_dereference;
   compiler->expect_hash_dereference = 0;
@@ -235,7 +231,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
         else if (*compiler->ch_ptr == '>') {
           compiler->ch_ptr++;
           yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_DO_NOTHING);
-          compiler->expect_method_name = 1;
+          compiler->expect_symbol_name = 1;
           compiler->before_token_is_arrow = 1;
           
           return ARROW;
@@ -405,7 +401,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
         // &foo - Current module
         else if (SPVM_TOKE_isalpha_ascii(compiler, *compiler->ch_ptr) || *compiler->ch_ptr == '_') {
           yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_OUTMOST_CLASS);
-          compiler->expect_method_name = 1;
+          compiler->expect_symbol_name = 1;
           return OUTMOST_CLASS;
         }
         // &
@@ -1586,7 +1582,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
         
         // Expect field name
         if (before_token_is_arrow && ch == '{') {
-          compiler->expect_field_name = 1;
+          compiler->expect_symbol_name = 1;
         }
         
         return (int) (uint8_t) ch;
@@ -2091,10 +2087,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
           if (next_is_fat_camma) {
             // None
           }
-          else if (expect_method_name) {
-            // None
-          }
-          else if (expect_field_name) {
+          else if (expect_symbol_name) {
             // None
           }
           else {
@@ -2312,7 +2305,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
               case 'h' : {
                 if (strcmp(symbol_name, "has") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_FIELD);
-                  compiler->expect_field_name = 1;
+                  compiler->expect_symbol_name = 1;
                   keyword_token = HAS;
                 }
                 break;
@@ -2421,7 +2414,7 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   SPVM_OP* op_method = SPVM_TOKE_new_op_with_column(compiler, SPVM_OP_C_ID_METHOD, column);
                   yylvalp->opval = op_method;
                   
-                  compiler->expect_method_name = 1;
+                  compiler->expect_symbol_name = 1;
                   
                   keyword_token = METHOD;
                 }
