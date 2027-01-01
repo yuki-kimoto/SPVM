@@ -1192,6 +1192,92 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
 }
 
   
+void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method) {
+  
+  if (!method->op_block) {
+    return;
+  }
+  
+  SPVM_LIST* var_decl_stack = SPVM_LIST_new(compiler->current_each_compile_allocator, 0, SPVM_ALLOCATOR_C_ALLOC_TYPE_PERMANENT);
+  SPVM_LIST* var_decl_scope_base_stack = SPVM_LIST_new(compiler->current_each_compile_allocator, 0, SPVM_ALLOCATOR_C_ALLOC_TYPE_PERMANENT);
+  
+  SPVM_OP* op_root = method->op_block;
+  SPVM_OP* op_cur = op_root;
+  int32_t finish = 0;
+  while (op_cur) {
+    // Preorder traversal
+    switch (op_cur->id) {
+      case SPVM_OP_C_ID_BLOCK: {
+        SPVM_BLOCK* block = op_cur->uv.block;
+        if (!block->no_scope) {
+          int32_t block_var_decl_base = var_decl_stack->length;
+          SPVM_LIST_push(var_decl_scope_base_stack, (void*)(intptr_t)block_var_decl_base);
+        }
+        break;
+      }
+    }
+    
+    if (op_cur->first) {
+      op_cur = op_cur->first;
+    }
+    else {
+      while (1) {
+        // Postorder traversal
+        switch (op_cur->id) {
+          case SPVM_OP_C_ID_BLOCK: {
+            SPVM_BLOCK* block = op_cur->uv.block;
+            if (!block->no_scope) {
+              assert(var_decl_scope_base_stack->length > 0);
+              int32_t block_var_decl_base = (intptr_t)SPVM_LIST_pop(var_decl_scope_base_stack);
+              int32_t var_decl_stack_pop_count = var_decl_stack->length - block_var_decl_base;
+              for (int32_t i = 0; i < var_decl_stack_pop_count; i++) {
+                SPVM_LIST_pop(var_decl_stack);
+              }
+            }
+            break;
+          }
+          case SPVM_OP_C_ID_VAR: {
+            SPVM_VAR* var = op_cur->uv.var;
+            
+            if (var->is_declaration && var->var_decl) {
+              SPVM_LIST_push(var_decl_stack, var->var_decl);
+            }
+            
+            SPVM_VAR_DECL* found_var_decl = NULL;
+            for (int32_t i = var_decl_stack->length - 1; i >= 0; i--) {
+              SPVM_VAR_DECL* var_decl = SPVM_LIST_get(var_decl_stack, i);
+              assert(var_decl);
+              if (strcmp(var->name, var_decl->var->name) == 0) {
+                found_var_decl = var_decl;
+                break;
+              }
+            }
+            
+            (void)found_var_decl;
+            break;
+          }
+        }
+        
+        if (op_cur == op_root) {
+          finish = 1;
+          break;
+        }
+        
+        if (op_cur->moresib) {
+          op_cur = SPVM_OP_sibling(compiler, op_cur);
+          break;
+        }
+        else {
+          op_cur = op_cur->sibparent;
+        }
+      }
+      if (finish) {
+        break;
+      }
+    }
+  }
+}
+
 void SPVM_CHECK_check_asts(SPVM_COMPILER* compiler) {
   for (int32_t basic_type_id = compiler->basic_types_base_id; basic_type_id < compiler->basic_types->length; basic_type_id++) {
     SPVM_BASIC_TYPE* basic_type = SPVM_LIST_get(compiler->basic_types, basic_type_id);
