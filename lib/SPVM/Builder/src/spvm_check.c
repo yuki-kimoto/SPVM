@@ -765,6 +765,33 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
     for (int32_t i = 0; i < methods->length; i++) {
       SPVM_METHOD* method = SPVM_LIST_get(methods, i);
       
+      // Declare local variable for fields in anon method
+      if (basic_type->is_generated_from_anon_method && method->anon_method_fields && method->op_block) {
+        SPVM_OP* op_block = method->op_block;
+        SPVM_OP* op_anon_method_field_var_decl_start = method->op_anon_method_field_var_decl_start;
+        if (op_anon_method_field_var_decl_start) {
+          SPVM_OP* op_list_statement = op_block->first;
+          
+          // Process "self" field last to avoid overriding invocant
+          for (int32_t field_index = 0; field_index < method->anon_method_fields->length; field_index++) {
+            SPVM_FIELD* field = SPVM_LIST_get(method->anon_method_fields, field_index);
+            if (field->is_decl_var_in_anon_method && strcmp(field->name, "self") == 0) {
+              SPVM_OP* op_assign_var_decl = SPVM_OP_build_anon_method_var_decl(compiler, op_anon_method_field_var_decl_start, field);
+              SPVM_OP_insert_child(compiler, op_list_statement, op_anon_method_field_var_decl_start, op_assign_var_decl);
+            }
+          }
+          
+          // Process non-self fields first
+          for (int32_t field_index = 0; field_index < method->anon_method_fields->length; field_index++) {
+            SPVM_FIELD* field = SPVM_LIST_get(method->anon_method_fields, field_index);
+            if (field->is_decl_var_in_anon_method && strcmp(field->name, "self") != 0) {
+              SPVM_OP* op_assign_var_decl = SPVM_OP_build_anon_method_var_decl(compiler, op_anon_method_field_var_decl_start, field);
+              SPVM_OP_insert_child(compiler, op_list_statement, op_anon_method_field_var_decl_start, op_assign_var_decl);
+            }
+          }
+        }
+      }
+      
       // Argument limit check
       int32_t args_width = 0;
       SPVM_TYPE* last_arg_type = NULL;
@@ -1012,8 +1039,8 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
             }
           }
           else if (SPVM_TYPE_is_object_type(compiler, arg_type->basic_type->id, arg_type->dimension, arg_type->flag)
-           || SPVM_TYPE_is_ref_type(compiler, arg_type->basic_type->id, arg_type->dimension, arg_type->flag
-           || SPVM_TYPE_is_mulnum_type(compiler, arg_type->basic_type->id, arg_type->dimension, arg_type->flag)))
+           || SPVM_TYPE_is_ref_type(compiler, arg_type->basic_type->id, arg_type->dimension, arg_type->flag)
+           || SPVM_TYPE_is_mulnum_type(compiler, arg_type->basic_type->id, arg_type->dimension, arg_type->flag))
           {
             if (op_arg_default->id != SPVM_OP_C_ID_UNDEF) {
               SPVM_COMPILER_error(compiler, "The default value of the optional argument %s must be undef.\n  at %s line %d", arg_var_decl->var->name, method->op_method->file, method->op_method->line);
@@ -1213,7 +1240,6 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
   }
 }
 
-  
 void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method) {
   
   if (!method->op_block) {
