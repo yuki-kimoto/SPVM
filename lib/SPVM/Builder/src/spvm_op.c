@@ -2046,9 +2046,6 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
     is_decl_var_in_anon_method = 1;
   }
   else if (op_name_field->id == SPVM_OP_C_ID_VAR) {
-    
-    assert(op_default->id == SPVM_OP_C_ID_VAR);
-    
     op_name_field = SPVM_OP_new_op_name(compiler, op_name_field->uv.var->name + 1, op_name_field->file, op_name_field->line);
     
     is_decl_var_in_anon_method = 1;
