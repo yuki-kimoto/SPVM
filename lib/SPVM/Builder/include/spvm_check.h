@@ -38,8 +38,6 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler);
 
 void SPVM_CHECK_check_asts(SPVM_COMPILER* compiler);
 
-void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method);
-
 void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method);
 
 void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method);
@@ -81,5 +79,9 @@ SPVM_OP* SPVM_CHECK_apply_union_type_mapping(SPVM_COMPILER* compiler, SPVM_OP* o
 SPVM_OP* SPVM_CHECK_new_op_name_tmp_var(SPVM_COMPILER* compiler, const char* file, int32_t line);
 
 void SPVM_CHECK_sort_basic_types(SPVM_COMPILER* compiler);
+
+void SPVM_CHECK_check_anon_method_fields(SPVM_COMPILER* compiler);
+
+void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method);
 
 #endif
