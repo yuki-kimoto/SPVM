@@ -286,6 +286,25 @@ class TestCase::Operator::AnonMethod {
       }
     }
     
+    # Anon method field default value with outer variable declarations
+    {
+      my $default1 = 7;
+      my $default2 = 10;
+      my $var1 : int;
+      my $var2 : int;
+      my $object = [$var1 : = $default1, $var2 : = $default2] method : int () {
+        
+        my $total = $var1 + $var2;
+        
+        return $total;
+      };
+      
+      my $total = $object->();
+      unless ($total == 17) {
+        return 0;
+      }
+    }
+    
     return 1;
   }
 
