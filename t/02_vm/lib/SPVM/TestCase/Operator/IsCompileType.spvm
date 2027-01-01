@@ -14,6 +14,14 @@ class TestCase::Operator::IsCompileType {
       }
     }
     
+    # Use compile_type_is. is_compile_type is deprecated in favor of compile_type_is
+    {
+      my $value : int;
+      unless ($value compile_type_is int) {
+        return 0;
+      }
+    }
+    
     {
       my $value : int[];
       unless ($value is_compile_type int[]) {
