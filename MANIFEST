@@ -694,6 +694,7 @@ t/02_vm/05_op/caller.t
 t/02_vm/05_op/class_var_access.t
 t/02_vm/05_op/comparison_operator.t
 t/02_vm/05_op/compile_type_name.t
+t/02_vm/05_op/concat.t
 t/02_vm/05_op/condition_evaluation.t
 t/02_vm/05_op/constant.t
 t/02_vm/05_op/copy.t
@@ -730,7 +731,6 @@ t/02_vm/05_op/say.t
 t/02_vm/05_op/scope.t
 t/02_vm/05_op/sequential.t
 t/02_vm/05_op/special_assign.t
-t/02_vm/05_op/string_concatenation.t
 t/02_vm/05_op/string_data.t
 t/02_vm/05_op/subtraction.t
 t/02_vm/05_op/ternary_op.t

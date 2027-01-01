@@ -4011,22 +4011,96 @@ void SPVM_API_print_stderr(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* string
 
 SPVM_OBJECT* SPVM_API_concat_no_mortal(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* string1, SPVM_OBJECT* string2) {
   
-  int32_t string1_length = SPVM_API_length(env, stack, string1);
-  int32_t string2_length = SPVM_API_length(env, stack, string2);
+  int32_t string1_is_string = (string1 != NULL) && SPVM_API_is_string(env, stack, string1);
+  int32_t string2_is_string = (string2 != NULL) && SPVM_API_is_string(env, stack, string2);
   
-  int32_t string3_length = string1_length + string2_length;
+  const char* type_name1 = NULL;
+  int32_t type_name1_len = 0;
+  int32_t dim1 = 0;
+  int32_t addr1_len = 0;
+  int32_t len1 = 0;
+  if (string1 != NULL) {
+    if (string1_is_string) {
+      len1 = SPVM_API_length(env, stack, string1);
+    }
+    else {
+      type_name1 = SPVM_API_get_object_basic_type_name(env, stack, string1);
+      type_name1_len = (int32_t)strlen(type_name1);
+      dim1 = string1->type_dimension;
+      addr1_len = snprintf(NULL, 0, "(0x%" PRIxPTR ")", (uintptr_t)string1);
+      if (addr1_len < 0) {
+        addr1_len = 0;
+      }
+      len1 = type_name1_len + dim1 * 2 + addr1_len;
+    }
+  }
+  
+  const char* type_name2 = NULL;
+  int32_t type_name2_len = 0;
+  int32_t dim2 = 0;
+  int32_t addr2_len = 0;
+  int32_t len2 = 0;
+  if (string2 != NULL) {
+    if (string2_is_string) {
+      len2 = SPVM_API_length(env, stack, string2);
+    }
+    else {
+      type_name2 = SPVM_API_get_object_basic_type_name(env, stack, string2);
+      type_name2_len = (int32_t)strlen(type_name2);
+      dim2 = string2->type_dimension;
+      addr2_len = snprintf(NULL, 0, "(0x%" PRIxPTR ")", (uintptr_t)string2);
+      if (addr2_len < 0) {
+        addr2_len = 0;
+      }
+      len2 = type_name2_len + dim2 * 2 + addr2_len;
+    }
+  }
+  
+  int32_t string3_length = len1 + len2;
   SPVM_OBJECT* string3 = SPVM_API_new_string_no_mortal(env, stack, NULL, string3_length);
   
   if (string3) {
-    const char* string1_bytes = SPVM_API_get_chars(env, stack, string1);
-    const char* string2_bytes = SPVM_API_get_chars(env, stack, string2);
-    char* string3_bytes = (char*)SPVM_API_get_chars(env, stack, string3);
+    char* dst = (char*)SPVM_API_get_chars(env, stack, string3);
     
-    if (string1_length > 0) {
-      memcpy(string3_bytes, string1_bytes, string1_length);
+    if (string1 != NULL) {
+      if (string1_is_string) {
+        if (len1 > 0) {
+          memcpy(dst, SPVM_API_get_chars(env, stack, string1), len1);
+        }
+      }
+      else {
+        int32_t pos = 0;
+        // Copy basic type name and array dimensions
+        memcpy(dst + pos, type_name1, type_name1_len);
+        pos += type_name1_len;
+        for (int32_t i = 0; i < dim1; i++) {
+          memcpy(dst + pos, "[]", 2);
+          pos += 2;
+        }
+        if (addr1_len > 0) {
+          snprintf(dst + pos, (size_t)addr1_len + 1, "(0x%" PRIxPTR ")", (uintptr_t)string1);
+        }
+      }
     }
-    if (string2_length) {
-      memcpy(string3_bytes + string1_length, string2_bytes, string2_length);
+    
+    if (string2 != NULL) {
+      if (string2_is_string) {
+        if (len2 > 0) {
+          memcpy(dst + len1, SPVM_API_get_chars(env, stack, string2), len2);
+        }
+      }
+      else {
+        int32_t pos = len1;
+        memcpy(dst + pos, type_name2, type_name2_len);
+        pos += type_name2_len;
+        for (int32_t i = 0; i < dim2; i++) {
+          memcpy(dst + pos, "[]", 2);
+          pos += 2;
+        }
+        if (addr2_len > 0) {
+          snprintf(dst + pos, (size_t)addr2_len + 1, "(0x%" PRIxPTR ")", (uintptr_t)string2);
+        }
+      }
     }
   }
   

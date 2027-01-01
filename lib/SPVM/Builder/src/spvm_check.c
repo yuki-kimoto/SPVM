@@ -2127,8 +2127,8 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                 }
               }
               // Left type is not string type or byte array type
-              else if (!SPVM_TYPE_is_string_or_byte_array_type(compiler, left_operand_type->basic_type->id, left_operand_type->dimension, left_operand_type->flag)) {
-                SPVM_COMPILER_error(compiler, "The left operand type of . operator must be string type or byte[] type.\n  at %s line %d", op_cur->file, op_cur->line);
+              else if (!SPVM_TYPE_is_object_type(compiler, left_operand_type->basic_type->id, left_operand_type->dimension, left_operand_type->flag)) {
+                SPVM_COMPILER_error(compiler, "The left operand type of . operator must be object type.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               
@@ -2140,8 +2140,8 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                 }
               }
               // Right operand is not string type or byte array type
-              else if (!SPVM_TYPE_is_string_or_byte_array_type(compiler, right_operand_type->basic_type->id, right_operand_type->dimension, right_operand_type->flag)) {
-                SPVM_COMPILER_error(compiler, "The right operand type of . operator must be string type or byte[] type.\n  at %s line %d", op_cur->file, op_cur->line);
+              else if (!SPVM_TYPE_is_object_type(compiler, right_operand_type->basic_type->id, right_operand_type->dimension, right_operand_type->flag)) {
+                SPVM_COMPILER_error(compiler, "The right operand type of . operator must be object type.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               

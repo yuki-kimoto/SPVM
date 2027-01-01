@@ -1166,7 +1166,7 @@ And it performs L<numeric-to-string conversion|/"Numeric-to-String Conversion"> 
 
 And it concats I<LEFT_OPERAND> and I<RIGHT_OPERAND>, and returns its return value.
 
-The type of I<LEFT_OPERAND> and I<RIGHT_OPERAND> are allowed to be the byte[] type.
+If I<LEFT_OPERAND> or I<RIGHT_OPERAND> is an object type (other than C<string>) or an array type, it is converted to a string in the format C<TypeName(0x...)>.
 
 The return type is string type.
 
@@ -1178,9 +1178,9 @@ I<RIGHT_OPERAND> must be defined. Otherwise, an exception is thrown.
 
 Compilation Errors:
 
-The type of I<LEFT_OPERAND> must be string type, the byte[] type, or a numeric type. Otherwise, a compilation error occurs.
+The type of I<LEFT_OPERAND> must be string type, a numeric type, an object type, or an array type. Otherwise, a compilation error occurs.
 
-The type of I<RIGHT_OPERAND> must be string type, the byte[] type, or a numeric type. Otherwise, a compilation error occurs.
+The type of I<RIGHT_OPERAND> must be string type, a numeric type, an object type, or an array type. Otherwise, a compilation error occurs.
 
 Examples:
   

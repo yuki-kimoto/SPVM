@@ -328,12 +328,12 @@ use Test::More;
 # .
 {
   {
-    my $source = 'class MyClass { static method main : void () { Int->new(1) . "foo"; } }';
-    compile_not_ok($source, 'The left operand type of . operator must be string type or byte[] type');
+    my $source = 'class MyClass { static method main : void () { my $num = 1; my $num_ref = \$num; $num_ref . "foo"; } }';
+    compile_not_ok($source, 'The left operand type of . operator must be object type');
   }
   {
-    my $source = 'class MyClass { static method main : void () { "foo" . Int->new(1); } }';
-    compile_not_ok($source, 'The right operand type of . operator must be string type or byte[] type');
+    my $source = 'class MyClass { static method main : void () { my $num = 1; my $num_ref = \$num; "foo" . $num_ref;} }';
+    compile_not_ok($source, 'The right operand type of . operator must be object type');
   }
 }
 

@@ -1,4 +1,7 @@
 class TestCase::Operator::Concat {
+  
+  use Fn;
+  
   static method concat_empty_string : int () {
     {
       my $text = "abc" . "";
@@ -37,37 +40,96 @@ class TestCase::Operator::Concat {
     {
       my $string = "abc" . "def";
       unless ($string isa string) {
+        diag;
         return 0;
       }
       unless ($string eq "abcdef") {
+        diag;
         return 0;
       }
     }
-
-    {
-      my $string = "abc" . (byte[])"def";
-      unless ($string isa string) {
-        return 0;
-      }
-      unless ($string eq "abcdef") {
-        return 0;
-      }
-    }
-
-    {
-      my $string = (byte[])"abc" . "def";
-      unless ($string isa string) {
-        return 0;
-      }
-      unless ($string eq "abcdef") {
-        return 0;
-      }
-    }
-
     
     return 1;
   }
-
+  
+  static method concat_address : int () {
+    
+    {
+      my $obj = Int->new(1);
+      my $string = "obj=" . $obj;
+      unless ($string isa string) {
+        diag;
+        return 0;
+      }
+      unless (Fn->index($string, "obj=Int(0x") == 0) {
+        diag;
+        return 0;
+      }
+      my $end = Fn->index($string, ")");
+      unless ($end > Fn->length("obj=Int(0x") && $end == Fn->length($string) - 1) {
+        diag;
+        return 0;
+      }
+    }
+    
+    {
+      my $obj = Int->new(1);
+      my $string = $obj . "=obj";
+      unless ($string isa string) {
+        diag;
+        return 0;
+      }
+      unless (Fn->index($string, "Int(0x") == 0) {
+        diag;
+        return 0;
+      }
+      my $close = Fn->index($string, ")=obj");
+      unless ($close > Fn->length("Int(0x") && $close + Fn->length(")=obj") == Fn->length($string)) {
+        diag;
+        return 0;
+      }
+    }
+    
+    {
+      my $array = (byte[])"abc";
+      my $string = "arr=" . $array;
+      unless ($string isa string) {
+        diag;
+        return 0;
+      }
+      unless (Fn->index($string, "arr=byte[](0x") == 0) {
+        diag;
+        return 0;
+      }
+      my $end = Fn->index($string, ")");
+      unless ($end > Fn->length("arr=byte[](0x") && $end == Fn->length($string) - 1) {
+        diag;
+        return 0;
+      }
+    }
+    
+    {
+      my $array = new byte[][1];
+      my $string = "arr=" . $array;
+      unless ($string isa string) {
+        diag;
+        return 0;
+      }
+      
+      unless (Fn->index($string, "arr=byte[][](0x") == 0) {
+        diag;
+        return 0;
+      }
+      my $end = Fn->index($string, ")");
+      unless ($end > Fn->length("arr=byte[][](0x") && $end == Fn->length($string) - 1) {
+        diag;
+        return 0;
+      }
+    }
+    
+    return 1;
+  }
+  
   static method concat_left_is_number : int () {
     
     my $string = 13 . "abc";
@@ -78,7 +140,7 @@ class TestCase::Operator::Concat {
     
     return 1;
   }
-
+  
   static method concat_right_is_number : int () {
     
     my $string = "abc" . 0.25;
@@ -89,7 +151,7 @@ class TestCase::Operator::Concat {
     
     return 1;
   }
-
+  
   static method concat_left_is_undef : int () {
     
     eval {
@@ -100,12 +162,12 @@ class TestCase::Operator::Concat {
     unless ($@) {
       return 0;
     }
-
+    
     $@ = undef;
     
     return 1;
   }
-
+  
   static method concat_right_is_undef : int () {
     
     eval {
@@ -116,7 +178,7 @@ class TestCase::Operator::Concat {
     unless ($@) {
       return 0;
     }
-
+    
     $@ = undef;
     
     return 1;

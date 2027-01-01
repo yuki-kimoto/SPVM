@@ -22,6 +22,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::Operator::Concat->concat_string);
   ok(SPVM::TestCase::Operator::Concat->concat_left_is_number);
   ok(SPVM::TestCase::Operator::Concat->concat_right_is_number);
+  ok(SPVM::TestCase::Operator::Concat->concat_address);
 }
 
 # Concat exception
