@@ -2469,7 +2469,11 @@ SPVM_OP* SPVM_OP_build_new(SPVM_COMPILER* compiler, SPVM_OP* op_new, SPVM_OP* op
       SPVM_OP_build_assign(compiler, op_assign_new, op_var_invocant_new, op_new);
       SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_assign_new);
       
-      for (int32_t caputre_index = 0; caputre_index < anon_method->anon_method_fields->length; caputre_index++) {
+      // $invocant
+      SPVM_OP* op_var_invocant_ret = SPVM_OP_clone_op_var(compiler, op_var_invocant_new);
+      SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_var_invocant_ret);
+      
+      for (int32_t caputre_index = anon_method->anon_method_fields->length - 1; caputre_index >= 0; caputre_index--) {
         SPVM_FIELD* anon_method_field = SPVM_LIST_get(anon_method->anon_method_fields, caputre_index);
         const char* anon_method_field_name = anon_method_field->name;
         SPVM_OP* op_anon_method_field_default = anon_method_field->op_anon_method_field_default;
@@ -2483,13 +2487,9 @@ SPVM_OP* SPVM_OP_build_new(SPVM_COMPILER* compiler, SPVM_OP* op_new, SPVM_OP* op
           SPVM_OP_build_field_access(compiler, op_field_access, op_invocant_set_field, op_name_field);
           SPVM_OP* op_assign_field_access = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ASSIGN, op_new->file, op_new->line);
           SPVM_OP_build_assign(compiler, op_assign_field_access, op_field_access, op_anon_method_field_default);
-          SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_assign_field_access);
+          SPVM_OP_insert_child(compiler, op_sequence, op_sequence->first, op_assign_field_access);
         }
       }
-      
-      // $invocant
-      SPVM_OP* op_var_invocant_ret = SPVM_OP_clone_op_var(compiler, op_var_invocant_new);
-      SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_var_invocant_ret);
       
       op_new = op_sequence;
     }
