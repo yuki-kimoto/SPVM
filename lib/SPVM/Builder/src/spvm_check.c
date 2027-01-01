@@ -247,6 +247,11 @@ void SPVM_CHECK_check_basic_types(SPVM_COMPILER* compiler) {
   
   SPVM_CHECK_sort_basic_types(compiler);
   
+  SPVM_CHECK_check_anon_method_fields(compiler);
+  if (SPVM_COMPILER_get_error_messages_length(compiler) > 0) {
+    return;
+  }
+  
   SPVM_CHECK_check_basic_types_relation(compiler);
   if (SPVM_COMPILER_get_error_messages_length(compiler) > 0) {
     return;
@@ -403,6 +408,23 @@ void SPVM_CHECK_check_basic_types_relation(SPVM_COMPILER* compiler) {
     SPVM_METHOD* found_destroy_method = SPVM_CHECK_search_method(compiler, basic_type, "DESTROY");
     
     basic_type->destroy_method = found_destroy_method;
+  }
+}
+
+void SPVM_CHECK_check_anon_method_fields(SPVM_COMPILER* compiler) {
+  for (int32_t basic_type_id = compiler->basic_types_base_id; basic_type_id < compiler->basic_types->length; basic_type_id++) {
+    SPVM_BASIC_TYPE* basic_type = SPVM_LIST_get(compiler->basic_types, basic_type_id);
+    
+    int32_t compile_error = 0;
+    for (int32_t method_index = 0; method_index < basic_type->methods->length; method_index++) {
+      SPVM_METHOD* method = SPVM_LIST_get(basic_type->methods, method_index);
+      if (method->op_block) {
+        SPVM_CHECK_check_ast_anon_method_fields(compiler, basic_type, method);
+        if (SPVM_COMPILER_get_error_messages_length(compiler) > 0) {
+          return;
+        }
+      }
+    }
   }
 }
 
