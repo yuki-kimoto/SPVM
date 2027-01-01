@@ -23,6 +23,19 @@ class TestCase::Operator::IsType {
         }
       }
       
+      # Use is operator. is_type is deprecated in favor of is.
+      {
+        my $value : byte;
+        
+        unless ($value is byte) {
+          return 0;
+        }
+        
+        if ($value is short) {
+          return 0;
+        }
+      }
+      
       {
         my $value : double;
         
