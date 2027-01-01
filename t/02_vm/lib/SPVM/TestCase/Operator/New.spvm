@@ -107,7 +107,7 @@ class TestCase::Operator::New {
           return 0;
         }
         
-        unless ($array->[0]{re} == 0) {
+        unless ($array->[0]->{re} == 0) {
           return 0;
         }
       }

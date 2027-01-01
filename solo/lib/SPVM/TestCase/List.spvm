@@ -50,7 +50,7 @@ class TestCase::List {
       $self->{capacity} = $new_capacity;
     }
     
-    $self->{values}[$length] = $object;
+    $self->{values}->[$length] = $object;
     
     $self->{length} = $self->{length} + 1;
   }
@@ -67,7 +67,7 @@ class TestCase::List {
   }
   
   method get : object ($index : int) {
-    return $self->{values}[$index];
+    return $self->{values}->[$index];
   }
   
   method method_list : object[] ($from : int, $to : int) {
@@ -75,7 +75,7 @@ class TestCase::List {
     
     my $new_values = new object[$length];
     for (my $i = $from; $i <= $to; $i++) {
-      $new_values->[$i - $from] = $self->{values}[$i];
+      $new_values->[$i - $from] = $self->{values}->[$i];
     }
     
     return $new_values;

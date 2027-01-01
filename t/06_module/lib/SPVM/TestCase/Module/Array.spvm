@@ -6121,21 +6121,21 @@ class TestCase::Module::Array {
       {
         my $array1 = new Complex_2d[3];
         
-        $array1->[0]{re} = 1;
-        $array1->[0]{im} = 11;
-        $array1->[1]{re} = 3;
-        $array1->[1]{im} = 33;
-        $array1->[2]{re} = 2;
-        $array1->[2]{im} = 22;
+        $array1->[0]->{re} = 1;
+        $array1->[0]->{im} = 11;
+        $array1->[1]->{re} = 3;
+        $array1->[1]->{im} = 33;
+        $array1->[2]->{re} = 2;
+        $array1->[2]->{im} = 22;
         
         my $array2 = new Complex_2d[3];
         
-        $array2->[0]{re} = 1;
-        $array2->[0]{im} = 11;
-        $array2->[1]{re} = 3;
-        $array2->[1]{im} = 33;
-        $array2->[2]{re} = 2;
-        $array2->[2]{im} = 22;
+        $array2->[0]->{re} = 1;
+        $array2->[0]->{im} = 11;
+        $array2->[1]->{re} = 3;
+        $array2->[1]->{im} = 33;
+        $array2->[2]->{re} = 2;
+        $array2->[2]->{im} = 22;
         
         my $ret = Array->equals($array1, $array2);
         
@@ -6147,21 +6147,21 @@ class TestCase::Module::Array {
       {
         my $array1 = new Complex_2d[3];
         
-        $array1->[0]{re} = 1;
-        $array1->[0]{im} = 11;
-        $array1->[1]{re} = 3;
-        $array1->[1]{im} = 33;
-        $array1->[2]{re} = 2;
-        $array1->[2]{im} = 22;
+        $array1->[0]->{re} = 1;
+        $array1->[0]->{im} = 11;
+        $array1->[1]->{re} = 3;
+        $array1->[1]->{im} = 33;
+        $array1->[2]->{re} = 2;
+        $array1->[2]->{im} = 22;
         
         my $array2 = new Complex_2d[3];
         
-        $array2->[0]{re} = 1;
-        $array2->[0]{im} = 11;
-        $array2->[1]{re} = 3;
-        $array2->[1]{im} = 33;
-        $array2->[2]{re} = 2;
-        $array2->[2]{im} = 23;
+        $array2->[0]->{re} = 1;
+        $array2->[0]->{im} = 11;
+        $array2->[1]->{re} = 3;
+        $array2->[1]->{im} = 33;
+        $array2->[2]->{re} = 2;
+        $array2->[2]->{im} = 23;
         
         my $ret = Array->equals($array1, $array2);
         

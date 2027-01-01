@@ -97,12 +97,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_byte_array : string () {
     # dump numeric byte array
     my $array = new TestCase::Point_3b[2];
-    $array->[0]{x} = 1;
-    $array->[0]{y} = 2;
-    $array->[0]{z} = 3;
-    $array->[1]{x} = 4;
-    $array->[1]{y} = 5;
-    $array->[1]{z} = 6;
+    $array->[0]->{x} = 1;
+    $array->[0]->{y} = 2;
+    $array->[0]->{z} = 3;
+    $array->[1]->{x} = 4;
+    $array->[1]->{y} = 5;
+    $array->[1]->{z} = 6;
     my $dump = dump $array;
     
     return $dump;
@@ -111,12 +111,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_short_array : string () {
     # dump numeric short array
     my $array = new TestCase::Point_3s[2];
-    $array->[0]{x} = 1;
-    $array->[0]{y} = 2;
-    $array->[0]{z} = 3;
-    $array->[1]{x} = 4;
-    $array->[1]{y} = 5;
-    $array->[1]{z} = 6;
+    $array->[0]->{x} = 1;
+    $array->[0]->{y} = 2;
+    $array->[0]->{z} = 3;
+    $array->[1]->{x} = 4;
+    $array->[1]->{y} = 5;
+    $array->[1]->{z} = 6;
     my $dump = dump $array;
     
     return $dump;
@@ -125,12 +125,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_int_array : string () {
     # dump numeric int array
     my $array = new TestCase::Point_3i[2];
-    $array->[0]{x} = 1;
-    $array->[0]{y} = 2;
-    $array->[0]{z} = 3;
-    $array->[1]{x} = 4;
-    $array->[1]{y} = 5;
-    $array->[1]{z} = 6;
+    $array->[0]->{x} = 1;
+    $array->[0]->{y} = 2;
+    $array->[0]->{z} = 3;
+    $array->[1]->{x} = 4;
+    $array->[1]->{y} = 5;
+    $array->[1]->{z} = 6;
     my $dump = dump $array;
     
     return $dump;
@@ -139,12 +139,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_long_array : string () {
     # dump numeric long array
     my $array = new TestCase::Point_3l[2];
-    $array->[0]{x} = 1;
-    $array->[0]{y} = 2;
-    $array->[0]{z} = 3;
-    $array->[1]{x} = 4;
-    $array->[1]{y} = 5;
-    $array->[1]{z} = 6;
+    $array->[0]->{x} = 1;
+    $array->[0]->{y} = 2;
+    $array->[0]->{z} = 3;
+    $array->[1]->{x} = 4;
+    $array->[1]->{y} = 5;
+    $array->[1]->{z} = 6;
     my $dump = dump $array;
     
     return $dump;
@@ -153,12 +153,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_float_array : string () {
     # dump numeric float array
     my $array = new TestCase::Point_3f[2];
-    $array->[0]{x} = 1.1f;
-    $array->[0]{y} = 2.1f;
-    $array->[0]{z} = 3.1f;
-    $array->[1]{x} = 4.1f;
-    $array->[1]{y} = 5.1f;
-    $array->[1]{z} = 6.1f;
+    $array->[0]->{x} = 1.1f;
+    $array->[0]->{y} = 2.1f;
+    $array->[0]->{z} = 3.1f;
+    $array->[1]->{x} = 4.1f;
+    $array->[1]->{y} = 5.1f;
+    $array->[1]->{z} = 6.1f;
     my $dump = dump $array;
     
     return $dump;
@@ -167,12 +167,12 @@ class TestCase::Operator::Dump {
   static method dump_multi_numeric_double_array : string () {
     # dump numeric double array
     my $array = new TestCase::Point_3d[2];
-    $array->[0]{x} = 1.1;
-    $array->[0]{y} = 2.1;
-    $array->[0]{z} = 3.1;
-    $array->[1]{x} = 4.1;
-    $array->[1]{y} = 5.1;
-    $array->[1]{z} = 6.1;
+    $array->[0]->{x} = 1.1;
+    $array->[0]->{y} = 2.1;
+    $array->[0]->{z} = 3.1;
+    $array->[1]->{x} = 4.1;
+    $array->[1]->{y} = 5.1;
+    $array->[1]->{z} = 6.1;
     my $dump = dump $array;
     
     return $dump;

@@ -165,7 +165,7 @@ class TestCase::Module::Hash {
       {
         my $hash = (Hash of List of string)Hash->new({foo => List->new(["a", "b"]), bar => List->new(["c", "d"])});
         
-        unless ($hash->{"foo"}[0] eq "a") {
+        unless ($hash->{"foo"}->[0] eq "a") {
           return 0;
         }
       }
@@ -173,7 +173,7 @@ class TestCase::Module::Hash {
       {
         my $hash = (Hash of string[])Hash->new({foo => ["a", "b"], bar => ["c", "d"]});
         
-        unless ($hash->{"foo"}[0] eq "a") {
+        unless ($hash->{"foo"}->[0] eq "a") {
           return 0;
         }
       }
@@ -181,7 +181,7 @@ class TestCase::Module::Hash {
       {
         my $list = (List of Hash of string)List->new([Hash->new({foo => "a"}), Hash->new({bar => "b"})]);
         
-        unless ($list->[1]{"bar"} eq "b") {
+        unless ($list->[1]->{"bar"} eq "b") {
           return 0;
         }
       }
@@ -1141,7 +1141,7 @@ class TestCase::Module::Hash {
         
         $HASH_OF_INT_ARRAY->{"foo"} //= new Int[1];
         
-        unless ($HASH_OF_INT_ARRAY->{"foo"}[0]->(int) == 0) {
+        unless ($HASH_OF_INT_ARRAY->{"foo"}->[0]->(int) == 0) {
           return 0;
         }
       }

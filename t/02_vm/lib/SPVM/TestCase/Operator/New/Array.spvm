@@ -398,7 +398,7 @@ class TestCase::Operator::New::Array {
     {
       my $objects : object[] = new Point[][3];
       $objects->(Point[][])->[0] = new Point[3];
-      my $point : Point = $objects->(Point[][])->[0][0];
+      my $point : Point = $objects->(Point[][])->[0]->[0];
     }
     
     $@ = undef;

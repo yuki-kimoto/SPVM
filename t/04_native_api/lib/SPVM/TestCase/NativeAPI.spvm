@@ -988,7 +988,7 @@ class TestCase::NativeAPI {
     
     TestCase::NativeAPI->native_set_field_object_by_name($simple);
     
-    unless ($simple->{object_value}{x} == 3) {
+    unless ($simple->{object_value}->{x} == 3) {
       return 0;
     }
     
@@ -1173,7 +1173,7 @@ class TestCase::NativeAPI {
   static method get_field_object_by_name : int () {
     my $simple = TestCase::Simple->new;
     $simple->{object_value} = TestCase::Minimal->new;
-    $simple->{object_value}{x} = 5;
+    $simple->{object_value}->{x} = 5;
     
     my $success = TestCase::NativeAPI->native_get_field_object_by_name($simple);
     
@@ -1184,7 +1184,7 @@ class TestCase::NativeAPI {
   static method get_field_object_by_name_exception : int () {
     my $simple = TestCase::Simple->new;
     $simple->{object_value} = TestCase::Minimal->new;
-    $simple->{object_value}{x} = 5;
+    $simple->{object_value}->{x} = 5;
     
     eval { TestCase::NativeAPI->native_get_field_object_by_name_exception($simple); };
     unless ($@) {

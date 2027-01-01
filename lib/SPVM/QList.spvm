@@ -60,7 +60,7 @@ class QList extends List {
     
     my $real_index = ($offset + $index) % $capacity;
     
-    my $element = $self->{array}[$real_index];
+    my $element = $self->{array}->[$real_index];
     
     return $element;
   }
@@ -86,7 +86,7 @@ class QList extends List {
     
     my $real_index = ($offset + $index) % $capacity;
     
-    $self->{array}[$real_index] = $element;
+    $self->{array}->[$real_index] = $element;
   }
   
   method shift : element () {

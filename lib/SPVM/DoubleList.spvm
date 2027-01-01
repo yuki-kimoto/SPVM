@@ -91,7 +91,7 @@ class DoubleList {
       die "The index \$index must be less than the length of \$list.";
     }
     
-    my $element = $self->{array}[$index];
+    my $element = $self->{array}->[$index];
     
     return $element;
   }
@@ -128,7 +128,7 @@ class DoubleList {
       die "The length of the list \$list must be greater than 0.";
     }
     
-    my $element = $self->{array}[$length - 1];
+    my $element = $self->{array}->[$length - 1];
     
     set_length($self->{array}, @{$self->{array}} - 1);
     
@@ -142,7 +142,7 @@ class DoubleList {
     $self->_maybe_extend($new_length);
     
     set_length($self->{array}, $new_length);
-    $self->{array}[$length] = (double)$element;
+    $self->{array}->[$length] = (double)$element;
   }
   
   method remove : double ($index : int) {
@@ -242,7 +242,7 @@ class DoubleList {
       die "The index \$index must be less than the length of \$list.";
     }
     
-    $self->{array}[$index] = (double)$element;
+    $self->{array}->[$index] = (double)$element;
   }
   
   method shift : double () {

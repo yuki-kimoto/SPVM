@@ -68,7 +68,7 @@ class Complex_2f : mulnum_t {
     my $array = new Complex_2f[$length];
     
     for (my $i = 0; $i < $length; $i++) {
-      $array->[$i]{re} = $re_array->[$i];
+      $array->[$i]->{re} = $re_array->[$i];
     }
     
     return $array;
@@ -85,7 +85,7 @@ class Complex_2f : mulnum_t {
     my $array = new Complex_2f[$length];
     
     for (my $i = 0; $i < $length; $i++) {
-      $array->[$i]{im} = $im_array->[$i];
+      $array->[$i]->{im} = $im_array->[$i];
     }
     
     return $array;
@@ -102,7 +102,7 @@ class Complex_2f : mulnum_t {
     my $re_array = new float[$length];
     
     for (my $i = 0; $i < $length; $i++) {
-      $re_array->[$i] = $array->[$i]{re};
+      $re_array->[$i] = $array->[$i]->{re};
     }
     
     return $re_array;
@@ -119,7 +119,7 @@ class Complex_2f : mulnum_t {
     my $im_array = new float[$length];
     
     for (my $i = 0; $i < $length; $i++) {
-      $im_array->[$i] = $array->[$i]{im};
+      $im_array->[$i] = $array->[$i]->{im};
     }
     
     return $im_array;

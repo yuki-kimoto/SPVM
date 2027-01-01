@@ -398,72 +398,72 @@ EOS
       # byte muti numeric array
       {
         my $array = new TestCase::Point_3b[2];
-        $array->[0]{x} = 1;
-        $array->[0]{y} = 2;
-        $array->[0]{z} = 3;
-        $array->[1]{x} = 4;
-        $array->[1]{y} = 5;
-        $array->[1]{z} = 6;
+        $array->[0]->{x} = 1;
+        $array->[0]->{y} = 2;
+        $array->[0]->{z} = 3;
+        $array->[1]->{x} = 4;
+        $array->[1]->{y} = 5;
+        $array->[1]->{z} = 6;
         warn dump $array;
       }
 
       # short muti numeric array
       {
         my $array = new TestCase::Point_3s[2];
-        $array->[0]{x} = 1;
-        $array->[0]{y} = 2;
-        $array->[0]{z} = 3;
-        $array->[1]{x} = 4;
-        $array->[1]{y} = 5;
-        $array->[1]{z} = 6;
+        $array->[0]->{x} = 1;
+        $array->[0]->{y} = 2;
+        $array->[0]->{z} = 3;
+        $array->[1]->{x} = 4;
+        $array->[1]->{y} = 5;
+        $array->[1]->{z} = 6;
         warn dump $array;
       }
 
       # int muti numeric array
       {
         my $array = new TestCase::Point_3i[2];
-        $array->[0]{x} = 1;
-        $array->[0]{y} = 2;
-        $array->[0]{z} = 3;
-        $array->[1]{x} = 4;
-        $array->[1]{y} = 5;
-        $array->[1]{z} = 6;
+        $array->[0]->{x} = 1;
+        $array->[0]->{y} = 2;
+        $array->[0]->{z} = 3;
+        $array->[1]->{x} = 4;
+        $array->[1]->{y} = 5;
+        $array->[1]->{z} = 6;
         warn dump $array;
       }
 
       # long muti numeric array
       {
         my $array = new TestCase::Point_3f[2];
-        $array->[0]{x} = 1;
-        $array->[0]{y} = 2;
-        $array->[0]{z} = 3;
-        $array->[1]{x} = 4;
-        $array->[1]{y} = 5;
-        $array->[1]{z} = 6;
+        $array->[0]->{x} = 1;
+        $array->[0]->{y} = 2;
+        $array->[0]->{z} = 3;
+        $array->[1]->{x} = 4;
+        $array->[1]->{y} = 5;
+        $array->[1]->{z} = 6;
         warn dump $array;
       }
 
       # float muti numeric array
       {
         my $array = new TestCase::Point_3f[2];
-        $array->[0]{x} = 1.1f;
-        $array->[0]{y} = 2.1f;
-        $array->[0]{z} = 3.1f;
-        $array->[1]{x} = 4.1f;
-        $array->[1]{y} = 5.1f;
-        $array->[1]{z} = 6.1f;
+        $array->[0]->{x} = 1.1f;
+        $array->[0]->{y} = 2.1f;
+        $array->[0]->{z} = 3.1f;
+        $array->[1]->{x} = 4.1f;
+        $array->[1]->{y} = 5.1f;
+        $array->[1]->{z} = 6.1f;
         warn dump $array;
       }
 
       # double muti numeric array
       {
         my $array = new TestCase::Point_3d[2];
-        $array->[0]{x} = 1.1;
-        $array->[0]{y} = 2.1;
-        $array->[0]{z} = 3.1;
-        $array->[1]{x} = 4.1;
-        $array->[1]{y} = 5.1;
-        $array->[1]{z} = 6.1;
+        $array->[0]->{x} = 1.1;
+        $array->[0]->{y} = 2.1;
+        $array->[0]->{z} = 3.1;
+        $array->[1]->{x} = 4.1;
+        $array->[1]->{y} = 5.1;
+        $array->[1]->{z} = 6.1;
         warn dump $array;
       }
 
@@ -610,14 +610,14 @@ EOS
     {
       my $minimals = new TestCase::Minimal[3];
       $minimals->[0] = TestCase::Minimal->new;
-      $minimals->[0]{x} = 1;
+      $minimals->[0]->{x} = 1;
       my $nums : object[] = $minimals;
       my $nums2 : object[] = $nums;
       my $len = @$nums;
       warn "$len";
       # my $nums3 : TestCase::Minimal[] = $nums;
       my $nums4 = (TestCase::Minimal[])$nums;
-      warn $nums4->[0]{x};
+      warn $nums4->[0]->{x};
       
       my $elem = $nums->[0];
       my $minimal = (TestCase::Minimal)$elem;
@@ -772,19 +772,19 @@ EOS
       my $values_point_float = new TestCase::Point_3f[1];
       my $values_point_double = new TestCase::Point_3d[1];
       
-      $values_point_byte->[0]{x} = (byte)TestCase->INT8_MIN();
-      $values_point_short->[0]{x} = (short)TestCase->INT16_MIN();
-      $values_point_int->[0]{x} = TestCase->INT32_MIN();
-      $values_point_long->[0]{x} = TestCase->INT64_MIN();
-      $values_point_float->[0]{x} = 1.5f;
-      $values_point_double->[0]{x} = 1.25;
+      $values_point_byte->[0]->{x} = (byte)TestCase->INT8_MIN();
+      $values_point_short->[0]->{x} = (short)TestCase->INT16_MIN();
+      $values_point_int->[0]->{x} = TestCase->INT32_MIN();
+      $values_point_long->[0]->{x} = TestCase->INT64_MIN();
+      $values_point_float->[0]->{x} = 1.5f;
+      $values_point_double->[0]->{x} = 1.25;
 
-      my $value_byte2 = ++$values_point_byte->[0]{x};
-      my $value_short2 = ++$values_point_short->[0]{x};
-      my $value_int2 = ++$values_point_int->[0]{x};
-      my $value_long2 = ++$values_point_long->[0]{x};
-      my $value_float2 = ++$values_point_float->[0]{x};
-      my $value_double2 = ++$values_point_double->[0]{x};
+      my $value_byte2 = ++$values_point_byte->[0]->{x};
+      my $value_short2 = ++$values_point_short->[0]->{x};
+      my $value_int2 = ++$values_point_int->[0]->{x};
+      my $value_long2 = ++$values_point_long->[0]->{x};
+      my $value_float2 = ++$values_point_float->[0]->{x};
+      my $value_double2 = ++$values_point_double->[0]->{x};
     }
 
     # Increment long
@@ -915,22 +915,22 @@ EOS
     }
     {
       my $nums1 = new TestCase::Complex_2d[10];
-      $nums1->[9]{re} = 5;
-      $nums1->[9]{im} = 9;
+      $nums1->[9]->{re} = 5;
+      $nums1->[9]->{im} = 9;
       
-      my $nums1_9_re = $nums1->[9]{re};
-      my $nums1_9_im = $nums1->[9]{im};
+      my $nums1_9_re = $nums1->[9]->{re};
+      my $nums1_9_im = $nums1->[9]->{im};
       
-      print($nums1->[9]{re} . "\n");
+      print($nums1->[9]->{re} . "\n");
       print($nums1_9_im . "\n");
       
       my $nums2 = $nums1->[9];
-      print($nums1->[9]{re} . "\n");
-      print($nums1->[9]{im} . "\n");
+      print($nums1->[9]->{re} . "\n");
+      print($nums1->[9]->{im} . "\n");
       
       $nums1->[5] = $nums2;
-      print($nums1->[5]{re} . "\n");
-      print($nums1->[5]{im} . "\n");
+      print($nums1->[5]->{re} . "\n");
+      print($nums1->[5]->{im} . "\n");
     }
     
     {
@@ -1063,11 +1063,11 @@ EOS
     {
       my $minimals = new TestCase::Minimal[3];
       $minimals->[0] = TestCase::Minimal->new;
-      $minimals->[0]{x} = 3;
+      $minimals->[0]->{x} = 3;
       $minimals->[1] = TestCase::Minimal->new;
-      $minimals->[1]{x} = 1;
+      $minimals->[1]->{x} = 1;
       $minimals->[2] = TestCase::Minimal->new;
-      $minimals->[2]{x} = 2;
+      $minimals->[2]->{x} = 2;
       
       TestCase->sort_objectect($minimals, method : int ($object1 : object, $object2 : object) {
         my $minimal1 = (TestCase::Minimal)$object1;
@@ -1087,7 +1087,7 @@ EOS
         }
       });
       
-      print($minimals->[0]{x} . " " . $minimals->[1]{x} . " " . $minimals->[2]{x} . "\n");
+      print($minimals->[0]->{x} . " " . $minimals->[1]->{x} . " " . $minimals->[2]->{x} . "\n");
     }
     if (!(1 == 2)) {
       
@@ -1400,16 +1400,16 @@ EOS
     {
       my $objs = new TestCase::Minimal[3];
       $objs->[0] = TestCase::Minimal->new();
-      $objs->[0]{x} = 111;
-      print($objs->[0]{x} . "\n");
+      $objs->[0]->{x} = 111;
+      print($objs->[0]->{x} . "\n");
     }
     
     # $obj->{x}[0]
     {
       my $obj = TestCase::Simple->new();
       $obj->{values1} = new int[5];
-      $obj->{values1}[0] = 221;
-      print($obj->{values1}[0] . "\n");
+      $obj->{values1}->[0] = 221;
+      print($obj->{values1}->[0] . "\n");
     }
     
     # Call new method without variable
@@ -1472,8 +1472,8 @@ EOS
     {
       my $nums : int[][] = new int[][3];
       $nums->[0] = new int[1];
-      $nums->[0][0] = 178;
-      print($nums->[0][0] . "\n");
+      $nums->[0]->[0] = 178;
+      print($nums->[0]->[0] . "\n");
     }
     
     # Declare mutil array

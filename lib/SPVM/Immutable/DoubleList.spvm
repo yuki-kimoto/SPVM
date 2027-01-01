@@ -62,7 +62,7 @@ class Immutable::DoubleList {
       die "The index \$index must be less than the length of \$list.";
     }
     
-    my $element = $self->{array}[$index];
+    my $element = $self->{array}->[$index];
     
     return $element;
   }

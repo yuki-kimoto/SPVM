@@ -459,9 +459,9 @@ class TestCase::Operator::SpecialAssign {
     my $nums_of_nums = new TestCase::Minimal[2];
     $nums_of_nums->[0] = TestCase::Minimal->new;
     
-    my $ret1 = $nums_of_nums->[0]{x} += 1;
+    my $ret1 = $nums_of_nums->[0]->{x} += 1;
     
-    unless ($nums_of_nums->[0]{x} == 1) {
+    unless ($nums_of_nums->[0]->{x} == 1) {
       return 0;
     }
     
@@ -476,9 +476,9 @@ class TestCase::Operator::SpecialAssign {
     my $nums_of_nums = new int[][2];
     $nums_of_nums->[0] = new int[1];
     
-    my $ret1 = $nums_of_nums->[0][0] += 1;
+    my $ret1 = $nums_of_nums->[0]->[0] += 1;
     
-    unless ($nums_of_nums->[0][0] == 1) {
+    unless ($nums_of_nums->[0]->[0] == 1) {
       return 0;
     }
     
@@ -493,9 +493,9 @@ class TestCase::Operator::SpecialAssign {
     my $nums_of_nums = new TestCase::Point_3i[][2];
     $nums_of_nums->[0] = new TestCase::Point_3i[1];
     
-    my $ret1 = $nums_of_nums->[0][0]{x} += 1;
+    my $ret1 = $nums_of_nums->[0]->[0]->{x} += 1;
     
-    unless ($nums_of_nums->[0][0]{x} == 1) {
+    unless ($nums_of_nums->[0]->[0]->{x} == 1) {
       return 0;
     }
     
@@ -514,51 +514,51 @@ class TestCase::Operator::SpecialAssign {
     my $values_point_float = new TestCase::Point_3f[1];
     my $values_point_double = new TestCase::Point_3d[1];
     
-    $values_point_byte->[0]{x} = Fn->INT8_MIN();
-    $values_point_short->[0]{x} = Fn->INT16_MIN();
-    $values_point_int->[0]{x} = Fn->INT32_MIN();
-    $values_point_long->[0]{x} = Fn->INT64_MIN();
-    $values_point_float->[0]{x} = Fn->FLT_MIN();
-    $values_point_double->[0]{x} = Fn->DBL_MIN();
+    $values_point_byte->[0]->{x} = Fn->INT8_MIN();
+    $values_point_short->[0]->{x} = Fn->INT16_MIN();
+    $values_point_int->[0]->{x} = Fn->INT32_MIN();
+    $values_point_long->[0]->{x} = Fn->INT64_MIN();
+    $values_point_float->[0]->{x} = Fn->FLT_MIN();
+    $values_point_double->[0]->{x} = Fn->DBL_MIN();
 
-    my $value_byte2 = $values_point_byte->[0]{x} += 1;
-    my $value_short2 = $values_point_short->[0]{x} += 1;
-    my $value_int2 = $values_point_int->[0]{x} += 1;
-    my $value_long2 = $values_point_long->[0]{x} += 1;
-    my $value_float2 = $values_point_float->[0]{x} += 1;
-    my $value_double2 = $values_point_double->[0]{x} += 1;
+    my $value_byte2 = $values_point_byte->[0]->{x} += 1;
+    my $value_short2 = $values_point_short->[0]->{x} += 1;
+    my $value_int2 = $values_point_int->[0]->{x} += 1;
+    my $value_long2 = $values_point_long->[0]->{x} += 1;
+    my $value_float2 = $values_point_float->[0]->{x} += 1;
+    my $value_double2 = $values_point_double->[0]->{x} += 1;
     
-    unless ($values_point_byte->[0]{x} == Fn->INT8_MIN() + 1) {
+    unless ($values_point_byte->[0]->{x} == Fn->INT8_MIN() + 1) {
       return 0;
     }
     unless ($value_byte2 == Fn->INT8_MIN() + 1) {
       return 0;
     }
-    unless ($values_point_short->[0]{x} == Fn->INT16_MIN() + 1) {
+    unless ($values_point_short->[0]->{x} == Fn->INT16_MIN() + 1) {
       return 0;
     }
     unless ($value_short2 == Fn->INT16_MIN() + 1) {
       return 0;
     }
-    unless ($values_point_int->[0]{x} == Fn->INT32_MIN() + 1) {
+    unless ($values_point_int->[0]->{x} == Fn->INT32_MIN() + 1) {
       return 0;
     }
     unless ($value_int2 == Fn->INT32_MIN() + 1) {
       return 0;
     }
-    unless ($values_point_long->[0]{x} == Fn->INT64_MIN() + 1) {
+    unless ($values_point_long->[0]->{x} == Fn->INT64_MIN() + 1) {
       return 0;
     }
     unless ($value_long2 == Fn->INT64_MIN() + 1) {
       return 0;
     }
-    unless ($values_point_float->[0]{x} == Fn->FLT_MIN() + 1) {
+    unless ($values_point_float->[0]->{x} == Fn->FLT_MIN() + 1) {
       return 0;
     }
     unless ($value_float2 == Fn->FLT_MIN() + 1) {
       return 0;
     }
-    unless ($values_point_double->[0]{x} == Fn->DBL_MIN() + 1) {
+    unless ($values_point_double->[0]->{x} == Fn->DBL_MIN() + 1) {
       return 0;
     }
     unless ($value_double2 = Fn->DBL_MIN() + 1) {

@@ -375,32 +375,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3b[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }
@@ -410,32 +410,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3s[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }
@@ -445,32 +445,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3i[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }
@@ -480,32 +480,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3l[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }
@@ -515,32 +515,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3f[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }
@@ -550,32 +550,32 @@ class TestCase::Operator::ArrayAccess {
     {
       my $array = new TestCase::Point_3d[1];
       
-      $array->[-1]{x} = 1;
+      $array->[-1]->{x} = 1;
       
-      unless ($array->[0]{x} == 1) {
+      unless ($array->[0]->{x} == 1) {
         return 0;
       }
       
-      unless ($array->[-1]{x} == 1) {
+      unless ($array->[-1]->{x} == 1) {
         return 0;
       }
       
-      eval { $array->[-2]{x}; }
+      eval { $array->[-2]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[-2]{x} = 1; }
+      eval { $array->[-2]->{x} = 1; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x}; }
+      eval { $array->[1]->{x}; }
       unless ($@) {
         return 0;
       }
       
-      eval { $array->[1]{x} = 1; }
+      eval { $array->[1]->{x} = 1; }
       unless ($@) {
         return 0;
       }

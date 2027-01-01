@@ -670,10 +670,10 @@ ef"
     {
       my $minimals = new TestCase::Minimal[11];
       $minimals->[1] = new TestCase::Minimal;
-      $minimals->[1]{x} = 5;
+      $minimals->[1]->{x} = 5;
 
       $minimals->[10] = new TestCase::Minimal;
-      $minimals->[10]{x} = 11;
+      $minimals->[10]->{x} = 11;
       
       my $string = "a $minimals->[1]{x}b $minimals->[1_0]{x} c $minimals->[1]->{x}";
       

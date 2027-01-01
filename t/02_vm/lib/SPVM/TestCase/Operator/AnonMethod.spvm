@@ -327,15 +327,15 @@ class TestCase::Operator::AnonMethod {
       
       my $minimals = new TestCase::Minimal[3];
       $minimals->[0] = TestCase::Minimal->new;
-      $minimals->[0]{x} = 3;
+      $minimals->[0]->{x} = 3;
       $minimals->[1] = TestCase::Minimal->new;
-      $minimals->[1]{x} = 1;
+      $minimals->[1]->{x} = 1;
       $minimals->[2] = TestCase::Minimal->new;
-      $minimals->[2]{x} = 2;
+      $minimals->[2]->{x} = 2;
       
       TestCase::Operator::AnonMethod->sort_objects($minimals, $comparator);
       
-      if ($minimals->[0]{x} == 1 && $minimals->[1]{x} == 2 && $minimals->[2]{x} == 3) {
+      if ($minimals->[0]->{x} == 1 && $minimals->[1]->{x} == 2 && $minimals->[2]->{x} == 3) {
         return 1;
       }
       
@@ -442,7 +442,7 @@ class TestCase::Operator::AnonMethod {
         return $point->to_string;
       };
       my $stringers_2dim : Stringer[][] = [[$cb]];
-      unless ($stringers_2dim->[0][0]->(Point->new(1, 2)) eq "(1,2)") {
+      unless ($stringers_2dim->[0]->[0]->(Point->new(1, 2)) eq "(1,2)") {
         return 0;
       }
     }

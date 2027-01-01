@@ -92,11 +92,11 @@ class TestCase::Operator::Copy {
       {
         my $nums = new Complex_2d[3];
         
-        $nums->[0]{re} = 1;
-        $nums->[0]{im} = 2;
+        $nums->[0]->{re} = 1;
+        $nums->[0]->{im} = 2;
         
-        $nums->[2]{re} = 3;
-        $nums->[2]{im} = 4;
+        $nums->[2]->{re} = 3;
+        $nums->[2]->{im} = 4;
         
         my $nums_copy = copy $nums;
         
@@ -112,16 +112,16 @@ class TestCase::Operator::Copy {
           return 0;
         }
         
-        unless ($nums_copy->[0]{re} == $nums->[0]{re}) {
+        unless ($nums_copy->[0]->{re} == $nums->[0]->{re}) {
           return 0;
         }
-        unless ($nums_copy->[0]{im} == $nums->[0]{im}) {
+        unless ($nums_copy->[0]->{im} == $nums->[0]->{im}) {
           return 0;
         }
-        unless ($nums_copy->[2]{re} == $nums->[2]{re}) {
+        unless ($nums_copy->[2]->{re} == $nums->[2]->{re}) {
           return 0;
         }
-        unless ($nums_copy->[2]{im} == $nums->[2]{im}) {
+        unless ($nums_copy->[2]->{im} == $nums->[2]->{im}) {
           return 0;
         }
       }

@@ -23,7 +23,7 @@ class TestCase::GenericList<T> {
       $self->{capacity} = $new_capacity;
     }
     
-    $self->{values}[$length] = $object;
+    $self->{values}->[$length] = $object;
     
     $self->{length} = $self->{length} + 1;
   }
@@ -39,6 +39,6 @@ class TestCase::GenericList<T> {
   
   
   method get : T ($index : int) {
-    return $self->{values}[$index];
+    return $self->{values}->[$index];
   }
 }

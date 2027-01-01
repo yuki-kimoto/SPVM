@@ -109,7 +109,7 @@ class List {
       die "The index \$index must be less than the length of \$list.";
     }
     
-    my $element = $self->{array}[$index];
+    my $element = $self->{array}->[$index];
     
     return $element;
   }
@@ -297,7 +297,7 @@ class List {
       die "The index \$index must be less than the length of \$list.";
     }
     
-    $self->{array}[$index] = $element;
+    $self->{array}->[$index] = $element;
   }
   
   method shift : element () {

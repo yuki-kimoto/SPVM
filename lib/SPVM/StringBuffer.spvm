@@ -113,7 +113,7 @@ class StringBuffer {
     
     $self->set_length($self->length + 1);
     
-    $self->{string}[$self->length - 1] = (byte)$char;
+    $self->{string}->[$self->length - 1] = (byte)$char;
   }
   
   method reserve : void ($new_capacity : int) {
