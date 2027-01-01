@@ -305,6 +305,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
     | var ':' opt_attributes type
     | var ':' opt_attributes type ASSIGN operator
     | var ':'
+    | var ':' ASSIGN operator
 
   opt_attributes
     : /* Empty */

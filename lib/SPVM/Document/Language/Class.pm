@@ -655,6 +655,7 @@ I<ANON_METHOD_CLASS_FIELD_DEFINITION_ITEM> are one of
   VAR : TYPE
   VAR : TYPE = OPERAND
   VAR :
+  VAR : = OPERAND
   
   has FIELD_NAME : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE
   has FIELD_NAME : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE = OPERAND
@@ -674,6 +675,8 @@ C<VAR : TYPE> is the same as above, but expaneded to C<has FIELD_NAME : TYPE = V
 I<ATTRIBUTE> is a L<field attribute|/"Field Attributes">.
 
 C<VAR :> is expanded to C<has FIELD_NAME : object = VAR>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. The internal field type of the anon class is the any object type (object), but through a type cast performed during compilation, it is treated as the same type as the capture-source variable. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+
+C<VAR : = OPERAND> is expanded to C<has FIELD_NAME : object = OPERAND>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. The internal field type of the anon class is the any object type (object), and through type inference during compilation, it is treated as the same type as the outer variable declaration for I<VAR>. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
 
 Compilation Errors:
 
@@ -742,7 +745,21 @@ Examples:
       };
     }
   }
-  
+
+  # Default value with outer variable declarations
+  class Foo::Bar {
+    method my_method : void () {
+      my $default1 = 7;
+      my $default2 = 10;
+      my $var1 : int;
+      my $var2 : int;
+      
+      my $object = [$var1 : = $default1, $var2 : = $default2] method : int () {
+        return $var1 + $var2;
+      };
+    }
+  }
+
 =head2 Outmost Class
 
 An outmost class is the outmost defined class. This is the same as the class defined by L<class definition|/"Class Definition">.
