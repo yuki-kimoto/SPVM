@@ -7,23 +7,23 @@ class TestCase::Operator::IsType {
   use Stringer;
   use Point;
 
-  static method is_type : int () {
+  static method is : int () {
     
     # Numeric
     {
       {
         my $value : byte;
         
-        unless ($value is_type byte) {
+        unless ($value is byte) {
           return 0;
         }
         
-        if ($value is_type short) {
+        if ($value is short) {
           return 0;
         }
       }
       
-      # Use is operator. is_type is deprecated in favor of is.
+      # Use is operator. is is deprecated in favor of is.
       {
         my $value : byte;
         
@@ -39,7 +39,7 @@ class TestCase::Operator::IsType {
       {
         my $value : double;
         
-        unless ($value is_type double) {
+        unless ($value is double) {
           return 0;
         }
       }
@@ -50,11 +50,11 @@ class TestCase::Operator::IsType {
       {
         my $value : Complex_2d;
         
-        unless ($value is_type Complex_2d) {
+        unless ($value is Complex_2d) {
           return 0;
         }
         
-        if ($value is_type Complex_2f) {
+        if ($value is Complex_2f) {
           return 0;
         }
       }
@@ -65,7 +65,7 @@ class TestCase::Operator::IsType {
       {
         my $value = new object[0];
         
-        unless ($value is_type object[]) {
+        unless ($value is object[]) {
           return 0;
         }
       }
@@ -73,7 +73,7 @@ class TestCase::Operator::IsType {
       {
         my $value = (object)new object[0];
         
-        unless ($value is_type object[]) {
+        unless ($value is object[]) {
           return 0;
         }
       }
@@ -81,7 +81,7 @@ class TestCase::Operator::IsType {
       {
         my $value : object[];
         
-        if ($value is_type object[]) {
+        if ($value is object[]) {
           return 0;
         }
       }
@@ -89,7 +89,7 @@ class TestCase::Operator::IsType {
       {
         my $value = Point->new;
         
-        if ($value is_type object[]) {
+        if ($value is object[]) {
           return 0;
         }
       }
@@ -97,7 +97,7 @@ class TestCase::Operator::IsType {
       {
         my $value = new Point[0];
         
-        if ($value is_type object[]) {
+        if ($value is object[]) {
           return 0;
         }
       }
@@ -105,7 +105,7 @@ class TestCase::Operator::IsType {
       {
         my $value = new Stringable[0];
         
-        if ($value is_type object[]) {
+        if ($value is object[]) {
           return 0;
         }
       }
@@ -113,7 +113,7 @@ class TestCase::Operator::IsType {
       {
         my $value = new int[0];
         
-        if ($value is_type object[]) {
+        if ($value is object[]) {
           return 0;
         }
       }
@@ -125,7 +125,7 @@ class TestCase::Operator::IsType {
       {
         my $value : Point = Point->new;
         
-        unless ($value is_type Point) {
+        unless ($value is Point) {
           return 0;
         }
       }
@@ -133,7 +133,7 @@ class TestCase::Operator::IsType {
       {
         my $value : Point = Point->new;
         
-        if ($value is_type Cloneable) {
+        if ($value is Cloneable) {
           return 0;
         }
       }
@@ -141,7 +141,7 @@ class TestCase::Operator::IsType {
       {
         my $value : Point;
         
-        if ($value is_type Point) {
+        if ($value is Point) {
           return 0;
         }
       }
@@ -149,12 +149,12 @@ class TestCase::Operator::IsType {
     
     {
       my $object = TestCase::Minimal->new;
-      unless ($object is_type TestCase::Minimal) {
+      unless ($object is TestCase::Minimal) {
         return 0;
       }
       
       my $object2 : object = $object;
-      unless ($object2 is_type TestCase::Minimal) {
+      unless ($object2 is TestCase::Minimal) {
         return 0;
       }
     }
@@ -163,18 +163,18 @@ class TestCase::Operator::IsType {
       my $objects = new TestCase::Minimal[3];
       my $nums = new int[3];
       
-      unless ($objects is_type TestCase::Minimal[]) {
+      unless ($objects is TestCase::Minimal[]) {
         return 0;
       }
        
-      unless ($nums is_type int[]) {
+      unless ($nums is int[]) {
         return 0;
       }
     }
     
     {
       my $object = TestCase::Minimal->new;
-      if ($object is_type TestCase::Simple) {
+      if ($object is TestCase::Simple) {
         return 0;
       }
     }
@@ -182,7 +182,7 @@ class TestCase::Operator::IsType {
     {
       my $object : TestCase::Minimal = undef;
       
-      if ($object is_type TestCase::Minimal) {
+      if ($object is TestCase::Minimal) {
         return 0;
       }
     }
@@ -190,21 +190,21 @@ class TestCase::Operator::IsType {
     {
       my $stringables = new Stringable[3];
       
-      unless ($stringables is_type Stringable[]) {
+      unless ($stringables is Stringable[]) {
         return 0;
       }
     }
     
     {
       my $object = Bool->TRUE;
-      unless ($object is_type Bool) {
+      unless ($object is Bool) {
         return 0;
       }
     }
     
     {
       my $object = Bool->FALSE;
-      unless ($object is_type Bool) {
+      unless ($object is Bool) {
         return 0;
       }
     }
@@ -215,29 +215,29 @@ class TestCase::Operator::IsType {
         die Error::System "[System Error]";
       }
       
-      unless ($@ is_type Error::System) {
+      unless ($@ is Error::System) {
         return 0;
       }
       
-      if ($@ is_type Error) {
+      if ($@ is Error) {
         return 0;
       }
       
-      unless ($@ is_type string) {
+      unless ($@ is string) {
         return 0;
       }
       
       $@ = undef;
       
-      if ($@ is_type Error::System) {
+      if ($@ is Error::System) {
         return 0;
       }
       
-      if ($@ is_type Error) {
+      if ($@ is Error) {
         return 0;
       }
       
-      if ($@ is_type string) {
+      if ($@ is string) {
         return 0;
       }
       
@@ -246,17 +246,17 @@ class TestCase::Operator::IsType {
     return 1;
   }
   
-  static method is_error : int () {
+  static method error_type_is : int () {
     
     {
       my $error_basic_type_id = basic_type_id Error;
       
-      unless ($error_basic_type_id is_error Error) {
+      unless ($error_basic_type_id error_type_is Error) {
         return 0;
       }
     }
     
-    # Use error_type_is. is_error is deprecated in favor of error_type_is
+    # Use error_type_is. error_type_is is deprecated in favor of error_type_is
     {
       my $error_basic_type_id = basic_type_id Error;
       
@@ -268,11 +268,11 @@ class TestCase::Operator::IsType {
     {
       my $error_system_basic_type_id = basic_type_id Error::System;
       
-      if ($error_system_basic_type_id is_error Error) {
+      if ($error_system_basic_type_id error_type_is Error) {
         return 0;
       }
       
-      unless ($error_system_basic_type_id is_error Error::System) {
+      unless ($error_system_basic_type_id error_type_is Error::System) {
         return 0;
       }
     }
@@ -280,11 +280,11 @@ class TestCase::Operator::IsType {
     {
       my $error_not_supported_basic_type_id = basic_type_id Error::NotSupported;
       
-      if ($error_not_supported_basic_type_id is_error Error) {
+      if ($error_not_supported_basic_type_id error_type_is Error) {
         return 0;
       }
       
-      unless ($error_not_supported_basic_type_id is_error Error::NotSupported) {
+      unless ($error_not_supported_basic_type_id error_type_is Error::NotSupported) {
         return 0;
       }
     }
@@ -293,7 +293,7 @@ class TestCase::Operator::IsType {
     {
       eval { die; }
       
-      unless (error_id is_error Error) {
+      unless (error_id error_type_is Error) {
         return 0;
       }
     }

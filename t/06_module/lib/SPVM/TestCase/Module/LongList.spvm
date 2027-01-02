@@ -1176,7 +1176,7 @@ class TestCase::Module::LongList {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type LongList) {
+      unless ($clone is LongList) {
         return 0;
       }
       

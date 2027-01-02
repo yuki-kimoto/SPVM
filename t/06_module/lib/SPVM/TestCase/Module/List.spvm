@@ -740,7 +740,7 @@ class TestCase::Module::List {
       my $list = (List of string)List->new([(string)1, 2, 3, 4]);
       my $removed = $list->splice(1, 2, [(string)20, 30]);
       
-      unless ($removed is_compile_type string[]) {
+      unless ($removed compile_type_is string[]) {
         diag;
         return 0;
       }
@@ -929,7 +929,7 @@ class TestCase::Module::List {
         my $list = (List of string)List->new([(string)1, 2, 3, 4]);
         my $removed = splice(@$list, 1, 2, [(string)20, 30]);
         
-        unless ($removed is_compile_type string[]) {
+        unless ($removed compile_type_is string[]) {
           diag;
           return 0;
         }
@@ -950,7 +950,7 @@ class TestCase::Module::List {
         my $list = (List of string)List->new([(string)1, 2, 3, 4]);
         my $removed = splice(@$list, 1);
         
-        unless ($removed is_compile_type string[]) {
+        unless ($removed compile_type_is string[]) {
           diag;
           return 0;
         }
@@ -971,7 +971,7 @@ class TestCase::Module::List {
         my $list = (List of string)List->new([(string)1, 2, 3, 4]);
         my $removed = splice(@$list, 1, 2);
         
-        unless ($removed is_compile_type string[]) {
+        unless ($removed compile_type_is string[]) {
           diag;
           return 0;
         }
@@ -1378,7 +1378,7 @@ class TestCase::Module::List {
       {
         my $array = $list->to_array;
         
-        unless ($array is_compile_type Int[]) {
+        unless ($array compile_type_is Int[]) {
           return 0;
         }
       }
@@ -1597,7 +1597,7 @@ class TestCase::Module::List {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type List) {
+      unless ($clone is List) {
         return 0;
       }
       
@@ -1686,7 +1686,7 @@ class TestCase::Module::List {
       {
         my $array = $list->get_array;
         
-        unless ($array is_compile_type string[]) {
+        unless ($array compile_type_is string[]) {
           return 0;
         }
       }

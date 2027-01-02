@@ -1090,13 +1090,13 @@ class TestCase::Module::Hash {
       
       my $list = $hash->get("foo");
       
-      unless ($list is_compile_type List) {
+      unless ($list compile_type_is List) {
         return 0;
       }
       
       my $value = $list->get(0);
       
-      unless ($value is_compile_type Callback) {
+      unless ($value compile_type_is Callback) {
         return 0;
       }
       

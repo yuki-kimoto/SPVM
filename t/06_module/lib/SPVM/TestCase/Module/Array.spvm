@@ -4521,10 +4521,10 @@ class TestCase::Module::Array {
     {
       my $array = new int[3];
       my $ret = Array->new_proto_any($array, 2);
-      unless ($ret is_compile_type object) {
+      unless ($ret compile_type_is object) {
         return 0;
       }
-      unless ($ret is_type int[]) {
+      unless ($ret is int[]) {
         return 0;
       }
       my $new_array = (int[])$ret;
@@ -6552,7 +6552,7 @@ class TestCase::Module::Array {
       
       my $ret = Array->repeat($array, $count);
       
-      unless ($ret is_compile_type object) {
+      unless ($ret compile_type_is object) {
         return 0;
       }
     }
@@ -6564,7 +6564,7 @@ class TestCase::Module::Array {
       
       my $ret = Array->repeat($array, $count);
       
-      unless ($ret is_type int[]) {
+      unless ($ret is int[]) {
         return 0;
       }
       
@@ -6580,7 +6580,7 @@ class TestCase::Module::Array {
       
       my $ret = Array->repeat($array, $count);
       
-      unless ($ret is_type string[]) {
+      unless ($ret is string[]) {
         return 0;
       }
       
@@ -6597,11 +6597,11 @@ class TestCase::Module::Array {
       
       my $ret = Array->repeat($array, $count);
       
-      unless ($ret is_compile_type object) {
+      unless ($ret compile_type_is object) {
         return 0;
       }
       
-      unless ($ret is_type int[]) {
+      unless ($ret is int[]) {
         return 0;
       }
       

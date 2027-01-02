@@ -6,15 +6,15 @@ class TestCase::Operator::IsCompileType {
   use Complex_2f;
   use Stringer;
 
-  static method is_compile_type : int () {
+  static method compile_type_is : int () {
     {
       my $value : int;
-      unless ($value is_compile_type int) {
+      unless ($value compile_type_is int) {
         return 0;
       }
     }
     
-    # Use compile_type_is. is_compile_type is deprecated in favor of compile_type_is
+    # Use compile_type_is. compile_type_is is deprecated in favor of compile_type_is
     {
       my $value : int;
       unless ($value compile_type_is int) {
@@ -24,71 +24,71 @@ class TestCase::Operator::IsCompileType {
     
     {
       my $value : int[];
-      unless ($value is_compile_type int[]) {
+      unless ($value compile_type_is int[]) {
         return 0;
       }
     }
     
     {
       my $object : object = new TestCase::Minimal;
-      unless ($object is_compile_type object) {
+      unless ($object compile_type_is object) {
         return 0;
       }
     }
     
     {
       my $object : TestCase::Minimal;
-      unless ($object is_compile_type TestCase::Minimal) {
+      unless ($object compile_type_is TestCase::Minimal) {
         return 0;
       }
     }
     
     {
       my $value : Stringer = method : string ($object : object) { return "aaa"; };
-      unless ($value is_compile_type Stringer) {
+      unless ($value compile_type_is Stringer) {
         return 0;
       }
     }
     
     {
       my $value : Complex_2d;
-      unless ($value is_compile_type Complex_2d) {
+      unless ($value compile_type_is Complex_2d) {
         return 0;
       }
     }
     
     {
       my $value_ref : int*;
-      unless ($value_ref is_compile_type int*) {
+      unless ($value_ref compile_type_is int*) {
         return 0;
       }
     }
     
     {
       my $object : Bool;
-      unless ($object is_compile_type Bool) {
+      unless ($object compile_type_is Bool) {
         return 0;
       }
     }
     
     {
       my $string : string;
-      unless ($string is_compile_type string) {
+      unless ($string compile_type_is string) {
         return 0;
       }
       
-      if ($string is_compile_type mutable string) {
+      if ($string compile_type_is mutable string) {
         return 0;
       }
     }
     
     {
       my $string : mutable string;
-      unless ($string is_compile_type mutable string) {
+      unless ($string compile_type_is mutable string) {
         return 0;
       }
       
-      if ($string is_compile_type string) {
+      if ($string compile_type_is string) {
         return 0;
       }
       
@@ -96,28 +96,28 @@ class TestCase::Operator::IsCompileType {
     
     {
       my $obj = (Hash of List of string)undef;
-      unless ($obj is_compile_type Hash of List of string) {
+      unless ($obj compile_type_is Hash of List of string) {
         return 0;
       }
     }
     
     {
       my $obj = (Hash of List of string)undef;
-      unless ($obj is_compile_type Hash of List) {
+      unless ($obj compile_type_is Hash of List) {
         return 0;
       }
     }
     
     {
       my $obj = (Hash of List of string)undef;
-      unless ($obj is_compile_type Hash) {
+      unless ($obj compile_type_is Hash) {
         return 0;
       }
     }
     
     {
       my $obj = (Hash of List of string)undef;
-      if ($obj is_compile_type Hash of List of string of Int) {
+      if ($obj compile_type_is Hash of List of string of Int) {
         return 0;
       }
     }

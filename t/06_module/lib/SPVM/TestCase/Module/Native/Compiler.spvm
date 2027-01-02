@@ -150,7 +150,7 @@ return $total;
 EOS
       my $data = Native->eval($source, __FILE__, __LINE__);
       
-      unless ($data is_type Int) {
+      unless ($data is Int) {
         return 0;
       }
       

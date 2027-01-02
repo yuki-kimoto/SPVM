@@ -111,7 +111,7 @@ class TestCase::Operator::CompileTypeName {
         
         my $ret_array = $list->get_array;
         
-        unless ($ret_array is_compile_type TestCase::List[]) {
+        unless ($ret_array compile_type_is TestCase::List[]) {
           return 0;
         }
         
@@ -121,7 +121,7 @@ class TestCase::Operator::CompileTypeName {
         
         my $elem = $ret_array->[0];
         
-        unless ($elem is_compile_type TestCase::List) {
+        unless ($elem compile_type_is TestCase::List) {
           return 0;
         }
         

@@ -21,7 +21,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)Fn->BYTE_MIN, (byte)1]);
         
-        unless ($ret is_type Byte) {
+        unless ($ret is Byte) {
           return 0;
         }
         
@@ -286,7 +286,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)Fn->BYTE_MIN, (byte)1]);
         
-        unless ($ret is_type Byte) {
+        unless ($ret is Byte) {
           return 0;
         }
         
@@ -302,7 +302,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)Fn->SHORT_MIN, (short)1]);
         
-        unless ($ret is_type Short) {
+        unless ($ret is Short) {
           return 0;
         }
         
@@ -318,7 +318,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)(int)Fn->INT_MIN, (int)1]);
         
-        unless ($ret is_type Int) {
+        unless ($ret is Int) {
           return 0;
         }
         
@@ -334,7 +334,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)(long)Fn->LONG_MIN, (long)1]);
         
-        unless ($ret is_type Long) {
+        unless ($ret is Long) {
           return 0;
         }
         
@@ -350,7 +350,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)(float)Fn->FLOAT_MIN, (float)1]);
         
-        unless ($ret is_type Float) {
+        unless ($ret is Float) {
           return 0;
         }
         
@@ -366,7 +366,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = $class_method_call->call([(object)(double)Fn->DOUBLE_MIN, (double)1]);
         
-        unless ($ret is_type Double) {
+        unless ($ret is Double) {
           return 0;
         }
         
@@ -382,7 +382,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (byte[])$class_method_call->call([(object)[Fn->BYTE_MIN, 2, 3], [(byte)1, 4, 5]]);
         
-        unless ($ret is_type byte[]) {
+        unless ($ret is byte[]) {
           return 0;
         }
         
@@ -407,7 +407,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (short[])$class_method_call->call([(object)[Fn->SHORT_MIN, 2, 3], [(short)1, 4, 5]]);
         
-        unless ($ret is_type short[]) {
+        unless ($ret is short[]) {
           return 0;
         }
         
@@ -432,7 +432,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (int[])$class_method_call->call([(object)[(int)Fn->INT_MIN, 2, 3], [(int)1, 4, 5]]);
         
-        unless ($ret is_type int[]) {
+        unless ($ret is int[]) {
           return 0;
         }
         
@@ -457,7 +457,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (long[])$class_method_call->call([(object)[(long)Fn->LONG_MIN, 2, 3], [(long)1, 4, 5]]);
         
-        unless ($ret is_type long[]) {
+        unless ($ret is long[]) {
           return 0;
         }
         
@@ -482,7 +482,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (float[])$class_method_call->call([(object)[(float)Fn->FLOAT_MIN, 2, 3], [(float)1, 4, 5]]);
         
-        unless ($ret is_type float[]) {
+        unless ($ret is float[]) {
           return 0;
         }
         
@@ -507,7 +507,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (double[])$class_method_call->call([(object)[(double)Fn->DOUBLE_MIN, 2, 3], [(double)1, 4, 5]]);
         
-        unless ($ret is_type double[]) {
+        unless ($ret is double[]) {
           return 0;
         }
         
@@ -742,7 +742,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $ret = (Point)$class_method_call->call([(object)Point->new(Fn->INT_MIN, 2), Point->new(1, 4)]);
         
-        unless ($ret is_type Point) {
+        unless ($ret is Point) {
           return 0;
         }
         
@@ -763,7 +763,7 @@ class TestCase::Module::Native::MethodCall {
       {
         my $point = (Point)$class_method_call->call([(object)1, 2]);
         
-        unless ($point is_type Point) {
+        unless ($point is Point) {
           return 0;
         }
         
@@ -1014,7 +1014,7 @@ class TestCase::Module::Native::MethodCall {
     {
       my $ret = Native::MethodCall->call_class_method("TestCase::Module::Native::MethodCall", "add_byte", [(object)Fn->BYTE_MIN, (byte)1]);
       
-      unless ($ret is_type Byte) {
+      unless ($ret is Byte) {
         return 0;
       }
       
@@ -1100,7 +1100,7 @@ class TestCase::Module::Native::MethodCall {
       
       my $ret = (Point)Native::MethodCall->new_proto($point, [(object)2, 3]);
       
-      unless ($ret is_type Point) {
+      unless ($ret is Point) {
         return 0;
       }
       

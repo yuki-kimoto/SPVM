@@ -68,7 +68,7 @@ class TestCase::Util::Node : public {
   protected method init : void ($child_nodes : TestCase::Util::Node[] = undef) {
     
     if ($child_nodes) {
-      unless ($child_nodes is_type TestCase::Util::Node[]) {
+      unless ($child_nodes is TestCase::Util::Node[]) {
         $child_nodes = (TestCase::Util::Node[])&copy_object_address_with_proto($child_nodes, new TestCase::Util::Node[0]);
       }
     }

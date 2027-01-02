@@ -17,7 +17,7 @@ class TestCase::Module::JIT {
     my $method_name = "my_method";
     my $address = $jit->get_address($class_name, $method_name);
     
-    unless ($address is_compile_type Address) {
+    unless ($address compile_type_is Address) {
       return 0;
     }
     

@@ -95,14 +95,14 @@ class TestCase::LocalVar {
         my $object = (Point)undef;
         1 && ($object = Point->new);
         
-        unless ($object is_type Point) {
+        unless ($object is Point) {
           return 0;
         }
       }
       {
         1 && (my $object = Point->new);
         
-        unless ($object is_type Point) {
+        unless ($object is Point) {
           return 0;
         }
       }
@@ -110,7 +110,7 @@ class TestCase::LocalVar {
       {
         my $object = (Point)undef;
         if (1 && ($object = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
         }
@@ -121,7 +121,7 @@ class TestCase::LocalVar {
       
       {
         if (1 && (my $object = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
         }
@@ -134,10 +134,10 @@ class TestCase::LocalVar {
         my $object = (Point)undef;
         my $object2 = (Point)undef;
         if (1 && ($object = Point->new) && ($object2 = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
-          unless ($object2 is_type Point) {
+          unless ($object2 is Point) {
             return 0;
           }
         }
@@ -148,10 +148,10 @@ class TestCase::LocalVar {
       
       {
         if (1 && (my $object = Point->new) && (my $object2 = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
-          unless ($object2 is_type Point) {
+          unless ($object2 is Point) {
             return 0;
           }
         }
@@ -184,7 +184,7 @@ class TestCase::LocalVar {
         my $object = (Bool)undef;
         0 || ($object = Bool->FALSE);
         
-        unless ($object is_type Bool) {
+        unless ($object is Bool) {
           return 0;
         }
       }
@@ -192,7 +192,7 @@ class TestCase::LocalVar {
       {
         0 || (my $object = Bool->FALSE);
         
-        unless ($object is_type Bool) {
+        unless ($object is Bool) {
           return 0;
         }
       }
@@ -204,10 +204,10 @@ class TestCase::LocalVar {
           return 0;
         }
         else {
-          unless ($object is_type Bool) {
+          unless ($object is Bool) {
             return 0;
           }
-          unless ($object2 is_type Bool) {
+          unless ($object2 is Bool) {
             return 0;
           }
         }
@@ -215,11 +215,11 @@ class TestCase::LocalVar {
       {
         my $object2 = (Bool)undef;
         if (0 || (my $object = Bool->FALSE) || ($object2 = Bool->FALSE) || 1) {
-          unless ($object is_type Bool) {
+          unless ($object is Bool) {
             return 0;
           }
           
-          unless ($object2 is_type Bool) {
+          unless ($object2 is Bool) {
             return 0;
           }
         }
@@ -234,10 +234,10 @@ class TestCase::LocalVar {
           unless ($num == 2) {
             return 0;
           }
-          unless ($object is_type Bool) {
+          unless ($object is Bool) {
             return 0;
           }
-          unless ($object2 is_type Bool) {
+          unless ($object2 is Bool) {
             return 0;
           }
         }
@@ -270,7 +270,7 @@ class TestCase::LocalVar {
         my $object = (Point)undef;
         !($object = Point->new);
         
-        unless ($object is_type Point) {
+        unless ($object is Point) {
           return 0;
         }
       }
@@ -278,7 +278,7 @@ class TestCase::LocalVar {
       {
         !(my $object = Point->new);
         
-        unless ($object is_type Point) {
+        unless ($object is Point) {
           return 0;
         }
       }
@@ -286,7 +286,7 @@ class TestCase::LocalVar {
       {
         my $object = (Point)undef;
         if (!!($object = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
         }
@@ -297,7 +297,7 @@ class TestCase::LocalVar {
       
       {
         if (!!(my $object = Point->new)) {
-          unless ($object is_type Point) {
+          unless ($object is Point) {
             return 0;
           }
         }
@@ -326,7 +326,7 @@ class TestCase::LocalVar {
     
     my $_ = Point->new(1, 2);
     
-    unless ($_ is_type Point) {
+    unless ($_ is Point) {
       return 0;
     }
     

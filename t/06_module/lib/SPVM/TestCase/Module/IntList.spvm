@@ -1218,7 +1218,7 @@ class TestCase::Module::IntList {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type IntList) {
+      unless ($clone is IntList) {
         return 0;
       }
       

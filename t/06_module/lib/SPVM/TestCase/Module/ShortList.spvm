@@ -1176,7 +1176,7 @@ class TestCase::Module::ShortList {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type ShortList) {
+      unless ($clone is ShortList) {
         return 0;
       }
       

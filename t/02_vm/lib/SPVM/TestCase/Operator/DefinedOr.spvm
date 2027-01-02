@@ -83,7 +83,7 @@ class TestCase::Operator::DefinedOr {
       my $value = (List of Int)undef;
       my $ret = $value // undef;
       
-      unless ($ret is_compile_type List of Int) {
+      unless ($ret compile_type_is List of Int) {
         diag compile_type_name $ret;
         return 0;
       }

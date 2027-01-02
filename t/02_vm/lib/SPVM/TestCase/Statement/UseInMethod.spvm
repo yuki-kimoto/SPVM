@@ -6,7 +6,7 @@ class TestCase::Statement::UseInMethod {
     
     my $point = Point->new;
     
-    unless ($point is_type Point) {
+    unless ($point is Point) {
       return 0;
     }
     

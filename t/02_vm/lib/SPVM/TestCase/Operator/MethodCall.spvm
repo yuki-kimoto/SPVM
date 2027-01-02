@@ -2103,11 +2103,11 @@ class TestCase::Operator::MethodCall {
           
           my $result = $simple->arg_object($input);
           
-          unless ($result is_compile_type object) {
+          unless ($result compile_type_is object) {
             return 0;
           }
           
-          unless ($result is_type string) {
+          unless ($result is string) {
             return 0;
           }
           
@@ -2123,11 +2123,11 @@ class TestCase::Operator::MethodCall {
           
           my $result = $simple->arg_object($input);
           
-          unless ($result is_compile_type string) {
+          unless ($result compile_type_is string) {
             return 0;
           }
           
-          unless ($result is_type string) {
+          unless ($result is string) {
             return 0;
           }
           
@@ -2143,11 +2143,11 @@ class TestCase::Operator::MethodCall {
           
           my $result = $simple->(TestCase::Simple)->arg_object($input);
           
-          unless ($result is_compile_type object) {
+          unless ($result compile_type_is object) {
             return 0;
           }
           
-          unless ($result is_type string) {
+          unless ($result is string) {
             return 0;
           }
           
@@ -2223,7 +2223,7 @@ class TestCase::Operator::MethodCall {
           
           my $result = $simple->arg_object_option;
           
-          unless ($result is_compile_type object) {
+          unless ($result compile_type_is object) {
             return 0;
           }
           
@@ -2239,11 +2239,11 @@ class TestCase::Operator::MethodCall {
           
           my $result = $simple->arg_object_option($input);
           
-          unless ($result is_compile_type string) {
+          unless ($result compile_type_is string) {
             return 0;
           }
           
-          unless ($result is_type string) {
+          unless ($result is string) {
             return 0;
           }
           
@@ -2438,7 +2438,7 @@ class TestCase::Operator::MethodCall {
       my $ret = &union_mapping_method($int_object_array);
       
       # Verify the static type is int[]
-      unless ($ret is_compile_type int[]) {
+      unless ($ret compile_type_is int[]) {
         return 0;
       }
       
@@ -2455,7 +2455,7 @@ class TestCase::Operator::MethodCall {
       my $ret = &union_mapping_method($long_object_array);
       
       # Verify the static type is long[]
-      unless ($ret is_compile_type long[]) {
+      unless ($ret compile_type_is long[]) {
         return 0;
       }
       
@@ -2471,7 +2471,7 @@ class TestCase::Operator::MethodCall {
         my $ret = &union_mapping_method([Float->new(4f), Float->new(5f)]);
         
         # Verify the static type is still the original union type
-        unless ($ret is_compile_type object) {
+        unless ($ret compile_type_is object) {
           return 0;
         }
         
@@ -2485,7 +2485,7 @@ class TestCase::Operator::MethodCall {
         my $ret = &union_mapping_method(["1", "2"]);
         
         # Verify the static type is still the original union type
-        unless ($ret is_compile_type object) {
+        unless ($ret compile_type_is object) {
           return 0;
         }
         

@@ -399,7 +399,7 @@ class TestCase::Module::StringBuffer {
       
       my $ret = $buffer->clone;
       
-      unless ($ret is_type StringBuffer) {
+      unless ($ret is StringBuffer) {
         return 0;
       }
       

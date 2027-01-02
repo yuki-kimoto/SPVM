@@ -6,7 +6,7 @@ class TestCase::Module::Packer {
     {
       my $packer = Packer->new;
       
-      unless ($packer is_type Packer) {
+      unless ($packer is Packer) {
         return 0;
       }
     }
@@ -36,7 +36,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type string) {
+      unless ($objects_again->[0] is string) {
         return 0;
       }
       
@@ -64,7 +64,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type string) {
+      unless ($objects_again->[0] is string) {
         return 0;
       }
       
@@ -92,7 +92,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type string) {
+      unless ($objects_again->[0] is string) {
         return 0;
       }
       
@@ -120,7 +120,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type string) {
+      unless ($objects_again->[0] is string) {
         return 0;
       }
       
@@ -315,7 +315,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Byte) {
+      unless ($objects_again->[0] is Byte) {
         return 0;
       }
       
@@ -343,7 +343,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Byte) {
+      unless ($objects_again->[0] is Byte) {
         return 0;
       }
       
@@ -371,7 +371,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Short) {
+      unless ($objects_again->[0] is Short) {
         return 0;
       }
       
@@ -399,7 +399,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Short) {
+      unless ($objects_again->[0] is Short) {
         return 0;
       }
       
@@ -427,7 +427,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -455,7 +455,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -483,7 +483,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -511,7 +511,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Long) {
+      unless ($objects_again->[0] is Long) {
         return 0;
       }
       
@@ -539,7 +539,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Long) {
+      unless ($objects_again->[0] is Long) {
         return 0;
       }
       
@@ -567,7 +567,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Float) {
+      unless ($objects_again->[0] is Float) {
         return 0;
       }
       
@@ -595,7 +595,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Double) {
+      unless ($objects_again->[0] is Double) {
         return 0;
       }
       
@@ -630,7 +630,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -669,7 +669,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type byte[]) {
+      unless ($objects_again->[0] is byte[]) {
         return 0;
       }
       
@@ -697,7 +697,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type short[]) {
+      unless ($objects_again->[0] is short[]) {
         return 0;
       }
       
@@ -725,7 +725,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -753,7 +753,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -785,7 +785,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -817,7 +817,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -849,7 +849,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -880,7 +880,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type long[]) {
+      unless ($objects_again->[0] is long[]) {
         return 0;
       }
       
@@ -908,7 +908,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type float[]) {
+      unless ($objects_again->[0] is float[]) {
         return 0;
       }
       
@@ -936,7 +936,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type double[]) {
+      unless ($objects_again->[0] is double[]) {
         return 0;
       }
       
@@ -971,7 +971,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type int[]) {
+      unless ($objects_again->[0] is int[]) {
         return 0;
       }
       
@@ -1010,7 +1010,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -1018,7 +1018,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[1] is_type Int) {
+      unless ($objects_again->[1] is Int) {
         return 0;
       }
       
@@ -1046,7 +1046,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -1054,7 +1054,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[1] is_type Int) {
+      unless ($objects_again->[1] is Int) {
         return 0;
       }
       
@@ -1062,7 +1062,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[2] is_type Int) {
+      unless ($objects_again->[2] is Int) {
         return 0;
       }
       
@@ -1090,7 +1090,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Byte) {
+      unless ($objects_again->[0] is Byte) {
         return 0;
       }
       
@@ -1098,7 +1098,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[1] is_type Short) {
+      unless ($objects_again->[1] is Short) {
         return 0;
       }
       
@@ -1106,7 +1106,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[2] is_type Int) {
+      unless ($objects_again->[2] is Int) {
         return 0;
       }
       
@@ -1114,7 +1114,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[3] is_type Long) {
+      unless ($objects_again->[3] is Long) {
         return 0;
       }
       
@@ -1122,7 +1122,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[4] is_type Float) {
+      unless ($objects_again->[4] is Float) {
         return 0;
       }
       
@@ -1130,7 +1130,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[5] is_type Double) {
+      unless ($objects_again->[5] is Double) {
         return 0;
       }
       
@@ -1158,7 +1158,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type byte[]) {
+      unless ($objects_again->[0] is byte[]) {
         return 0;
       }
       
@@ -1166,7 +1166,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[1] is_type short[]) {
+      unless ($objects_again->[1] is short[]) {
         return 0;
       }
       
@@ -1174,7 +1174,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[2] is_type int[]) {
+      unless ($objects_again->[2] is int[]) {
         return 0;
       }
       
@@ -1186,7 +1186,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[3] is_type long[]) {
+      unless ($objects_again->[3] is long[]) {
         return 0;
       }
       
@@ -1194,7 +1194,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[4] is_type float[]) {
+      unless ($objects_again->[4] is float[]) {
         return 0;
       }
       
@@ -1202,7 +1202,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[5] is_type double[]) {
+      unless ($objects_again->[5] is double[]) {
         return 0;
       }
       
@@ -1210,7 +1210,7 @@ class TestCase::Module::Packer {
         return 0;
       }
       
-      unless ($objects_again->[6] is_type string) {
+      unless ($objects_again->[6] is string) {
         return 0;
       }
       

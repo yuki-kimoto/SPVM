@@ -542,7 +542,7 @@ class TestCase::Module::QList {
       my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
       my $removed = $list->splice(1, 2, [(string)20, 30]);
       
-      unless ($removed is_compile_type string[]) {
+      unless ($removed compile_type_is string[]) {
         diag;
         return 0;
       }
@@ -980,7 +980,7 @@ class TestCase::Module::QList {
       {
         my $array = $list->to_array;
         
-        unless ($array is_compile_type Int[]) {
+        unless ($array compile_type_is Int[]) {
           return 0;
         }
       }
@@ -1201,7 +1201,7 @@ class TestCase::Module::QList {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type QList) {
+      unless ($clone is QList) {
         return 0;
       }
       

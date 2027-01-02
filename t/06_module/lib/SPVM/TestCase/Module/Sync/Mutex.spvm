@@ -94,7 +94,7 @@ class TestCase::Module::Sync::Mutex {
       $thread->join;
       $thread2->join;
       
-      unless ($point_ref->[0] is_type Point) {
+      unless ($point_ref->[0] is Point) {
         return 0;
       }
     }

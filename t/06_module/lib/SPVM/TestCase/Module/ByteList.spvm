@@ -1119,7 +1119,7 @@ class TestCase::Module::ByteList {
       
       my $clone = $list->clone;
       
-      unless ($clone is_type ByteList) {
+      unless ($clone is ByteList) {
         return 0;
       }
       

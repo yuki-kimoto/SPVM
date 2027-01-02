@@ -249,7 +249,7 @@ class TestCase::Operator::String {
             return 0;
           }
           
-          unless ($string is_compile_type mutable string) {
+          unless ($string compile_type_is mutable string) {
             return 0;
           }
         }

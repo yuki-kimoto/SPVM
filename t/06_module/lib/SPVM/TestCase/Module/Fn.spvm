@@ -14,7 +14,7 @@ class TestCase::Module::Fn {
   
   static method BYTE_MAX : int () {
     
-    unless (Fn->BYTE_MAX is_compile_type byte) {
+    unless (Fn->BYTE_MAX compile_type_is byte) {
       return 0;
     }
     unless (Fn->BYTE_MAX == Fn->INT8_MAX) {
@@ -24,7 +24,7 @@ class TestCase::Module::Fn {
   }
   
   static method BYTE_MIN : int () {
-    unless (Fn->BYTE_MIN is_compile_type byte) {
+    unless (Fn->BYTE_MIN compile_type_is byte) {
       return 0;
     }
     unless (Fn->BYTE_MIN == Fn->INT8_MIN) {
@@ -102,7 +102,7 @@ class TestCase::Module::Fn {
   }
   
   static method INT16_MAX : int () {
-    unless (Fn->INT16_MAX is_compile_type short) {
+    unless (Fn->INT16_MAX compile_type_is short) {
       return 0;
     }
     unless (Fn->INT16_MAX == 32767) {
@@ -113,7 +113,7 @@ class TestCase::Module::Fn {
   }
   
   static method INT16_MIN : int () {
-    unless (Fn->INT16_MIN is_compile_type short) {
+    unless (Fn->INT16_MIN compile_type_is short) {
       return 0;
     }
     unless (Fn->INT16_MIN == -32768) {
@@ -168,7 +168,7 @@ class TestCase::Module::Fn {
   }
   
   static method INT8_MIN : int () {
-    unless (Fn->INT8_MIN is_compile_type byte) {
+    unless (Fn->INT8_MIN compile_type_is byte) {
       return 0;
     }
     unless (Fn->INT8_MIN == -128) {
@@ -179,7 +179,7 @@ class TestCase::Module::Fn {
   }
   
   static method INT8_MAX : int () {
-    unless (Fn->INT8_MAX is_compile_type byte) {
+    unless (Fn->INT8_MAX compile_type_is byte) {
       return 0;
     }
     
@@ -240,7 +240,7 @@ class TestCase::Module::Fn {
   }
   
   static method SHORT_MAX : int () {
-    unless (Fn->SHORT_MAX is_compile_type short) {
+    unless (Fn->SHORT_MAX compile_type_is short) {
       return 0;
     }
     unless (Fn->SHORT_MAX == Fn->INT16_MAX) {
@@ -250,7 +250,7 @@ class TestCase::Module::Fn {
   }
   
   static method SHORT_MIN : int () {
-    unless (Fn->SHORT_MIN is_compile_type short) {
+    unless (Fn->SHORT_MIN compile_type_is short) {
       return 0;
     }
     unless (Fn->SHORT_MIN == Fn->INT16_MIN) {
@@ -260,7 +260,7 @@ class TestCase::Module::Fn {
   }
   
   static method UINT16_MAX : int () {
-    unless (Fn->UINT16_MAX is_compile_type short) {
+    unless (Fn->UINT16_MAX compile_type_is short) {
       return 0;
     }
     
@@ -296,7 +296,7 @@ class TestCase::Module::Fn {
   }
   
   static method UINT8_MAX : int () {
-    unless (Fn->UINT8_MAX is_compile_type byte) {
+    unless (Fn->UINT8_MAX compile_type_is byte) {
       return 0;
     }
     
@@ -308,7 +308,7 @@ class TestCase::Module::Fn {
   }
   
   static method UBYTE_MAX : int () {
-    unless (Fn->UBYTE_MAX is_compile_type byte) {
+    unless (Fn->UBYTE_MAX compile_type_is byte) {
       return 0;
     }
     unless (Fn->UBYTE_MAX == Fn->UINT8_MAX) {
@@ -338,7 +338,7 @@ class TestCase::Module::Fn {
   }
   
   static method USHORT_MAX : int () {
-    unless (Fn->USHORT_MAX is_compile_type short) {
+    unless (Fn->USHORT_MAX compile_type_is short) {
       return 0;
     }
     unless (Fn->USHORT_MAX == Fn->UINT16_MAX) {
@@ -956,7 +956,7 @@ class TestCase::Module::Fn {
           return 0;
         }
         
-        unless (error_id is_error Error::Unicode::InvalidUTF8) {
+        unless (error_id error_type_is Error::Unicode::InvalidUTF8) {
           return 0;
         }
       }
@@ -4917,7 +4917,7 @@ class TestCase::Module::Fn {
       
       my $ret = Fn->or($left, $right);
       
-      unless ($ret is_compile_type object) {
+      unless ($ret compile_type_is object) {
         return 0;
       }
     }
@@ -4955,7 +4955,7 @@ class TestCase::Module::Fn {
       
       my $ret = Fn->if(1, $left, $right);
       
-      unless ($ret is_compile_type object) {
+      unless ($ret compile_type_is object) {
         return 0;
       }
     }
@@ -6488,7 +6488,7 @@ class TestCase::Module::Fn {
       my $array = (object)[1, 2, 3];
       my $array_out = Fn->copy($array);
       
-      unless ($array_out is_compile_type object) {
+      unless ($array_out compile_type_is object) {
         return 0;
       }
     }
@@ -8416,7 +8416,7 @@ class TestCase::Module::Fn {
         return 0;
       }
       
-      unless ($objects_again->[0] is_type Int) {
+      unless ($objects_again->[0] is Int) {
         return 0;
       }
       
@@ -8539,7 +8539,7 @@ class TestCase::Module::Fn {
       
       my $pointer = Fn->get_pointer($point);
       
-      unless ($pointer is_type Address) {
+      unless ($pointer is Address) {
         return 0;
       }
     }
@@ -9081,7 +9081,7 @@ class TestCase::Module::Fn {
     {
       my $hash = Fn->to_hash(undef);
       
-      unless ($hash is_type Hash) {
+      unless ($hash is Hash) {
         return 0;
       }
       
@@ -9094,7 +9094,7 @@ class TestCase::Module::Fn {
       my $_ = Hash->new;
       my $hash = Fn->to_hash($_);
       
-      unless ($hash is_type Hash) {
+      unless ($hash is Hash) {
         return 0;
       }
       
@@ -9106,7 +9106,7 @@ class TestCase::Module::Fn {
     {
       my $hash = Fn->to_hash({foo => 1});
       
-      unless ($hash is_type Hash) {
+      unless ($hash is Hash) {
         return 0;
       }
       

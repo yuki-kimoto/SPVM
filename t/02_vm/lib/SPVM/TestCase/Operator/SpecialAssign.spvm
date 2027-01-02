@@ -1021,7 +1021,7 @@ class TestCase::Operator::SpecialAssign {
       
       $object //= Point->new;
       
-      unless ($object is_type Point) {
+      unless ($object is Point) {
         return 0;
       }
     }

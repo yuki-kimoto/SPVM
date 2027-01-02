@@ -14,7 +14,7 @@ class TestCase::Module::Native::Runtime {
       
       my $method = $current_rntime->get_method_by_name("Fn", "join");
       
-      unless ($method is_type Native::Method) {
+      unless ($method is Native::Method) {
         return 0;
       }
       
@@ -85,7 +85,7 @@ class TestCase::Module::Native::Runtime {
       
       my $field = $current_rntime->get_field_by_name("Point", "x");
       
-      unless ($field is_type Native::Field) {
+      unless ($field is Native::Field) {
         return 0;
       }
       
@@ -122,7 +122,7 @@ class TestCase::Module::Native::Runtime {
       
       my $class_var = $current_rntime->get_class_var_by_name("Bool", "\$TRUE");
       
-      unless ($class_var is_type Native::ClassVar) {
+      unless ($class_var is Native::ClassVar) {
         return 0;
       }
       

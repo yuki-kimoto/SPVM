@@ -594,21 +594,21 @@ class TestCase::NativeAPI {
   }
   native static method set_class_var_object_by_name_test_exception : object ();
   
-  native static method is_type_test_minimals : int ($object : object);
-  static method is_type : int () {
+  native static method is_test_minimals : int ($object : object);
+  static method is : int () {
     my $minimals = new TestCase::Minimal[3];
     my $minimal = TestCase::Minimal->new;
     my $simples = new TestCase::Simple[3];
     
-    unless (TestCase::NativeAPI->is_type_test_minimals($minimals)) {
+    unless (TestCase::NativeAPI->is_test_minimals($minimals)) {
       return 0;
     }
     
-    unless (!TestCase::NativeAPI->is_type_test_minimals($minimal)) {
+    unless (!TestCase::NativeAPI->is_test_minimals($minimal)) {
       return 0;
     }
     
-    unless (!TestCase::NativeAPI->is_type_test_minimals($simples)) {
+    unless (!TestCase::NativeAPI->is_test_minimals($simples)) {
       return 0;
     }
     
