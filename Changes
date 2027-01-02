@@ -1,5 +1,10 @@
 Version history for SPVM
 
+0.990218 2027-01-02
+  [New Features]
+    - Allow omitting the offset argument in the `splice` operator (`splice(@$list)`).
+    - Support optional arguments (`$offset : int = 0`, `$remove_length : int = -1`), negative offset resolution, and `-1` tail removal in `splice` and `replace` across `ByteList`, `ShortList`, `IntList`, `LongList`, `FloatList`, `DoubleList`, `List`, `StringList`, and `QList`.
+
 0.990217 2027-01-02
   [New Features]
     - Add automatic variable capture for anonymous methods, inferring field types from outer variable declarations without any object type.
