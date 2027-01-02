@@ -1512,7 +1512,7 @@ int32_t SPVM__TestCase__NativeAPI__native_new_pointer_object_by_name_exception(S
   return 0;
 }
 
-int32_t SPVM__TestCase__NativeAPI__is_type_test_minimals(SPVM_ENV* env, SPVM_VALUE* stack) {
+int32_t SPVM__TestCase__NativeAPI__is_test_minimals(SPVM_ENV* env, SPVM_VALUE* stack) {
   
   SPVM_OBJ* object = stack[0].oval;
   

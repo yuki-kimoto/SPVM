@@ -16,8 +16,8 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
 
 # is_type
 {
-  ok(SPVM::TestCase::Operator::IsType->is_type);
-  ok(SPVM::TestCase::Operator::IsType->is_error);
+  ok(SPVM::TestCase::Operator::IsType->is);
+  ok(SPVM::TestCase::Operator::IsType->error_type_is);
 }
 
 # All object is freed
