@@ -44,7 +44,7 @@ If an exception is thrown, the message passed to die statement is set to L<$@|/"
   
   # If you need to check error_id, write the following code.
   if ($@) {
-    if (error_id isa_error Error::System) {
+    if (error_id error_type_isa Error::System) {
       
     }
   }

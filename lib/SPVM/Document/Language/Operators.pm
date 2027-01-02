@@ -3320,9 +3320,9 @@ If the left operand is $@ and the right type is not string type, a special inter
 
 is replaced with
 
-  $@ && error_id isa_error TYPE_WITHOUT_STRING
+  $@ && error_id error_type_isa TYPE_WITHOUT_STRING
 
-See also L</"error_id Operator"> and L</"isa_error Operator">.
+See also L</"error_id Operator"> and L</"error_type_isa Operator">.
 
 Compilation Errors:
 
@@ -3485,11 +3485,11 @@ Examples:
     }
   }
   
-=head2 isa_error Operator
+=head2 error_type_isa Operator
 
-The C<isa_error> operator checks whether the type specified by a basic type ID can be assigned to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
+The C<error_type_isa> operator checks whether the type specified by a basic type ID can be assigned to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
 
-  OPERAND isa_error TYPE
+  OPERAND error_type_isa TYPE
 
 This operator performs L<integer promotional conversion|/"Integer Promotional Conversion"> on the operand I<OPERAND>.
 
@@ -3507,11 +3507,11 @@ I<TYPE> must be a class type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  if (error_id isa_error Error) {
+  if (error_id error_type_isa Error) {
     
   }
   
-  if (error_id isa_error Error::System) {
+  if (error_id error_type_isa Error::System) {
     
   }
   

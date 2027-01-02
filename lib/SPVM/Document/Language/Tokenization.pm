@@ -269,7 +269,7 @@ The List of Keywords:
   int
   interface_t
   isa
-  isa_error
+  error_type_isa
   isweak
   compile_type_is
   is
