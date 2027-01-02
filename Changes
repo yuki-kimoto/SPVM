@@ -1,5 +1,12 @@
 Version history for SPVM
 
+0.990219 2027-01-02
+  [New Features]
+    - Add `error_type_isa` operator.
+  [Incompatible Changes]
+    - Remove deprecated `isa_error`, `is_type`, `is_compile_type`, and `is_error` operators in favor of `error_type_isa`, `is`, `compile_type_is`, `error_type_is`.
+    - Rename native APIs `is_type` to `is` and `is_type_by_name` to `is_by_name` (including `SPVM_ENV` function pointers).
+
 0.990218 2027-01-02
   [New Features]
     - Allow omitting the offset argument in the `splice` operator (`splice(@$list)`).
