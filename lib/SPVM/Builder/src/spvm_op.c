@@ -1919,14 +1919,6 @@ SPVM_OP* SPVM_OP_build_anon_method_var_decl(SPVM_COMPILER* compiler, SPVM_OP* op
   SPVM_OP_build_field_access(compiler, op_field_access, op_var_self_invocant, op_name_field_access);
   
   SPVM_OP* op_assignment_src = op_field_access;
-  if (field->enable_anon_method_field_cast_type_inference) {
-    SPVM_OP* op_type_cast = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_TYPE_CAST, op_anon_method_field_var_decl_start->file, op_anon_method_field_var_decl_start->line);
-    op_type_cast->flag |= SPVM_OP_C_FLAG_TYPE_CAST_ANON_FIELD_INFERENCE;
-    SPVM_TYPE* cast_type = field->anon_method_field_cast_type;
-    SPVM_OP* op_dist_type = SPVM_OP_new_op_any_object_type(compiler, op_anon_method_field_var_decl_start->file, op_anon_method_field_var_decl_start->line);
-    op_assignment_src = SPVM_OP_build_type_cast(compiler, op_type_cast, op_dist_type, op_field_access);
-  }
-  
   SPVM_OP* op_assign = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ASSIGN, op_anon_method_field_var_decl_start->file, op_anon_method_field_var_decl_start->line);
   SPVM_OP_build_assign(compiler, op_assign, op_var, op_assignment_src);
   
@@ -2010,10 +2002,10 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
     need_var_decl_in_anon_method = 1;
   }
   
-  int32_t enable_anon_method_field_cast_type_inference = 0;
+  int32_t enable_anon_method_field_type_inference = 0;
   if (!op_type) {
     op_type = SPVM_OP_new_op_any_object_type(compiler, op_name_field->file, op_name_field->line);
-    enable_anon_method_field_cast_type_inference = 1;
+    enable_anon_method_field_type_inference = 1;
   }
   SPVM_OP* op_field_definition = SPVM_OP_build_field(compiler, op_field, op_name_field, op_attributes, op_type, NULL, NULL);
   
@@ -2035,7 +2027,7 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
   
   op_field_definition->uv.field->need_var_decl_in_anon_method = need_var_decl_in_anon_method;
   
-  op_field_definition->uv.field->enable_anon_method_field_cast_type_inference = enable_anon_method_field_cast_type_inference;
+  op_field_definition->uv.field->enable_anon_method_field_type_inference = enable_anon_method_field_type_inference;
     
   return op_field_definition;
 }

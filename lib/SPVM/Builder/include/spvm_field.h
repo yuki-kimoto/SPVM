@@ -10,7 +10,7 @@ struct spvm_field {
   SPVM_OP* op_field;
   SPVM_OP* op_name;
   SPVM_OP* op_anon_method_field_default;
-  SPVM_TYPE* anon_method_field_cast_type;
+  SPVM_TYPE* anon_method_field_type;
   const char* name;
   const char* abs_name;
   SPVM_TYPE* type;
@@ -29,7 +29,7 @@ struct spvm_field {
   int8_t is_parent_field;
   int8_t is_virtual;
   int8_t exists_bit;
-  int8_t enable_anon_method_field_cast_type_inference;
+  int8_t enable_anon_method_field_type_inference;
 };
 
 SPVM_FIELD* SPVM_FIELD_new(SPVM_COMPILER* compiler);
