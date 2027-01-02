@@ -1111,7 +1111,7 @@ use Test::More;
   }
   
   {
-    my $source = 'class MyClass { has x : int; method foo : void () { [has this : MyClass = $self] method : void () { $self->{this}->{x}; [has this : MyClass = $self->{this}] method : void () { $self->{this}->{x}; }; }; } }';
+    my $source = 'class MyClass { has x : int; method foo : void () { [has this : MyClass = $self] method : void () { my $this = $self->{this}; $self->{this}->{x}; [has this : MyClass = $this] method : void () { $self->{this}->{x}; }; }; } }';
     compile_ok($source);
   }
   

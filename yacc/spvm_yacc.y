@@ -670,7 +670,7 @@ anon_method_field
     {
       $$ = SPVM_OP_build_anon_method_field(compiler, $1, $2, $4, $5, NULL);
     }
-  | HAS field_name ':' opt_attributes type ASSIGN operator
+  | HAS field_name ':' opt_attributes type ASSIGN var
     {
       $$ = SPVM_OP_build_anon_method_field(compiler, $1, $2, $4, $5, $7);
     }
@@ -680,7 +680,7 @@ anon_method_field
       
       $$ = SPVM_OP_build_anon_method_field(compiler, op_field, $1, $3, $4, $1);
     }
-  | var ':' opt_attributes type ASSIGN operator
+  | var ':' opt_attributes type ASSIGN var
     {
       SPVM_OP* op_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_FIELD, $1->file, $1->line);
       
@@ -692,7 +692,7 @@ anon_method_field
       
       $$ = SPVM_OP_build_anon_method_field(compiler, op_field, $1, NULL, NULL, $1);
     }
-  | var ':' ASSIGN operator
+  | var ':' ASSIGN var
     {
       SPVM_OP* op_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_FIELD, $1->file, $1->line);
       
