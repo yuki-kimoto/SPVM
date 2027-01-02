@@ -2413,38 +2413,7 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                       if (found_var_decl) {
                         field->anon_method_field_cast_type = found_var_decl->type;
                         
-                        SPVM_TYPE* anon_method_field_cast_type = field->anon_method_field_cast_type;
-                        
-                        int32_t basic_type_id = anon_method_field_cast_type->basic_type->id;
-                        int32_t dimension = anon_method_field_cast_type->dimension;
-                        int32_t flag = anon_method_field_cast_type->flag;
-                        
-                        if (dimension == 0 && flag == 0) {
-                          if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Byte", strlen("Byte"));
-                          }
-                          else if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Short", strlen("Short"));
-                          }
-                          else if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_INT) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Int", strlen("Int"));
-                          }
-                          else if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_LONG) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Long", strlen("Long"));
-                          }
-                          else if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Float", strlen("Float"));
-                          }
-                          else if (basic_type_id == SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE) {
-                            field->type->basic_type = SPVM_HASH_get(compiler->basic_type_symtable, "Double", strlen("Double"));
-                          }
-                          else {
-                            field->type = anon_method_field_cast_type;
-                          }
-                        }
-                        else {
-                          field->type = anon_method_field_cast_type;
-                        }
+                        field->type = field->anon_method_field_cast_type;
                       }
                     }
                   }

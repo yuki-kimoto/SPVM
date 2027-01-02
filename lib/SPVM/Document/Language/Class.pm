@@ -674,13 +674,13 @@ C<VAR : TYPE> is the same as above, but expanded to C<has FIELD_NAME : TYPE = VA
 
 I<ATTRIBUTE> is a L<field attribute|/"Field Attributes">.
 
-C<VAR :> is expanded to C<has FIELD_NAME : FIELD_TYPE = VAR>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. If the capture-source variable is a primitive type, C<FIELD_TYPE> is its corresponding wrapper class (C<Byte>, C<Short>, C<Int>, C<Long>, C<Float>, or C<Double>); otherwise it is the same type as the capture-source variable. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+C<VAR :> is expanded to C<has FIELD_NAME : FIELD_TYPE = VAR>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. C<FIELD_TYPE> is the same type as the capture-source variable (including primitive types such as C<byte>, C<short>, C<int>, C<long>, C<float>, and C<double>, as well as object and array types). I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
 
 C<VAR : = VAR_DEFAULT> is expanded to C<has FIELD_NAME : FIELD_TYPE = VAR_DEFAULT>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. C<FIELD_TYPE> is resolved in the same way as C<VAR :>, based on the outer variable declaration for I<VAR>. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
 
 Auto-capture:
 
-Outer variables referenced inside an anon method can also be captured automatically without explicitly listing them in the anon method class field definition. Auto-captured fields are resolved to the same C<FIELD_TYPE> as C<VAR :> (wrapper classes for primitive types, and the variable's own type for objects and arrays). Default values for anon method class fields are restricted to variables (arbitrary expressions, operators, and C<$_> are not allowed).
+Outer variables referenced inside an anon method can also be captured automatically without explicitly listing them in the anon method class field definition. Auto-captured fields are resolved to the same C<FIELD_TYPE> as C<VAR :> (the actual type of the captured variable, whether primitive, object, or array). Default values for anon method class fields are restricted to variables (arbitrary expressions, operators, and C<$_> are not allowed).
 
 Compilation Errors:
 
@@ -764,7 +764,7 @@ Examples:
     }
   }
 
-  # Auto-capture with wrapper field types
+  # Auto-capture with actual field types
   class Foo::Bar {
     method my_method : void () {
       my $foo : int = 1;
@@ -773,9 +773,9 @@ Examples:
         return $foo;
       };
       
-      # Auto-captured field has type Int
+      # Auto-captured field has type int
       $cb->{foo} = 2;
-      unless ($cb->{foo} compile_type_is Int) {
+      unless ($cb->{foo} compile_type_is int) {
         die;
       }
     }

@@ -524,7 +524,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = (byte)2;
-      unless ($cb->{foo} compile_type_is Byte) {
+      unless ($cb->{foo} compile_type_is byte) {
         diag;
         return 0;
       }
@@ -543,7 +543,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = (short)2;
-      unless ($cb->{foo} compile_type_is Short) {
+      unless ($cb->{foo} compile_type_is short) {
         diag;
         return 0;
       }
@@ -562,7 +562,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = 2;
-      unless ($cb->{foo} compile_type_is Int) {
+      unless ($cb->{foo} compile_type_is int) {
         diag;
         return 0;
       }
@@ -581,7 +581,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = 2L;
-      unless ($cb->{foo} compile_type_is Long) {
+      unless ($cb->{foo} compile_type_is long) {
         diag;
         return 0;
       }
@@ -600,7 +600,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = 2.0f;
-      unless ($cb->{foo} compile_type_is Float) {
+      unless ($cb->{foo} compile_type_is float) {
         diag;
         return 0;
       }
@@ -619,7 +619,7 @@ class TestCase::Operator::AnonMethod {
         return $foo;
       };
       $cb->{foo} = 2.0;
-      unless ($cb->{foo} compile_type_is Double) {
+      unless ($cb->{foo} compile_type_is double) {
         diag;
         return 0;
       }
