@@ -4490,14 +4490,18 @@ SPVM_OP* SPVM_OP_build_splice(SPVM_COMPILER* compiler, SPVM_OP* op_splice, SPVM_
   
   SPVM_OP* op_list = SPVM_OP_new_op_list(compiler, op_splice->file, op_splice->line);
   
-  SPVM_OP_insert_child(compiler, op_list, op_list->last, op_offset);
+  if (op_offset) {
+    SPVM_OP_insert_child(compiler, op_list, op_list->last, op_offset);
+  }
   
   if (op_length) {
     SPVM_OP_insert_child(compiler, op_list, op_list->last, op_length);
   }
+  
   if (op_replace) {
     SPVM_OP_insert_child(compiler, op_list, op_list->last, op_replace);
   }
+  
   SPVM_OP_insert_child(compiler, op_splice, op_splice->last, op_list);
   
   return op_splice;

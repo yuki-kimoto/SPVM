@@ -1826,7 +1826,11 @@ shift
     }
 
 splice
-  : SPLICE '(' array_dereference ',' operator ')'
+  : SPLICE '(' array_dereference ')'
+    {
+      $$ = SPVM_OP_build_splice(compiler, $1, $3, NULL, NULL, NULL);
+    }
+  | SPLICE '(' array_dereference ',' operator ')'
     {
       $$ = SPVM_OP_build_splice(compiler, $1, $3, $5, NULL, NULL);
     }
