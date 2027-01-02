@@ -4514,8 +4514,8 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                     }
                     case SPVM_OP_C_ID_ISA:
                     case SPVM_OP_C_ID_ISA_ERROR:
-                    case SPVM_OP_C_ID_IS_TYPE:
-                    case SPVM_OP_C_ID_IS_ERROR:
+                    case SPVM_OP_C_ID_IS:
+                    case SPVM_OP_C_ID_ERROR_TYPE_IS:
                     {
                       int32_t typed_var_index_in = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_src->first);
                       
@@ -4530,11 +4530,11 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       else if (op_assign_src->id == SPVM_OP_C_ID_ISA_ERROR) {
                         SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_ISA_ERROR);
                       }
-                      else if (op_assign_src->id == SPVM_OP_C_ID_IS_TYPE) {
-                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_IS_TYPE);
+                      else if (op_assign_src->id == SPVM_OP_C_ID_IS) {
+                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_IS);
                       }
-                      else if (op_assign_src->id == SPVM_OP_C_ID_IS_ERROR) {
-                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_IS_ERROR);
+                      else if (op_assign_src->id == SPVM_OP_C_ID_ERROR_TYPE_IS) {
+                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_ERROR_TYPE_IS);
                       }
                       
                       int32_t typed_var_index_out = SPVM_OPCODE_BUILDER_get_typed_var_index(compiler, op_assign_dist);

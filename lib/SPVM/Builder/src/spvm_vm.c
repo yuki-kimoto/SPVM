@@ -1440,17 +1440,17 @@ int32_t SPVM_VM_call_method(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_RUNTIME_METHO
         SPVM_IMPLEMENT_ISA_ERROR(env, stack, &int_vars[opcode->operand0], (SPVM_NATIVE_BASIC_TYPE*)src_basic_type, (SPVM_NATIVE_BASIC_TYPE*)basic_type, type_dimension);
         break;
       }
-      case SPVM_OPCODE_C_ID_IS_TYPE: {
+      case SPVM_OPCODE_C_ID_IS: {
         SPVM_OBJ* object = object_vars[opcode->operand1];
         int32_t basic_type_id = opcode->operand2;
         int32_t type_dimension = opcode->operand3;
         
         SPVM_RUNTIME_BASIC_TYPE* basic_type = runtime->basic_types[basic_type_id];
         
-        SPVM_IMPLEMENT_IS_TYPE(env, stack, &int_vars[opcode->operand0], object, (SPVM_NATIVE_BASIC_TYPE*)basic_type, type_dimension);
+        SPVM_IMPLEMENT_IS(env, stack, &int_vars[opcode->operand0], object, (SPVM_NATIVE_BASIC_TYPE*)basic_type, type_dimension);
         break;
       }
-      case SPVM_OPCODE_C_ID_IS_ERROR: {
+      case SPVM_OPCODE_C_ID_ERROR_TYPE_IS: {
         int32_t src_basic_type_id = int_vars[opcode->operand1];
         int32_t basic_type_id = opcode->operand2;
         int32_t type_dimension = opcode->operand3;
@@ -1459,7 +1459,7 @@ int32_t SPVM_VM_call_method(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_RUNTIME_METHO
         
         SPVM_RUNTIME_BASIC_TYPE* src_basic_type = runtime->basic_types[src_basic_type_id];
         
-        SPVM_IMPLEMENT_IS_ERROR(env, stack, &int_vars[opcode->operand0], (SPVM_NATIVE_BASIC_TYPE*)src_basic_type, (SPVM_NATIVE_BASIC_TYPE*)basic_type, type_dimension);
+        SPVM_IMPLEMENT_ERROR_TYPE_IS(env, stack, &int_vars[opcode->operand0], (SPVM_NATIVE_BASIC_TYPE*)src_basic_type, (SPVM_NATIVE_BASIC_TYPE*)basic_type, type_dimension);
         break;
       }
       case SPVM_OPCODE_C_ID_CAN: {

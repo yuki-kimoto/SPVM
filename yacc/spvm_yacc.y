@@ -72,7 +72,7 @@
 %left <opval> BIT_OR BIT_XOR
 %left <opval> BIT_AND
 %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
-%nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
+%nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
 %left <opval> BIT_SHIFT
 %left <opval> '+' '-' '.'
 %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
@@ -1477,15 +1477,15 @@ type_check
     {
       $$ = SPVM_OP_build_type_check(compiler, $2, $1, $3);
     }
-  | operator IS_TYPE runtime_type
+  | operator IS runtime_type
     {
       $$ = SPVM_OP_build_type_check(compiler, $2, $1, $3);
     }
-  | operator IS_ERROR runtime_type
+  | operator ERROR_TYPE_IS runtime_type
     {
       $$ = SPVM_OP_build_type_check(compiler, $2, $1, $3);
     }
-  | operator IS_COMPILE_TYPE type
+  | operator COMPILE_TYPE_IS type
     {
       $$ = SPVM_OP_build_type_check(compiler, $2, $1, $3);
     }

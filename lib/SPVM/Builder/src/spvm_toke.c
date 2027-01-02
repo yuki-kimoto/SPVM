@@ -2180,8 +2180,8 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   keyword_token = COPY_FIELDS;
                 }
                 else if (strcmp(symbol_name, "compile_type_is") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_COMPILE_TYPE);
-                  keyword_token = IS_COMPILE_TYPE;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_COMPILE_TYPE_IS);
+                  keyword_token = COMPILE_TYPE_IS;
                 }
                 
                 break;
@@ -2277,8 +2277,8 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   keyword_token = EXTENDS;
                 }
                 else if (strcmp(symbol_name, "error_type_is") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_ERROR);
-                  keyword_token = IS_ERROR;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS);
+                  keyword_token = ERROR_TYPE_IS;
                 }
                 
                 break;
@@ -2352,24 +2352,24 @@ int SPVM_yylex(SPVM_YYSTYPE* yylvalp, SPVM_COMPILER* compiler) {
                   keyword_token = ISWEAK;
                 }
                 else if (strcmp(symbol_name, "is_compile_type") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_COMPILE_TYPE);
-                  keyword_token = IS_COMPILE_TYPE;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_COMPILE_TYPE_IS);
+                  keyword_token = COMPILE_TYPE_IS;
                 }
                 else if (strcmp(symbol_name, "is_options") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_OPTIONS);
                   keyword_token = IS_OPTIONS;
                 }
                 else if (strcmp(symbol_name, "is_type") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_TYPE);
-                  keyword_token = IS_TYPE;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS);
+                  keyword_token = IS;
                 }
                 else if (strcmp(symbol_name, "is") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_TYPE);
-                  keyword_token = IS_TYPE;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS);
+                  keyword_token = IS;
                 }
                 else if (strcmp(symbol_name, "is_error") == 0) {
-                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_ERROR);
-                  keyword_token = IS_ERROR;
+                  yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS);
+                  keyword_token = ERROR_TYPE_IS;
                 }
                 else if (strcmp(symbol_name, "is_read_only") == 0) {
                   yylvalp->opval = SPVM_TOKE_new_op(compiler, SPVM_OP_C_ID_IS_READ_ONLY);

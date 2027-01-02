@@ -239,9 +239,9 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "CONDITION_EVALUATION",
     "ISA",
     "ISA_ERROR",
-    "IS_TYPE",
-    "IS_ERROR",
-    "IS_COMPILE_TYPE",
+    "IS",
+    "ERROR_TYPE_IS",
+    "COMPILE_TYPE_IS",
     "CAN",
     "BASIC_TYPE_ID",
     "TYPE_NAME",
@@ -2895,7 +2895,7 @@ SPVM_OP* SPVM_OP_build_accessor(SPVM_COMPILER* compiler, SPVM_OP* op_accessor, S
 
 SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_OP* op_operand, SPVM_OP* op_type) {
   
-  if (op_is->id == SPVM_OP_C_ID_IS_COMPILE_TYPE) {
+  if (op_is->id == SPVM_OP_C_ID_COMPILE_TYPE_IS) {
     if (op_type->uv.type->union_types) {
       SPVM_COMPILER_error(compiler, "The right type must not contain union types.\n  at %s line %d", op_type->file, op_type->line);
       return op_is;
@@ -2913,7 +2913,7 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
     }
     
     if (op_type->uv.type->flag) {
-      if (!(op_is->id == SPVM_OP_C_ID_IS_COMPILE_TYPE)) {
+      if (!(op_is->id == SPVM_OP_C_ID_COMPILE_TYPE_IS)) {
         SPVM_COMPILER_error(compiler, "The right type must not be reference types, mutable types, object... types.\n  at %s line %d", op_type->file, op_type->line);
         return op_is;
       }
@@ -2922,7 +2922,7 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
   
   // $@ isa TYPE (TYPE is not string type)
   int32_t check_error_id = 0;
-  if (op_is->id == SPVM_OP_C_ID_IS_TYPE || op_is->id == SPVM_OP_C_ID_ISA) {
+  if (op_is->id == SPVM_OP_C_ID_IS || op_is->id == SPVM_OP_C_ID_ISA) {
     if (op_operand->id == SPVM_OP_C_ID_EXCEPTION_VAR) {
       SPVM_TYPE* type = op_type->uv.type;
       if (!(strcmp(type->basic_type->name, "string") == 0 && type->dimension == 0)) {
@@ -2933,8 +2933,8 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
   
   if (check_error_id) {
     SPVM_OP* op_is_error = NULL;
-    if (op_is->id == SPVM_OP_C_ID_IS_TYPE) {
-      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_IS_ERROR, op_is->file, op_is->line);
+    if (op_is->id == SPVM_OP_C_ID_IS) {
+      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS, op_is->file, op_is->line);
     }
     else if (op_is->id == SPVM_OP_C_ID_ISA) {
       op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ISA_ERROR, op_is->file, op_is->line);

@@ -64,7 +64,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %left <opval> BIT_OR BIT_XOR
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
-  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
+  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
@@ -592,9 +592,9 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   type_check
     : operator ISA runtime_type
     | operator ISA_ERROR runtime_type
-    | operator IS_TYPE runtime_type
-    | operator IS_ERROR runtime_type
-    | operator IS_COMPILE_TYPE type
+    | operator IS runtime_type
+    | operator ERROR_TYPE_IS runtime_type
+    | operator COMPILE_TYPE_IS type
 
   type_cast
     : '(' type ')' operator %prec CONVERT
@@ -922,7 +922,7 @@ These are tokens for L<grammer/"Grammer">.
     <td>ISWEAK</td><td>isweak</td>
   </tr>
   <tr>
-    <td>IS_TYPE</td><td>is_type</td>
+    <td>IS</td><td>is_type</td>
   </tr>
   <tr>
     <td>IS_OPTIONS</td><td>is_options</td>
@@ -1176,7 +1176,7 @@ The bottom is the highest precidence and the top is the lowest precidence.
   %left <opval> BIT_OR BIT_XOR
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
-  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS_TYPE IS_ERROR IS_COMPILE_TYPE NUMERIC_CMP STRING_CMP CAN
+  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
