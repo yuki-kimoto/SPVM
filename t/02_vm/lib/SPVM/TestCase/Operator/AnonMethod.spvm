@@ -340,6 +340,24 @@ class TestCase::Operator::AnonMethod {
     return 1;
   }
 
+  static method anon_method_field_caputre_auto : int () {
+    {
+      # Auto-capture a local variable in a block scope
+      my $x = 7;
+      my $cb = method : int () {
+        return $x;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 7) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    return 1;
+  }
+  
   static method sort_objects : void ($values : object[], $comparator : Comparator) {
 
     my $change_cnt = @$values - 1;

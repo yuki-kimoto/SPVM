@@ -19,6 +19,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::Operator::AnonMethod->callback_array);
   ok(SPVM::TestCase::Operator::AnonMethod->comparator);
   ok(SPVM::TestCase::Operator::AnonMethod->anon_method_field);
+  ok(SPVM::TestCase::Operator::AnonMethod->anon_method_field_caputre_auto);
 }
 
 # Check the precompile source

@@ -1334,6 +1334,7 @@ void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC
                     field->is_anon_method_field = 1;
                     field->need_var_decl_in_anon_method = 1;
                     field->enable_anon_method_field_cast_type_inference = 1;
+                    field->op_anon_method_field_default = op_cur;
                     
                     SPVM_HASH_set(basic_type->original_field_symtable, field_name, strlen(field_name), field);
                     SPVM_LIST_push(basic_type->original_fields, field);
