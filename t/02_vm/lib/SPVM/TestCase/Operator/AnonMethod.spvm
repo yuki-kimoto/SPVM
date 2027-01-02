@@ -49,7 +49,10 @@ class TestCase::Operator::AnonMethod {
     }
     
     {
-      my $object = [has var1 : Int = Int->new(3), has var2 : Int = Int->new(7)] method : int () {
+      # Bind object defaults through variables
+      my $default1 = Int->new(3);
+      my $default2 = Int->new(7);
+      my $object = [has var1 : Int = $default1, has var2 : Int = $default2] method : int () {
         
         my $total = $self->{var1}->value + $self->{var2}->value;
         
