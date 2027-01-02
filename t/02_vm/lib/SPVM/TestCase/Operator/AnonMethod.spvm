@@ -386,14 +386,17 @@ class TestCase::Operator::AnonMethod {
     $minimal->{x} = 4;
     
     unless ($num1 == 1) {
+      diag;
       return 0;
     }
     
     unless ($num2 == 2) {
+      diag;
       return 0;
     }
     
     unless ($minimal->{x} == 4) {
+      diag;
       return 0;
     }
     
@@ -408,6 +411,7 @@ class TestCase::Operator::AnonMethod {
       $cb->();
       
       unless ($anon_result_ref->[0] == 5) {
+        diag;
         return 0;
       }
     }
@@ -421,6 +425,7 @@ class TestCase::Operator::AnonMethod {
       $cb->();
       
       unless ($ANON_RESULT == 3) {
+        diag $ANON_RESULT;
         return 0;
       }
     }
