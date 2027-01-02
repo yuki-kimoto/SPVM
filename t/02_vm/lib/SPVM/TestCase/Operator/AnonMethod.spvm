@@ -341,8 +341,8 @@ class TestCase::Operator::AnonMethod {
   }
 
   static method anon_method_field_caputre_auto : int () {
+    # Auto-capture a local variable in a block scope
     {
-      # Auto-capture a local variable in a block scope
       my $x = 7;
       my $cb = method : int () {
         return $x;
@@ -350,6 +350,164 @@ class TestCase::Operator::AnonMethod {
       
       my $ret = $cb->();
       unless ($ret == 7) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Local variable declared inside anon method is not auto-captured
+    {
+      my $cb = method : int () {
+        my $x = 11;
+        return $x;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 11) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Parameters of anon method are not auto-captured
+    {
+      my $cb = method : int ($x : int) {
+        return $x + 1;
+      };
+      
+      my $ret = $cb->(9);
+      unless ($ret == 10) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Repeated references to the same variable do not duplicate fields
+    {
+      my $x = 4;
+      my $cb = method : int () {
+        return $x + $x + $x;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 12) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Explicit field shares name with outer variable without duplicate field error
+    {
+      my $x = 6;
+      my $cb = [$x : int] method : int () {
+        return $x + $x;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 12) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Class variable is not auto-captured as a field
+    {
+      $ANON_RESULT = 0;
+      my $cb = method : void () {
+        $ANON_RESULT = 13;
+      };
+      
+      $cb->();
+      unless ($ANON_RESULT == 13) {
+        diag $ANON_RESULT;
+        return 0;
+      }
+    }
+    
+    # Popping var_decl_stack on block exit allows re-declaring same name
+    {
+      {
+        my $x = 1;
+        my $cb1 = method : int () {
+          return $x;
+        };
+        unless ($cb1->() == 1) {
+          return 0;
+        }
+      }
+      {
+        my $x = 2;
+        my $cb2 = method : int () {
+          return $x;
+        };
+        unless ($cb2->() == 2) {
+          return 0;
+        }
+      }
+    }
+    
+    # Inner block shadowing does not leak into outer capture lookup
+    {
+      my $x = 10;
+      my $cb = method : int () {
+        my $sum = 0;
+        {
+          my $x = 5;
+          $sum += $x;
+        }
+        $sum += $x;
+        return $sum;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 15) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Nested anon methods auto-capture independently
+    {
+      my $x = 3;
+      my $outer = method : int () {
+        my $inner = method : int () {
+          return $x + 2;
+        };
+        return $x + $inner->();
+      };
+      
+      my $ret = $outer->();
+      unless ($ret == 8) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Multiple auto-captured variables with mixed types
+    {
+      my $a = 4;
+      my $b = Int->new(6);
+      my $cb = method : int () {
+        return $a + $b->(int);
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 10) {
+        diag $ret;
+        return 0;
+      }
+    }
+    
+    # Explicit [$x : ] combined with auto-captured variable
+    {
+      my $x = 6;
+      my $y = 4;
+      my $cb = [$x : ] method : int () {
+        return $x->(int) + $y;
+      };
+      
+      my $ret = $cb->();
+      unless ($ret == 10) {
         diag $ret;
         return 0;
       }
