@@ -673,7 +673,64 @@ class TestCase::Operator::AnonMethod {
         return 0;
       }
     }
+    # Interleaved object/array and primitive auto-captures in a single anon method
+    {
+      my $p1 = Point->new(1, 2);
+      my $n1 : byte = 1;
+      my $arr1 = new int[2];
+      my $n2 : short = 1;
+      my $p2 = Point->new(10, 20);
+      my $n3 : int = 1;
+      my $arr2 = new long[2];
+      my $n4 : long = 1L;
+      my $n5 : float = 1.0f;
+      my $n6 : double = 1.0;
 
+      my $cb = method : double () {
+        my $sum = (double)$p1->x + (double)$p1->y
+          + (double)$n1 + (double)@$arr1 + (double)$n2
+          + (double)$p2->x + (double)$p2->y + (double)$n3
+          + (double)@$arr2 + (double)$n4 + (double)$n5 + (double)$n6;
+        return $sum;
+      };
+
+      $cb->{p1} = Point->new(3, 4);
+      $cb->{n1} = (byte)2;
+      $cb->{arr1} = new int[3];
+      $cb->{n2} = (short)2;
+      $cb->{p2} = Point->new(30, 40);
+      $cb->{n3} = 2;
+      $cb->{arr2} = new long[3];
+      $cb->{n4} = 2L;
+      $cb->{n5} = 2.0f;
+      $cb->{n6} = 2.0;
+
+      unless ($cb->{p1} compile_type_is Point) { diag; return 0; }
+      unless ($cb->{n1} compile_type_is byte)  { diag; return 0; }
+      unless ($cb->{arr1} compile_type_is int[]) { diag; return 0; }
+      unless ($cb->{n2} compile_type_is short) { diag; return 0; }
+      unless ($cb->{p2} compile_type_is Point) { diag; return 0; }
+      unless ($cb->{n3} compile_type_is int)   { diag; return 0; }
+      unless ($cb->{arr2} compile_type_is long[]) { diag; return 0; }
+      unless ($cb->{n4} compile_type_is long)  { diag; return 0; }
+      unless ($cb->{n5} compile_type_is float) { diag; return 0; }
+      unless ($cb->{n6} compile_type_is double) { diag; return 0; }
+
+      unless ($cb->{p1}->x == 3 && $cb->{p1}->y == 4) { diag; return 0; }
+      unless ($cb->{n1} == 2) { diag; return 0; }
+      unless (@{$cb->{arr1}} == 3) { diag; return 0; }
+      unless ($cb->{n2} == 2) { diag; return 0; }
+      unless ($cb->{p2}->x == 30 && $cb->{p2}->y == 40) { diag; return 0; }
+      unless ($cb->{n3} == 2) { diag; return 0; }
+      unless (@{$cb->{arr2}} == 3) { diag; return 0; }
+      unless ($cb->{n4} == 2L) { diag; return 0; }
+      unless ($cb->{n5} == 2.0f) { diag; return 0; }
+      unless ($cb->{n6} == 2.0) { diag; return 0; }
+
+      my $expected = 3.0 + 4.0 + 2.0 + 3.0 + 2.0 + 30.0 + 40.0 + 2.0 + 3.0 + 2.0 + 2.0 + 2.0;
+      unless ($cb->() == $expected) { diag; return 0; }
+    }
+    
     return 1;
   }
   
