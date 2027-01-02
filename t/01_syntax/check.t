@@ -1116,6 +1116,11 @@ use Test::More;
   }
   
   {
+    my $source = 'class MyClass { has x : int; method foo : void () { [has this : MyClass = $self] method : void () { [has this : MyClass = $self->{this}] method : void () { $self->{this}->{x}; }; }; } }';
+    compile_not_ok($source, 'The default value of an anon method field must be a variable.');
+  }
+  
+  {
     my $source = [
       'class MyClass { use MyClass2; has x : protected int; }',
       'class MyClass2 extends MyClass { method foo : void () { [has this : MyClass2 = $self] method : void () { $self->{this}->{x}; }; } }',
