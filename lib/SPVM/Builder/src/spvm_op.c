@@ -2023,6 +2023,12 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
       SPVM_COMPILER_error(compiler, "The default value of the anon method field '%s' must be a variable.\n  at %s line %d", field_name, op_default->file, op_default->line);
       return op_field_definition;
     }
+    
+    if (strcmp(op_default->uv.var->name, "$_") == 0) {
+      const char* field_name = op_field_definition->uv.field->name;
+      SPVM_COMPILER_error(compiler, "The default value of the anon method field '%s' cannot be '$_'.\n  at %s line %d", field_name, op_default->file, op_default->line);
+      return op_field_definition;
+    }
   }
   
   op_field_definition->uv.field->op_anon_method_field_default = op_default;
