@@ -651,32 +651,36 @@ An anon method class field definition defines fields of an L<anon class|/"Anon C
 I<ANON_METHOD_CLASS_FIELD_DEFINITION_ITEM> are one of
   
   has FIELD_NAME : TYPE
-  has FIELD_NAME : TYPE = OPERAND
+  has FIELD_NAME : TYPE = VAR_DEFAULT
   VAR : TYPE
-  VAR : TYPE = OPERAND
+  VAR : TYPE = VAR_DEFAULT
   VAR :
-  VAR : = OPERAND
+  VAR : = VAR_DEFAULT
   
   has FIELD_NAME : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE
-  has FIELD_NAME : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE = OPERAND
+  has FIELD_NAME : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE = VAR_DEFAULT
   VAR : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE
-  VAR : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE = OPERAND
+  VAR : ATTRIBUTE1 ATTRIBUTE2 ATTRIBUTEn TYPE = VAR_DEFAULT
 
 I<FIELD_NAME> is a L<field name|SPVM::Document::Language::Tokenization/"Field Name">.
 
 I<TYPE> is a L<type|SPVM::Document::Language::Types/"Types">.
 
-I<OPERAND> is an L<operator|SPVM::Document::Language::Operators/"Operators">.
+I<VAR_DEFAULT> is a variable default value expression (a variable name such as C<$foo>).
 
-C<VAR : TYPE = OPERAND> is expaneded to C<has FIELD_NAME : TYPE = OPERAND>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+C<VAR : TYPE = VAR_DEFAULT> is expanded to C<has FIELD_NAME : TYPE = VAR_DEFAULT>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
 
-C<VAR : TYPE> is the same as above, but expaneded to C<has FIELD_NAME : TYPE = VAR>.
+C<VAR : TYPE> is the same as above, but expanded to C<has FIELD_NAME : TYPE = VAR>.
 
 I<ATTRIBUTE> is a L<field attribute|/"Field Attributes">.
 
-C<VAR :> is expanded to C<has FIELD_NAME : object = VAR>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. The internal field type of the anon class is the any object type (object), but through a type cast performed during compilation, it is treated as the same type as the capture-source variable. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+C<VAR :> is expanded to C<has FIELD_NAME : FIELD_TYPE = VAR>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. If the capture-source variable is a primitive type, C<FIELD_TYPE> is its corresponding wrapper class (C<Byte>, C<Short>, C<Int>, C<Long>, C<Float>, or C<Double>); otherwise it is the same type as the capture-source variable. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
 
-C<VAR : = OPERAND> is expanded to C<has FIELD_NAME : object = OPERAND>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. The internal field type of the anon class is the any object type (object), and through type inference during compilation, it is treated as the same type as the outer variable declaration for I<VAR>. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+C<VAR : = VAR_DEFAULT> is expanded to C<has FIELD_NAME : FIELD_TYPE = VAR_DEFAULT>. I<FIELD_NAME> is the same as the name of I<VAR>, but C<$> is removed. C<FIELD_TYPE> is resolved in the same way as C<VAR :>, based on the outer variable declaration for I<VAR>. I<VAR> is declared at the top of this anon method and set to the value of its corresponding field.
+
+Auto-capture:
+
+Outer variables referenced inside an anon method can also be captured automatically without explicitly listing them in the anon method class field definition. Auto-captured fields are resolved to the same C<FIELD_TYPE> as C<VAR :> (wrapper classes for primitive types, and the variable's own type for objects and arrays). Default values for anon method class fields are restricted to variables (arbitrary expressions, operators, and C<$_> are not allowed).
 
 Compilation Errors:
 
@@ -757,6 +761,23 @@ Examples:
       my $object = [$var1 : = $default1, $var2 : = $default2] method : int () {
         return $var1 + $var2;
       };
+    }
+  }
+
+  # Auto-capture with wrapper field types
+  class Foo::Bar {
+    method my_method : void () {
+      my $foo : int = 1;
+      
+      my $cb = method : int () {
+        return $foo;
+      };
+      
+      # Auto-captured field has type Int
+      $cb->{foo} = 2;
+      unless ($cb->{foo} compile_type_is Int) {
+        die;
+      }
     }
   }
 
