@@ -192,7 +192,8 @@ class TestCase::Module::Native::MethodCall {
       $@ = "Current Stack Error";
       
       my $error_id_ref = [-1];
-      my $callback = [has value : int = 2] method : void () {
+      my $num = 2;
+      my $callback = [has value : int = $num] method : void () {
         TestCase::Module::Native::MethodCall->SET_CALL_CALLBACK_VALUE($self->{value});
       };
       my $args = [(object)$callback];
