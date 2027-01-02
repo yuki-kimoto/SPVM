@@ -516,6 +516,167 @@ class TestCase::Operator::AnonMethod {
     return 1;
   }
   
+  static method anon_method_field_type : int () {
+    # Auto-captured primitive variables map to wrapper classes and accept boxed values
+    {
+      my $foo : byte = 1;
+      my $cb = method : byte () {
+        return $foo;
+      };
+      $cb->{foo} = (byte)2;
+      unless ($cb->{foo} compile_type_is Byte) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(byte) == 2) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo : short = 1;
+      my $cb = method : short () {
+        return $foo;
+      };
+      $cb->{foo} = (short)2;
+      unless ($cb->{foo} compile_type_is Short) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(short) == 2) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo : int = 1;
+      my $cb = method : int () {
+        return $foo;
+      };
+      $cb->{foo} = 2;
+      unless ($cb->{foo} compile_type_is Int) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(int) == 2) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo : long = 1L;
+      my $cb = method : long () {
+        return $foo;
+      };
+      $cb->{foo} = 2L;
+      unless ($cb->{foo} compile_type_is Long) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(long) == 2L) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2L) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo : float = 1.0f;
+      my $cb = method : float () {
+        return $foo;
+      };
+      $cb->{foo} = 2.0f;
+      unless ($cb->{foo} compile_type_is Float) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(float) == 2.0f) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2.0f) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo : double = 1.0;
+      my $cb = method : double () {
+        return $foo;
+      };
+      $cb->{foo} = 2.0;
+      unless ($cb->{foo} compile_type_is Double) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->(double) == 2.0) {
+        diag;
+        return 0;
+      }
+      unless ($cb->() == 2.0) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Object and array auto-captures accept their own type
+    {
+      my $foo = Point->new(1, 2);
+      my $cb = method : Point () {
+        return $foo;
+      };
+      $cb->{foo} = Point->new(3, 4);
+      unless ($cb->{foo} compile_type_is Point) {
+        diag;
+        return 0;
+      }
+      unless ($cb->{foo}->x == 3 && $cb->{foo}->y == 4) {
+        diag;
+        return 0;
+      }
+      my $ret = $cb->();
+      unless ($ret->x == 3 && $ret->y == 4) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $foo = new int[2];
+      my $cb = method : int[] () {
+        return $foo;
+      };
+      $cb->{foo} = new int[3];
+      unless ($cb->{foo} compile_type_is int[]) {
+        diag;
+        return 0;
+      }
+      unless (@{$cb->{foo}} == 3) {
+        diag;
+        return 0;
+      }
+      unless (@{$cb->()} == 3) {
+        diag;
+        return 0;
+      }
+    }
+
+    return 1;
+  }
+  
   static method sort_objects : void ($values : object[], $comparator : Comparator) {
 
     my $change_cnt = @$values - 1;
