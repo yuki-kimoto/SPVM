@@ -536,10 +536,10 @@ use Test::More;
   }
 }
 
-# isa, is_type, is_compile_type
+# isa, is, compile_type_is
 {
   {
-    my $source = 'class MyClass { static method main : void () { use List; my $value = "a"; $value is_compile_type List of string; } }';
+    my $source = 'class MyClass { static method main : void () { use List; my $value = "a"; $value compile_type_is List of string; } }';
     compile_ok($source);
   }
   
@@ -549,22 +549,22 @@ use Test::More;
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is_compile_type string|string[]; } }';
+    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value compile_type_is string|string[]; } }';
     compile_not_ok($source, q|Unexpected token|);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is_compile_type Int of string|string[]; } }';
+    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value compile_type_is Int of string|string[]; } }';
     compile_not_ok($source, q|The right type must not contain union types.|);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is_type string|string[]; } }';
+    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is string|string[]; } }';
     compile_not_ok($source, q|Unexpected token|);
   }
 
   {
-    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is_type byte*; } }';
+    my $source = 'class MyClass { static method main : void () { my $value = "a"; $value is byte*; } }';
     compile_not_ok($source, q|Unexpected token|);
   }
   

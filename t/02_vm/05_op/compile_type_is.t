@@ -14,7 +14,7 @@ my $api = SPVM::api();
 # Start objects count
 my $start_memory_blocks_count = $api->get_memory_blocks_count;
 
-# is_compile_type
+# compile_type_is
 {
   ok(SPVM::TestCase::Operator::IsCompileType->compile_type_is);
 }

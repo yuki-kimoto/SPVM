@@ -2932,12 +2932,12 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
   }
   
   if (check_error_id) {
-    SPVM_OP* op_is_error = NULL;
+    SPVM_OP* op_error_type_is = NULL;
     if (op_is->id == SPVM_OP_C_ID_IS) {
-      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS, op_is->file, op_is->line);
+      op_error_type_is = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS, op_is->file, op_is->line);
     }
     else if (op_is->id == SPVM_OP_C_ID_ISA) {
-      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_ISA, op_is->file, op_is->line);
+      op_error_type_is = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_ISA, op_is->file, op_is->line);
     }
     else {
       assert(0);
@@ -2945,10 +2945,10 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
     
     SPVM_OP* op_error_id = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_ID, op_is->file, op_is->line);
     
-    op_is_error = SPVM_OP_build_type_check(compiler, op_is_error, op_error_id, op_type);
+    op_error_type_is = SPVM_OP_build_type_check(compiler, op_error_type_is, op_error_id, op_type);
     
     SPVM_OP* op_logical_and = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_LOGICAL_AND, op_is->file, op_is->line);
-    op_is = SPVM_OP_build_logical_and(compiler, op_logical_and, op_operand, op_is_error);
+    op_is = SPVM_OP_build_logical_and(compiler, op_logical_and, op_operand, op_error_type_is);
   }
   else {
     SPVM_OP_insert_child(compiler, op_is, op_is->last, op_operand);

@@ -392,36 +392,36 @@ use Test::More;
   }
 }
 
-# isa_error
+# error_type_isa
 {
   {
-    my $source = 'class MyClass { static method main : void () { (byte)1 isa_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { (byte)1 error_type_isa Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { (short)1 isa_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { (short)1 error_type_isa Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 isa_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { 1 error_type_isa Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1L isa_error Error; } }';
-    compile_not_ok($source, 'The operand type of isa_error operator must be an integer type within int.');
+    my $source = 'class MyClass { static method main : void () { 1L error_type_isa Error; } }';
+    compile_not_ok($source, 'The operand type of error_type_isa operator must be an integer type within int.');
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 isa_error Error[]; } }';
-    compile_not_ok($source, 'The right type of isa_error operator must be a class type.');
+    my $source = 'class MyClass { static method main : void () { 1 error_type_isa Error[]; } }';
+    compile_not_ok($source, 'The right type of error_type_isa operator must be a class type.');
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 isa_error byte; } }';
-    compile_not_ok($source, 'The right type of isa_error operator must be a class type.');
+    my $source = 'class MyClass { static method main : void () { 1 error_type_isa byte; } }';
+    compile_not_ok($source, 'The right type of error_type_isa operator must be a class type.');
   }
   
   {
@@ -430,49 +430,49 @@ use Test::More;
   }
 }
 
-# is_type
+# is
 {
   {
-    my $source = 'class MyClass { static method main : void () { 1 is_type Int; } }';
-    compile_not_ok($source, 'The left operand type of is_type operator must be an object type.');
+    my $source = 'class MyClass { static method main : void () { 1 is Int; } }';
+    compile_not_ok($source, 'The left operand type of is operator must be an object type.');
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { Int->new(1) is_type object; } }';
-    compile_not_ok($source, 'The right type of is_type operator must not be any object type.');
+    my $source = 'class MyClass { static method main : void () { Int->new(1) is object; } }';
+    compile_not_ok($source, 'The right type of is operator must not be any object type.');
   }
 }
 
-# is_error
+# error_type_is
 {
   {
-    my $source = 'class MyClass { static method main : void () { (byte)1 is_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { (byte)1 error_type_is Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { (short)1 is_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { (short)1 error_type_is Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 is_error Error; } }';
+    my $source = 'class MyClass { static method main : void () { 1 error_type_is Error; } }';
     compile_ok($source);
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1L is_error Error; } }';
-    compile_not_ok($source, 'The operand type of is_error operator must be an integer type within int.');
+    my $source = 'class MyClass { static method main : void () { 1L error_type_is Error; } }';
+    compile_not_ok($source, 'The operand type of error_type_is operator must be an integer type within int.');
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 is_error Error[]; } }';
-    compile_not_ok($source, 'The right type of is_error operator must be a class type.');
+    my $source = 'class MyClass { static method main : void () { 1 error_type_is Error[]; } }';
+    compile_not_ok($source, 'The right type of error_type_is operator must be a class type.');
   }
   
   {
-    my $source = 'class MyClass { static method main : void () { 1 is_error byte; } }';
-    compile_not_ok($source, 'The right type of is_error operator must be a class type.');
+    my $source = 'class MyClass { static method main : void () { 1 error_type_is byte; } }';
+    compile_not_ok($source, 'The right type of error_type_is operator must be a class type.');
   }
 }
 

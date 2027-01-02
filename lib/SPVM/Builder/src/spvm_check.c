@@ -2573,12 +2573,12 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                 }
               }
               else if (SPVM_TYPE_is_any_object_type(compiler, type->basic_type->id, type->dimension, type->flag)) {
-                SPVM_COMPILER_error(compiler, "The right type of is_type operator must not be any object type.\n  at %s line %d", op_cur->file, op_cur->line);
+                SPVM_COMPILER_error(compiler, "The right type of is operator must not be any object type.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               else if (SPVM_TYPE_is_object_type(compiler, type->basic_type->id, type->dimension, type->flag)) {
                 if (!SPVM_TYPE_is_object_type(compiler, operand_type->basic_type->id, operand_type->dimension, operand_type->flag)) {
-                  SPVM_COMPILER_error(compiler, "The left operand type of is_type operator must be an object type.\n  at %s line %d", op_cur->file, op_cur->line);
+                  SPVM_COMPILER_error(compiler, "The left operand type of is operator must be an object type.\n  at %s line %d", op_cur->file, op_cur->line);
                   return;
                 }
               }
@@ -2621,13 +2621,13 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               SPVM_TYPE* type = SPVM_CHECK_get_type(compiler, op_cur->last);
               
               if (!SPVM_TYPE_is_integer_type_within_int(compiler, operand_type->basic_type->id, operand_type->dimension, operand_type->flag)) {
-                SPVM_COMPILER_error(compiler, "The operand type of isa_error operator must be an integer type within int.\n  at %s line %d", op_cur->file, op_cur->line);
+                SPVM_COMPILER_error(compiler, "The operand type of error_type_isa operator must be an integer type within int.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               SPVM_CHECK_perform_integer_promotional_conversion(compiler, op_cur->first);
               
               if (!SPVM_TYPE_is_class_type(compiler, type->basic_type->id, type->dimension, type->flag)) {
-                SPVM_COMPILER_error(compiler, "The right type of isa_error operator must be a class type.\n  at %s line %d", op_cur->file, op_cur->line);
+                SPVM_COMPILER_error(compiler, "The right type of error_type_isa operator must be a class type.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               
@@ -2639,13 +2639,13 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               SPVM_TYPE* type = SPVM_CHECK_get_type(compiler, op_cur->last);
               
               if (!SPVM_TYPE_is_integer_type_within_int(compiler, operand_type->basic_type->id, operand_type->dimension, operand_type->flag)) {
-                SPVM_COMPILER_error(compiler, "The operand type of is_error operator must be an integer type within int.\n  at %s line %d", op_cur->file, op_cur->line);
+                SPVM_COMPILER_error(compiler, "The operand type of error_type_is operator must be an integer type within int.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               SPVM_CHECK_perform_integer_promotional_conversion(compiler, op_cur->first);
               
               if (!SPVM_TYPE_is_class_type(compiler, type->basic_type->id, type->dimension, type->flag)) {
-                SPVM_COMPILER_error(compiler, "The right type of is_error operator must be a class type.\n  at %s line %d", op_cur->file, op_cur->line);
+                SPVM_COMPILER_error(compiler, "The right type of error_type_is operator must be a class type.\n  at %s line %d", op_cur->file, op_cur->line);
                 return;
               }
               

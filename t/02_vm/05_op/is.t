@@ -14,7 +14,7 @@ my $api = SPVM::api();
 # Start objects count
 my $start_memory_blocks_count = $api->get_memory_blocks_count;
 
-# is_type
+# is
 {
   ok(SPVM::TestCase::Operator::IsType->is);
   ok(SPVM::TestCase::Operator::IsType->error_type_is);
