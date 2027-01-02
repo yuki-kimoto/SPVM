@@ -198,7 +198,7 @@ See the following sections about operations for objects.
 
 =item * L<isa Operator|SPVM::Document::Language::Operators/"isa Operator">
 
-=item * L<is_type Operator|SPVM::Document::Language::Operators/"is_type Operator">
+=item * L<is Operator|SPVM::Document::Language::Operators/"is Operator">
 
 =item * L<type_name Operator|SPVM::Document::Language::Operators/"type_name Operator">
 

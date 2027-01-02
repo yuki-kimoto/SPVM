@@ -3356,12 +3356,12 @@ Examples:
     
   }
 
-=head2 is_type Operator
+=head2 is Operator
 
-The C<is_type> operator checks if the type of an operand is equal to a type.
+The C<is> operator checks if the type of an operand is equal to a type.
 
-  OPERAND is_type TYPE
-  $@      is_type TYPE_WITHOUT_STRING
+  OPERAND is TYPE
+  $@      is TYPE_WITHOUT_STRING
 
 If the type I<TYPE> is a numeric type, a multi-numeric type, or a reference type, this operator checks if the compilation type of I<OPERAND> is equal to I<TYPE>.
 
@@ -3375,47 +3375,47 @@ The return type is int type.
 
 If the left operand is $@ and the right type is not string type, a special interpretation is applied.
 
-  $@ is_type TYPE_WITHOUT_STRING
+  $@ is TYPE_WITHOUT_STRING
 
 is replaced with
 
-  $@ && error_id is_error TYPE_WITHOUT_STRING
+  $@ && error_id error_type_is TYPE_WITHOUT_STRING
 
-See also L</"error_id Operator"> and L</"is_error Operator">.
+See also L</"error_id Operator"> and L</"error_type_is Operator">.
 
 Compilation Errors:
 
-The right type I<TYPE> of is_type operator must not be any object type. Otherwise, a compilation error occurs.
+The right type I<TYPE> of is operator must not be any object type. Otherwise, a compilation error occurs.
 
-The left operand type I<OPERAND> of is_type operator must be an object type. Otherwise, a compilation error occurs.
+The left operand type I<OPERAND> of is operator must be an object type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  if ($object is_type int) {
+  if ($object is int) {
     
   }
   
-  if ($object is_type Point) {
+  if ($object is Point) {
     
   }
   
-  if ($object is_type int[]) {
+  if ($object is int[]) {
     
   }
   
-  if ($object is_type Stringable[]) {
+  if ($object is Stringable[]) {
     
   }
   
-  if ($@ is_type Error::System) {
+  if ($@ is Error::System) {
     
   }
 
-=head2 is_compile_type Operator
+=head2 compile_type_is Operator
 
-The C<is_compile_type> operator checks whether the compilation type of an operand is equal to a type.
+The C<compile_type_is> operator checks whether the compilation type of an operand is equal to a type.
 
-  OPERAND is_compile_type TYPE
+  OPERAND compile_type_is TYPE
 
 If the compilation type of I<OPERAND> is equal to the type with type modifier I<TYPE>, returns 1.
 
@@ -3431,56 +3431,56 @@ Examples:
 
   {
     my $value : int;
-    if ($value is_compile_type int) {
+    if ($value compile_type_is int) {
       # Pass
     }
   }
   
   {
     my $object : object = new TestCase::Minimal;
-    if ($object is_compile_type object) {
+    if ($object compile_type_is object) {
       # Pass
     }
   }
   
   {
     my $value : Stringer = method : string () { return "aaa"; };
-    if ($value is_compile_type Stringer) {
+    if ($value compile_type_is Stringer) {
       # Pass
     }
   }
   
   {
     my $value : string;
-    if ($value is_compile_type string) {
+    if ($value compile_type_is string) {
       # Pass
     }
   }
   
   {
     my $value : mutable string;
-    if ($value is_compile_type mutable string) {
+    if ($value compile_type_is mutable string) {
       # Pass
     }
   }
   
   {
     my $object = (Hash of List of string)undef;
-    if ($object is_compile_type Hash of List of string) {
+    if ($object compile_type_is Hash of List of string) {
       # Pass
     }
   }
   
   {
     my $object = (Hash of List of string)undef;
-    if ($object is_compile_type Hash of List) {
+    if ($object compile_type_is Hash of List) {
       # Pass
     }
   }
   
   {
     my $object = (Hash of List of string)undef;
-    if ($object is_compile_type Hash) {
+    if ($object compile_type_is Hash) {
       # Pass
     }
   }
@@ -3515,11 +3515,11 @@ Examples:
     
   }
   
-=head2 is_error Operator
+=head2 error_type_is Operator
 
-The C<is_error> operator checks whether the type specified by a basic type ID is equal to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
+The C<error_type_is> operator checks whether the type specified by a basic type ID is equal to a class type. This operator is normally used for error classes to check L</"error_id Operator">.
 
-  OPERAND is_error TYPE
+  OPERAND error_type_is TYPE
 
 This operator performs L<integer promotional conversion|/"Integer Promotional Conversion"> on the operand I<OPERAND>.
 
@@ -3537,11 +3537,11 @@ I<TYPE> must be a class type. Otherwise, a compilation error occurs.
 
 Examples:
 
-  if (error_id is_error Error) {
+  if (error_id error_type_is Error) {
     
   }
   
-  if (error_id is_error Error::System) {
+  if (error_id error_type_is Error::System) {
     
   }
 

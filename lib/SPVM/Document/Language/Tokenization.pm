@@ -271,9 +271,9 @@ The List of Keywords:
   isa
   isa_error
   isweak
-  is_compile_type
-  is_type
-  is_error
+  compile_type_is
+  is
+  error_type_is
   is_read_only
   args_width
   last

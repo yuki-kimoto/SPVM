@@ -922,7 +922,7 @@ These are tokens for L<grammer/"Grammer">.
     <td>ISWEAK</td><td>isweak</td>
   </tr>
   <tr>
-    <td>IS</td><td>is_type</td>
+    <td>IS</td><td>is</td>
   </tr>
   <tr>
     <td>IS_OPTIONS</td><td>is_options</td>
