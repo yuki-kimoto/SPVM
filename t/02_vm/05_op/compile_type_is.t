@@ -16,7 +16,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
 
 # is_compile_type
 {
-  ok(SPVM::TestCase::Operator::IsCompileType->is_compile_type);
+  ok(SPVM::TestCase::Operator::IsCompileType->compile_type_is);
 }
 
 # All object is freed

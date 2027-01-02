@@ -175,9 +175,9 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::NativeAPI->set_field_object_by_name_exception);
 }
 
-# is_type
+# is
 {
-  ok(SPVM::TestCase::NativeAPI->is_type);
+  ok(SPVM::TestCase::NativeAPI->is);
 }
 
 # Native Exception
