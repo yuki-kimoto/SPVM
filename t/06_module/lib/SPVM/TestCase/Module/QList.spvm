@@ -382,6 +382,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       $list->replace(1, 2, undef);
       unless (Array->equals_string((string[])$list->to_array, [(string)1, 4])) {
+        diag;
         return 0;
       }
     }
@@ -390,6 +391,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       $list->replace(1, 2, [(string)20, 30]);
       unless (Array->equals_string((string[])$list->to_array, [(string)1, 20, 30, 4])) {
+        diag;
         return 0;
       }
     }
@@ -398,6 +400,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       $list->replace(0, 2, [(string)10, 20]);
       unless (Array->equals_string((string[])$list->to_array, [(string)10, 20, 3, 4])) {
+        diag;
         return 0;
       }
     }
@@ -406,6 +409,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       $list->replace(2, 2, [(string)30, 40]);
       unless (Array->equals_string((string[])$list->to_array, [(string)1, 2, 30, 40])) {
+        diag;
         return 0;
       }
     }
@@ -414,14 +418,73 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       $list->replace(4, 0, [(string)50, 60]);
       unless (Array->equals_string((string[])$list->to_array, [(string)1, 2, 3, 4, 50, 60])) {
+        diag;
         return 0;
       }
     }
 
+    # Optional arguments and -1 remove_length
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      $list->replace;
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      $list->replace(2);
+      unless (Array->equals_string((string[])$list->to_array, [(string)1, 2])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      $list->replace(1, -1, [(string)90]);
+      unless (Array->equals_string((string[])$list->to_array, [(string)1, 90])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Negative offsets within bounds
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      $list->replace(-1, 1, [(string)40]);
+      unless (Array->equals_string((string[])$list->to_array, [(string)1, 2, 3, 40])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Error: negative offset resolves to 3, exceeding length 4
     {
       my $list = QList->new([(string)1, 2, 3, 4]);
       eval { $list->replace(-1, 3, [(string)30, 40]); };
+      unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Error: negative offset out of bounds
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      eval { $list->replace(-5, 1, [(string)30, 40]); };
       unless (Fn->contains($@, "The offset \$offset must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Error: invalid remove_length
+    {
+      my $list = QList->new([(string)1, 2, 3, 4]);
+      eval { $list->replace(1, -2, [(string)30]); };
+      unless (Fn->contains($@, "The removal length \$remove_length must be greater than or equal to 0")) {
+        diag;
         return 0;
       }
     }
@@ -430,6 +493,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1, 2, 3, 4]);
       eval { $list->replace(2, 3, [(string)30, 40, 50]); };
       unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
         return 0;
       }
     }
@@ -438,6 +502,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1]);
       $list->replace(1, 0, [(string)2, 3]);
       unless (Array->equals_string((string[])$list->to_array, [(string)1, 2, 3])) {
+        diag;
         return 0;
       }
     }
@@ -446,6 +511,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1]);
       eval { $list->replace(2, 0, [(string)1, 2]); };
       unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
         return 0;
       }
     }
@@ -453,6 +519,7 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1]);
       eval { $list->replace(1, 2, [(string)1, 2]); };
       unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
         return 0;
       }
     }
@@ -461,30 +528,198 @@ class TestCase::Module::QList {
       my $list = QList->new([(string)1]);
       eval { $list->replace(2, 2, [(string)1, 2]); };
       unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
         return 0;
       }
     }
-    
-    
     
     return 1;
   }
   
   static method splice : int () {
-  
+    # Basic replacement and return value
     {
       my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
       my $removed = $list->splice(1, 2, [(string)20, 30]);
       
       unless ($removed is_compile_type string[]) {
+        diag;
         return 0;
       }
       
       unless (Array->equals_string($list->to_array, [(string)1, 20, 30, 4])) {
+        diag;
         return 0;
       }
       
       unless (Array->equals_string($removed, [(string)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Remove only with undef and empty replacement
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2, undef);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2, new string[0]);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Default arguments
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice;
+      
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)1, 2, 3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(2);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 2])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Explicit -1 remove_length
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(1, -1, [(string)90]);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 90])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)2, 3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Negative offsets within bounds
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(-1, 1, [(string)40]);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 2, 3, 40])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      my $removed = $list->splice(-4, 2, [(string)10]);
+      
+      unless (Array->equals_string($list->to_array, [(string)10, 3, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_string($removed, [(string)1, 2])) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Empty list edge cases
+    {
+      my $list = (List of string)QList->new(new string[0]);
+      my $removed = $list->splice(0, 0, [(string)1, 2]);
+      
+      unless (Array->equals_string($list->to_array, [(string)1, 2])) {
+        diag;
+        return 0;
+      }
+      unless (@$removed == 0) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new(new string[0]);
+      my $removed = $list->splice;
+      
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+      unless (@$removed == 0) {
+        diag;
+        return 0;
+      }
+    }
+
+    # Error cases
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      eval { $list->splice(-5, 1, [(string)30]); };
+      unless (Fn->contains($@, "The offset \$offset must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      eval { $list->splice(1, -2, [(string)30]); };
+      unless (Fn->contains($@, "The removal length \$remove_length must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = (List of string)QList->new([(string)1, 2, 3, 4]);
+      eval { $list->splice(-1, 3, [(string)30]); };
+      unless (Fn->contains($@, "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list")) {
+        diag;
         return 0;
       }
     }

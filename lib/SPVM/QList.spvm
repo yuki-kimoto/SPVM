@@ -307,15 +307,31 @@ class QList extends List {
     $self->set($index, $element);
   }
   
-  method splice : element[] ($offset : int, $remove_length : int, $replace : object[] = undef) {
+  method replace : void ($offset : int = 0, $remove_length : int = -1, $replace : object[] = undef) {
+    $self->splice($offset, $remove_length, $replace);
+  }
+  
+  method splice : element[] ($offset : int = 0, $remove_length : int = -1, $replace : object[] = undef) {
+    my $length = $self->{length};
+    
+    # Resolve negative offset from the end
+    if ($offset < 0) {
+      $offset += $length;
+    }
+    
     unless ($offset >= 0) {
       die "The offset \$offset must be greater than or equal to 0.";
+    }
+    
+    # Treat -1 as removing all elements to the end
+    if ($remove_length == -1) {
+      $remove_length = $length - $offset;
     }
     
     unless ($remove_length >= 0) {
       die "The removal length \$remove_length must be greater than or equal to 0.";
     }
-    unless ($offset + $remove_length <= $self->{length}) {
+    unless ($offset + $remove_length <= $length) {
       die "The offset \$offset + the removal length \$remove_length must be less than or equal to the length of this list.";
     }
     
@@ -326,7 +342,7 @@ class QList extends List {
     
     my $removed_elements = Array->copy_object_address($self->{array}, $offset, $remove_length);
     
-    my $new_length = $self->{length} - $remove_length + $replace_length;
+    my $new_length = $length - $remove_length + $replace_length;
     $self->_maybe_extend($new_length);
     
     my $diff_length = $replace_length - $remove_length;
@@ -335,9 +351,9 @@ class QList extends List {
       # Do nothing
     }
     elsif ($diff_length > 0) {
-      my $move_length = $self->{length} - $offset - $remove_length;
+      my $move_length = $length - $offset - $remove_length;
       
-      $self->{length} += $diff_length;
+      $self->{length} = $length + $diff_length;
       
       for (my $i = $move_length - 1; $i >= 0; $i--) {
         my $element = $self->get($offset + $remove_length + $i);
@@ -345,7 +361,7 @@ class QList extends List {
       }
     }
     elsif ($diff_length < 0) {
-      my $move_length = $self->{length} - $offset - $remove_length;
+      my $move_length = $length - $offset - $remove_length;
       
       for (my $i = 0; $i < $move_length; $i++) {
         my $element = $self->get($offset + $remove_length + $i);
