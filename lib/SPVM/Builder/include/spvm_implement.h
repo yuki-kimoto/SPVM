@@ -1535,7 +1535,7 @@ static inline void SPVM_IMPLEMENT_ERROR_TYPE_ISA(SPVM_ENV* env, SPVM_VALUE* stac
 
 static inline void SPVM_IMPLEMENT_IS(SPVM_ENV* env, SPVM_VALUE* stack, int32_t* out, SPVM_OBJ* object, SPVM_NATIVE_BASIC_TYPE* dist_basic_type, int32_t dist_type_dimension) {
   if (object) {
-    *out = env->is_type(env, stack, object, dist_basic_type, dist_type_dimension);
+    *out = env->is(env, stack, object, dist_basic_type, dist_type_dimension);
   }
   else {
     *out = 0;

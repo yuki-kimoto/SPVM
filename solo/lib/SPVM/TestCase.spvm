@@ -128,8 +128,8 @@ EOS
     {
       my $nums = new int[3];
       
-      if ($nums is_type Int) {
-        warn "is_type";
+      if ($nums is Int) {
+        warn "is";
       }
     }
     # for-each

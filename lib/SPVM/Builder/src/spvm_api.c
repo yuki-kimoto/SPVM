@@ -375,8 +375,8 @@ SPVM_ENV* SPVM_API_new_env(void) {
     SPVM_API_is_mulnum_array,
     SPVM_API_isa,
     SPVM_API_isa_by_name,
-    SPVM_API_is_type,
-    SPVM_API_is_type_by_name,
+    SPVM_API_is,
+    SPVM_API_is_by_name,
     SPVM_API_elem_isa,
     SPVM_API_get_elem_size,
     SPVM_API_get_type_name_no_mortal,
@@ -3950,7 +3950,7 @@ void SPVM_API_warn_common(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* string,
   FILE* spvm_stderr = SPVM_API_RUNTIME_get_spvm_stderr((SPVM_RUNTIME*)env->runtime);
   
   if (string) {
-    if (SPVM_API_is_type_by_name(env, stack, string, "string", 0)) {
+    if (SPVM_API_is_by_name(env, stack, string, "string", 0)) {
       const char* chars =SPVM_API_get_chars(env, stack, string);
       
       int32_t string_length = SPVM_API_length(env, stack, string);
@@ -5454,20 +5454,20 @@ int32_t SPVM_API_elem_isa(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* array, 
   return elem_isa;
 }
 
-int32_t SPVM_API_is_type(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* object, SPVM_RUNTIME_BASIC_TYPE* basic_type, int32_t type_dimension) {
+int32_t SPVM_API_is(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* object, SPVM_RUNTIME_BASIC_TYPE* basic_type, int32_t type_dimension) {
   
   assert(object);
   
-  int32_t is_type = 0;
+  int32_t is = 0;
   SPVM_RUNTIME_BASIC_TYPE* object_basic_type = SPVM_API_get_object_basic_type(env, stack, object);
   if (object_basic_type->id == basic_type->id && object->type_dimension == type_dimension) {
-    is_type = 1;
+    is = 1;
   }
   
-  return is_type;
+  return is;
 }
 
-int32_t SPVM_API_is_type_by_name(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* object, const char* basic_type_name, int32_t type_dimension) {
+int32_t SPVM_API_is_by_name(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* object, const char* basic_type_name, int32_t type_dimension) {
   
   SPVM_RUNTIME_BASIC_TYPE* basic_type = SPVM_API_get_basic_type(env, stack, basic_type_name);
   
@@ -5475,9 +5475,9 @@ int32_t SPVM_API_is_type_by_name(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* 
     return 0;
   };
   
-  int32_t is_type = SPVM_API_is_type(env, stack, object, basic_type, type_dimension);
+  int32_t is = SPVM_API_is(env, stack, object, basic_type, type_dimension);
   
-  return is_type;
+  return is;
 }
 
 int32_t SPVM_API_isa(SPVM_ENV* env, SPVM_VALUE* stack, SPVM_OBJECT* object, SPVM_RUNTIME_BASIC_TYPE* basic_type, int32_t type_dimension) {

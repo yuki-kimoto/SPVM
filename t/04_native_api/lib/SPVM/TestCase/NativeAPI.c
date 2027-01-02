@@ -195,8 +195,8 @@ int32_t SPVM__TestCase__NativeAPI__check_native_api_ids(SPVM_ENV* env, SPVM_VALU
   if ((void*)&env->is_mulnum_array != &env_array[173]) { stack[0].ival = 0; return 0; }
   if ((void*)&env->isa != &env_array[174]) { stack[0].ival = 0; return 0; }
   if ((void*)&env->isa_by_name != &env_array[175]) { stack[0].ival = 0; return 0; }
-  if ((void*)&env->is_type != &env_array[176]) { stack[0].ival = 0; return 0; }
-  if ((void*)&env->is_type_by_name != &env_array[177]) { stack[0].ival = 0; return 0; }
+  if ((void*)&env->is != &env_array[176]) { stack[0].ival = 0; return 0; }
+  if ((void*)&env->is_by_name != &env_array[177]) { stack[0].ival = 0; return 0; }
   if ((void*)&env->elem_isa != &env_array[178]) { stack[0].ival = 0; return 0; }
   if ((void*)&env->get_elem_size != &env_array[179]) { stack[0].ival = 0; return 0; }
   if ((void*)&env->get_type_name_no_mortal != &env_array[180]) { stack[0].ival = 0; return 0; }
@@ -1521,7 +1521,7 @@ int32_t SPVM__TestCase__NativeAPI__is_test_minimals(SPVM_ENV* env, SPVM_VALUE* s
     assert(0);
   }
   
-  int32_t match = env->is_type(env, stack, object, basic_type, 1);
+  int32_t match = env->is(env, stack, object, basic_type, 1);
   
   stack[0].ival = match;
   
@@ -4078,7 +4078,7 @@ int32_t SPVM__TestCase__NativeAPI__new_object_array_no_mortal(SPVM_ENV* env, SPV
   
   SPVM_OBJ* obj_object_array = env->new_object_array_no_mortal(env, stack, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 2);
   
-  if (!(env->is_type(env, stack, obj_object_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
+  if (!(env->is(env, stack, obj_object_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
     stack[0].ival = 0;
     return 0;
   }
@@ -4107,7 +4107,7 @@ int32_t SPVM__TestCase__NativeAPI__new_object_array(SPVM_ENV* env, SPVM_VALUE* s
   
   SPVM_OBJ* obj_object_array = env->new_object_array(env, stack, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 2);
   
-  if (!(env->is_type(env, stack, obj_object_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
+  if (!(env->is(env, stack, obj_object_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
     stack[0].ival = 0;
     return 0;
   }
@@ -4130,7 +4130,7 @@ int32_t SPVM__TestCase__NativeAPI__new_string_array(SPVM_ENV* env, SPVM_VALUE* s
   
   SPVM_OBJ* obj_string_array = env->new_string_array(env, stack, 2);
   
-  if (!(env->is_type(env, stack, obj_string_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
+  if (!(env->is(env, stack, obj_string_array, env->get_basic_type_by_id(env, stack, SPVM_NATIVE_C_BASIC_TYPE_ID_STRING), 1))) {
     stack[0].ival = 0;
     return 0;
   }

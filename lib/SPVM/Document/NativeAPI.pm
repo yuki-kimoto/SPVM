@@ -2168,17 +2168,17 @@ If the basic type given by I<basic_type_name> is not found, returns 0.
 
 If the object I<object> satisfies the L<assignment requirement|SPVM::Document::Language::Types/"Assignment Requirement"> without data conversion to the type given by I<basic_type_name> and the type dimension I<type_dimension>, returns 1, otherwise returns 0.
 
-=head2 is_type
+=head2 is
 
-C<int32_t (*is_type)(L<SPVM_ENV* env|SPVM::Document::NativeClass/"Runtime Environment">, L<SPVM_VALUE* stack|SPVM::Document::NativeClass/"Runtime Stack">, SPVM_OBJ* object, L<SPVM_NATIVE_BASIC_TYPE* basic_type|SPVM::Document::NativeAPI::BasicType>, int32_t type_dimension);>
+C<int32_t (*is)(L<SPVM_ENV* env|SPVM::Document::NativeClass/"Runtime Environment">, L<SPVM_VALUE* stack|SPVM::Document::NativeClass/"Runtime Stack">, SPVM_OBJ* object, L<SPVM_NATIVE_BASIC_TYPE* basic_type|SPVM::Document::NativeAPI::BasicType>, int32_t type_dimension);>
 
 If the type of the object I<object> is equal to the type given by the basic type I<basic_type> and the type dimension I<type_dimension>, returns 1, otherwise returns 0.
 
 I<object> must not be C<NULL>.
 
-=head2 is_type_by_name
+=head2 is_by_name
 
-C<int32_t (*is_type_by_name)(L<SPVM_ENV* env|SPVM::Document::NativeClass/"Runtime Environment">, L<SPVM_VALUE* stack|SPVM::Document::NativeClass/"Runtime Stack">, SPVM_OBJ* object, const char* basic_type_name, int32_t type_dimension);>
+C<int32_t (*is_by_name)(L<SPVM_ENV* env|SPVM::Document::NativeClass/"Runtime Environment">, L<SPVM_VALUE* stack|SPVM::Document::NativeClass/"Runtime Stack">, SPVM_OBJ* object, const char* basic_type_name, int32_t type_dimension);>
 
 If the basic type given by I<basic_type_name> is not found, returns 0.
 
@@ -3225,8 +3225,8 @@ Native APIs have its IDs.
   173 is_mulnum_array
   174 isa
   175 isa_by_name
-  176 is_type
-  177 is_type_by_name
+  176 is
+  177 is_by_name
   178 elem_isa
   179 get_elem_size
   180 get_type_name_no_mortal

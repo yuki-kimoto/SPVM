@@ -278,7 +278,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
         if (method_arg_basic_type_category == SPVM_NATIVE_C_BASIC_TYPE_CATEGORY_NUMERIC) {
           switch (method_arg_basic_type_id) {
             case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Byte", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Byte", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Byte class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -289,7 +289,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Short", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Short", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Short class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -300,7 +300,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_INT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Int", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Int", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Int class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -311,7 +311,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_LONG : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Long", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Long", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Long class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -322,7 +322,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Float", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Float", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Float class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -333,7 +333,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "Double", 0)) {
+              if (!env->is_by_name(env, stack, obj_arg, "Double", 0)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the Double class.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -364,7 +364,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
           
           switch (method_arg_mulnum_field_basic_type_id) {
             case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "byte", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "byte", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the byte[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -377,7 +377,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "short", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "short", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the short[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -390,7 +390,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_INT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "int", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "int", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the int[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -403,7 +403,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_LONG : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "long", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "long", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the long[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -416,7 +416,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "float", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "float", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the float[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -429,7 +429,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "double", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "double", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the double[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -461,7 +461,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
           
           switch(method_arg_basic_type_id) {
             case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "byte", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "byte", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the byte[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -472,7 +472,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "short", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "short", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the short[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -483,7 +483,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_INT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "int", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "int", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the int[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -494,7 +494,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_LONG : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "long", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "long", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the long[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -505,7 +505,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "float", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "float", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the float[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -516,7 +516,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "double", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "double", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the double[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -546,7 +546,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
           
           switch(method_arg_mulnum_field_basic_type_id) {
             case SPVM_NATIVE_C_BASIC_TYPE_ID_BYTE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "byte", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "byte", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the byte[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -557,7 +557,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_SHORT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "short", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "short", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the short[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -568,7 +568,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_INT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "int", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "int", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the int[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -579,7 +579,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_LONG : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "long", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "long", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the long[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -590,7 +590,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_FLOAT : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "float", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "float", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the float[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
@@ -601,7 +601,7 @@ int32_t SPVM__Native__MethodCall__call(SPVM_ENV* env, SPVM_VALUE* stack) {
               break;
             }
             case SPVM_NATIVE_C_BASIC_TYPE_ID_DOUBLE : {
-              if (!env->is_type_by_name(env, stack, obj_arg, "double", 1)) {
+              if (!env->is_by_name(env, stack, obj_arg, "double", 1)) {
                 return env->die(env, stack, "%s#%s method failed to execute. The type of the %dth argument must be the double[] type.", __func__, FILE_NAME, __LINE__, class_name, method_name, arg_index + 1);
               }
               
