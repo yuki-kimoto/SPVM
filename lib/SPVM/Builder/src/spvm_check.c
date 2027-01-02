@@ -2372,6 +2372,61 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                       }
                     }
                   }
+                  
+                  // Anon method
+                  SPVM_METHOD* anon_method = SPVM_LIST_get(basic_type->methods, 0);
+                  
+                  // [Before]
+                  // new Foo::anon_method::Line::Column
+                  
+                  // [After]
+                  //(
+                  //  my $invocant = new Foo::anon_method::Line::Column,
+                  //  $invocant->{FIELD_NAME0} = DEFAULT0,
+                  //  $invocant->{FIELD_NAME1} = DEFAULT1,
+                  //  $invocant,
+                  //)
+                  
+                  SPVM_OP* op_stub = SPVM_OP_cut_op(compiler, op_new);
+                  
+                  SPVM_OP* op_sequence = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_SEQUENCE, op_new->file, op_new->line);
+                  
+                  // my $invocant = new TYPE;
+                  SPVM_OP* op_assign_new = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ASSIGN, op_new->file, op_new->line);
+                  SPVM_OP* op_var_invocant_new_name = SPVM_OP_new_op_name_tmp_var(compiler, op_new->file, op_new->line);
+                  SPVM_OP* op_var_invocant_new = SPVM_OP_new_op_var(compiler, op_var_invocant_new_name);
+                  SPVM_OP* op_var_decl_invocant_new = SPVM_OP_new_op_var_decl_arg(compiler, op_new->file, op_new->line);
+                  op_var_invocant_new = SPVM_OP_build_var_decl(compiler, op_var_decl_invocant_new, op_var_invocant_new, NULL, NULL);
+                  SPVM_OP_build_assign(compiler, op_assign_new, op_var_invocant_new, op_new);
+                  SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_assign_new);
+                  
+                  // $invocant
+                  SPVM_OP* op_var_invocant_ret = SPVM_OP_clone_op_var(compiler, op_var_invocant_new);
+                  SPVM_OP_insert_child(compiler, op_sequence, op_sequence->last, op_var_invocant_ret);
+                  
+                  for (int32_t caputre_index = anon_method->anon_method_fields->length - 1; caputre_index >= 0; caputre_index--) {
+                    SPVM_FIELD* anon_method_field = SPVM_LIST_get(anon_method->anon_method_fields, caputre_index);
+                    const char* anon_method_field_name = anon_method_field->name;
+                    SPVM_OP* op_anon_method_field_default = anon_method_field->op_anon_method_field_default;
+                    
+                    // $invocant->{FIELD_NAME} = DEFAULT
+                    if (op_anon_method_field_default) {
+                      // 
+                      SPVM_OP* op_invocant_set_field = SPVM_OP_clone_op_var(compiler, op_var_invocant_new);
+                      SPVM_OP* op_name_field = SPVM_OP_new_op_name(compiler, anon_method_field->name, op_new->file, op_new->line);
+                      SPVM_OP* op_field_access = SPVM_OP_new_op_field_access(compiler, op_new->file, op_new->line);
+                      SPVM_OP_build_field_access(compiler, op_field_access, op_invocant_set_field, op_name_field);
+                      SPVM_OP* op_assign_field_access = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ASSIGN, op_new->file, op_new->line);
+                      SPVM_OP_build_assign(compiler, op_assign_field_access, op_field_access, op_anon_method_field_default);
+                      SPVM_OP_insert_child(compiler, op_sequence, op_sequence->first, op_assign_field_access);
+                    }
+                  }
+                  
+                  SPVM_OP_replace_op(compiler, op_stub, op_sequence);
+                  
+                  op_cur = op_var_invocant_new;
+                  retry_ast = 1;
+                  break;
                 }
               }
               else {
