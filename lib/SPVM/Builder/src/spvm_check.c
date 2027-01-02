@@ -2449,7 +2449,7 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
                   for (int32_t caputre_index = anon_method->anon_method_fields->length - 1; caputre_index >= 0; caputre_index--) {
                     SPVM_FIELD* anon_method_field = SPVM_LIST_get(anon_method->anon_method_fields, caputre_index);
                     const char* anon_method_field_name = anon_method_field->name;
-                    SPVM_OP* op_anon_method_field_default = anon_method_field->op_anon_method_field_default;
+                    SPVM_OP* op_anon_method_field_default = SPVM_OP_clone_op_var(compiler, anon_method_field->op_anon_method_field_default);
                     
                     // $invocant->{FIELD_NAME} = DEFAULT
                     if (op_anon_method_field_default) {
