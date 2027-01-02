@@ -321,6 +321,22 @@ class TestCase::Operator::AnonMethod {
       }
     }
     
+    # Reuse the same default variable across multiple anon method instantiations
+    {
+      my $default = 5;
+      my $sum = 0;
+      for (my $i = 0; $i < 3; $i++) {
+        my $object = [$var : int = $default] method : int () {
+          return $var;
+        };
+        $sum += $object->();
+      }
+      unless ($sum == 15) {
+        diag $sum;
+        return 0;
+      }
+    }
+    
     return 1;
   }
 
