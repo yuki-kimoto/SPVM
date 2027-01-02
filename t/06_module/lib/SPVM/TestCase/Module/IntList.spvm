@@ -500,6 +500,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       $list->replace(1, 2, undef);
       unless (Array->equals_int($list->to_array, [(int)1, 4])) {
+        diag;
         return 0;
       }
     }
@@ -507,6 +508,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       $list->replace(1, 2, [(int)20, 30]);
       unless (Array->equals_int($list->to_array, [(int)1, 20, 30, 4])) {
+        diag;
         return 0;
       }
     }
@@ -515,6 +517,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       $list->replace(0, 2, [(int)10, 20]);
       unless (Array->equals_int($list->to_array, [(int)10, 20, 3, 4])) {
+        diag;
         return 0;
       }
     }
@@ -523,6 +526,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       $list->replace(2, 2, [(int)30, 40]);
       unless (Array->equals_int($list->to_array, [(int)1, 2, 30, 40])) {
+        diag;
         return 0;
       }
     }
@@ -531,14 +535,73 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       $list->replace(4, 0, [(int)50, 60]);
       unless (Array->equals_int($list->to_array, [(int)1, 2, 3, 4, 50, 60])) {
+        diag;
         return 0;
       }
     }
     
+    # Optional arguments and -1 remove_length
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      $list->replace;
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      $list->replace(2);
+      unless (Array->equals_int($list->to_array, [(int)1, 2])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      $list->replace(1, -1, [(int)90]);
+      unless (Array->equals_int($list->to_array, [(int)1, 90])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Negative offsets within bounds
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      $list->replace(-1, 1, [(int)40]);
+      unless (Array->equals_int($list->to_array, [(int)1, 2, 3, 40])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: negative offset resolves to 3, so 3 + 3 exceeds length 4
     {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       eval { $list->replace(-1, 3, [(int)30, 40]); };
+      unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: negative offset out of bounds
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->replace(-5, 1, [(int)30, 40]); };
       unless (Fn->contains($@, "The offset \$offset must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: invalid remove_length (other than -1)
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->replace(1, -2, [(int)30]); };
+      unless (Fn->contains($@, "The removal length \$remove_length must be greater than or equal to 0")) {
+        diag;
         return 0;
       }
     }
@@ -547,6 +610,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       eval { $list->replace(2, 3, [(int)30, 40, 50]); };
       unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
         return 0;
       }
     }
@@ -555,6 +619,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1]);
       $list->replace(1, 0, [(int)2, 3]);
       unless (Array->equals_int($list->to_array, [(int)1, 2, 3])) {
+        diag;
         return 0;
       }
     }
@@ -563,6 +628,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1]);
       eval { $list->replace(2, 0, [(int)1, 2]); };
       unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
         return 0;
       }
     }
@@ -570,6 +636,7 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1]);
       eval { $list->replace(1, 2, [(int)1, 2]); };
       unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
         return 0;
       }
     }
@@ -578,26 +645,246 @@ class TestCase::Module::IntList {
       my $list = IntList->new([(int)1]);
       eval { $list->replace(2, 2, [(int)1, 2]); };
       unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
         return 0;
       }
     }
-    
-    
     
     return 1;
   }
   
   static method splice : int () {
-  
+    # Basic replacement and return value
     {
       my $list = IntList->new([(int)1, 2, 3, 4]);
       my $removed = $list->splice(1, 2, [(int)20, 30]);
       
       unless (Array->equals_int($list->to_array, [(int)1, 20, 30, 4])) {
+        diag;
         return 0;
       }
       
       unless (Array->equals_int($removed, [(int)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Remove only with undef and empty replacement
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2, undef);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2, new int[0]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Default arguments: splice(), splice($offset), splice($offset, $remove_length)
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice;
+      
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)1, 2, 3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(2);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 2])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(1, 2);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)2, 3])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Head, tail, and append at end
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(0, 2, [(int)10, 20]);
+      
+      unless (Array->equals_int($list->to_array, [(int)10, 20, 3, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)1, 2])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(2, 2, [(int)30, 40]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 2, 30, 40])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(4, 0, [(int)50, 60]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 2, 3, 4, 50, 60])) {
+        diag;
+        return 0;
+      }
+      unless (@$removed == 0) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Explicit -1 remove_length with replacement
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(1, -1, [(int)90]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 90])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)2, 3, 4])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Negative offsets within bounds
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(-1, 1, [(int)40]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 2, 3, 40])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)4])) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      my $removed = $list->splice(-4, 2, [(int)10]);
+      
+      unless (Array->equals_int($list->to_array, [(int)10, 3, 4])) {
+        diag;
+        return 0;
+      }
+      unless (Array->equals_int($removed, [(int)1, 2])) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Empty list edge cases
+    {
+      my $list = IntList->new(new int[0]);
+      my $removed = $list->splice(0, 0, [(int)1, 2]);
+      
+      unless (Array->equals_int($list->to_array, [(int)1, 2])) {
+        diag;
+        return 0;
+      }
+      unless (@$removed == 0) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new(new int[0]);
+      my $removed = $list->splice;
+      
+      unless (@{$list->to_array} == 0) {
+        diag;
+        return 0;
+      }
+      unless (@$removed == 0) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: negative offset out of bounds
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->splice(-5, 1, [(int)30]); };
+      unless (Fn->contains($@, "The offset \$offset must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: invalid remove_length (other than -1)
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->splice(1, -2, [(int)30]); };
+      unless (Fn->contains($@, "The removal length \$remove_length must be greater than or equal to 0")) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Error cases: offset + remove_length exceeds array length
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->splice(-1, 3, [(int)30]); };
+      unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
+        return 0;
+      }
+    }
+    {
+      my $list = IntList->new([(int)1, 2, 3, 4]);
+      eval { $list->splice(2, 3, [(int)30]); };
+      unless (Fn->contains($@, "\$offset + \$removing length must be less than or equal to the length of \$list")) {
+        diag;
         return 0;
       }
     }
