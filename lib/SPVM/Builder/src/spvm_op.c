@@ -2019,7 +2019,8 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
   
   if (op_default) {
     if (op_default->id != SPVM_OP_C_ID_VAR) {
-      SPVM_COMPILER_error(compiler, "The default value of an anon method field must be a variable.\n  at %s line %d", op_default->file, op_default->line);
+      const char* field_name = op_field_definition->uv.field->name;
+      SPVM_COMPILER_error(compiler, "The default value of the anon method field '%s' must be a variable.\n  at %s line %d", field_name, op_default->file, op_default->line);
       return op_field_definition;
     }
   }

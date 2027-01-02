@@ -1117,7 +1117,7 @@ use Test::More;
   
   {
     my $source = 'class MyClass { has x : int; method foo : void () { [has this : MyClass = $self] method : void () { [has this : MyClass = $self->{this}] method : void () { $self->{this}->{x}; }; }; } }';
-    compile_not_ok($source, 'The default value of an anon method field must be a variable.');
+    compile_not_ok($source, q|The default value of the anon method field 'this' must be a variable.|);
   }
   
   {
