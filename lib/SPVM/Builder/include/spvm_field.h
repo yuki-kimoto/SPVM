@@ -25,7 +25,7 @@ struct spvm_field {
   int8_t has_setter;
   int8_t has_getter;
   int8_t access_control_type;
-  int8_t is_decl_var_in_anon_method;
+  int8_t need_var_decl_in_anon_method;
   int8_t is_parent_field;
   int8_t is_virtual;
   int8_t exists_bit;

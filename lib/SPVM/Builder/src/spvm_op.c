@@ -2003,11 +2003,11 @@ SPVM_OP* SPVM_OP_build_anon_method(SPVM_COMPILER* compiler, SPVM_OP* op_method) 
 
 SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_field, SPVM_OP* op_name_field, SPVM_OP* op_attributes, SPVM_OP* op_type, SPVM_OP* op_default) {
   
-  int32_t is_decl_var_in_anon_method = 0;
+  int32_t need_var_decl_in_anon_method = 0;
   if (op_name_field->id == SPVM_OP_C_ID_VAR) {
     op_name_field = SPVM_OP_new_op_name(compiler, op_name_field->uv.var->name + 1, op_name_field->file, op_name_field->line);
     
-    is_decl_var_in_anon_method = 1;
+    need_var_decl_in_anon_method = 1;
   }
   
   int32_t enable_anon_method_field_cast_type_inference = 0;
@@ -2019,7 +2019,7 @@ SPVM_OP* SPVM_OP_build_anon_method_field(SPVM_COMPILER* compiler, SPVM_OP* op_fi
   
   op_field_definition->uv.field->op_anon_method_field_default = op_default;
   
-  op_field_definition->uv.field->is_decl_var_in_anon_method = is_decl_var_in_anon_method;
+  op_field_definition->uv.field->need_var_decl_in_anon_method = need_var_decl_in_anon_method;
   
   op_field_definition->uv.field->enable_anon_method_field_cast_type_inference = enable_anon_method_field_cast_type_inference;
     

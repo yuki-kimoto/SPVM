@@ -775,7 +775,7 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
           // Process "self" field last to avoid overriding invocant
           for (int32_t field_index = 0; field_index < method->anon_method_fields->length; field_index++) {
             SPVM_FIELD* field = SPVM_LIST_get(method->anon_method_fields, field_index);
-            if (field->is_decl_var_in_anon_method && strcmp(field->name, "self") == 0) {
+            if (field->need_var_decl_in_anon_method && strcmp(field->name, "self") == 0) {
               SPVM_OP* op_assign_var_decl = SPVM_OP_build_anon_method_var_decl(compiler, op_anon_method_field_var_decl_start, field);
               SPVM_OP_insert_child(compiler, op_list_statement, op_anon_method_field_var_decl_start, op_assign_var_decl);
             }
@@ -784,7 +784,7 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
           // Process non-self fields first
           for (int32_t field_index = 0; field_index < method->anon_method_fields->length; field_index++) {
             SPVM_FIELD* field = SPVM_LIST_get(method->anon_method_fields, field_index);
-            if (field->is_decl_var_in_anon_method && strcmp(field->name, "self") != 0) {
+            if (field->need_var_decl_in_anon_method && strcmp(field->name, "self") != 0) {
               SPVM_OP* op_assign_var_decl = SPVM_OP_build_anon_method_var_decl(compiler, op_anon_method_field_var_decl_start, field);
               SPVM_OP_insert_child(compiler, op_list_statement, op_anon_method_field_var_decl_start, op_assign_var_decl);
             }
