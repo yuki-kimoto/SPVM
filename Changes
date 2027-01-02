@@ -1,5 +1,12 @@
 Version history for SPVM
 
+0.990217 2027-01-02
+  [New Features]
+    - Add automatic variable capture for anonymous methods, inferring field types from outer variable declarations without any object type.
+    - Add `[$var : = $default]` default value syntax for anonymous method class fields.
+  [Incompatible Changes]
+    - Restrict default values of anonymous method class fields to variables (disallowing arbitrary expressions, operators, and `$_`).
+
 0.990216 2027-01-01
   [Incompatible Changes]
     - `byte[]` operands in `.` operator are no longer concatenated as raw byte sequences; like other non-string objects and arrays, they are now stringified as `TypeName[](0x...)`.
