@@ -154,7 +154,7 @@ extern int SPVM_yydebug;
     STRLT = 364,
     STRLE = 365,
     ISA = 366,
-    ISA_ERROR = 367,
+    ERROR_TYPE_ISA = 367,
     IS = 368,
     ERROR_TYPE_IS = 369,
     COMPILE_TYPE_IS = 370,

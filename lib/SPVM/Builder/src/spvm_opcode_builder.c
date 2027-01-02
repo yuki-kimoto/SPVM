@@ -4513,7 +4513,7 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       break;
                     }
                     case SPVM_OP_C_ID_ISA:
-                    case SPVM_OP_C_ID_ISA_ERROR:
+                    case SPVM_OP_C_ID_ERROR_TYPE_ISA:
                     case SPVM_OP_C_ID_IS:
                     case SPVM_OP_C_ID_ERROR_TYPE_IS:
                     {
@@ -4527,8 +4527,8 @@ void SPVM_OPCODE_BUILDER_build_opcodes(SPVM_COMPILER* compiler) {
                       if (op_assign_src->id == SPVM_OP_C_ID_ISA) {
                         SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_ISA);
                       }
-                      else if (op_assign_src->id == SPVM_OP_C_ID_ISA_ERROR) {
-                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_ISA_ERROR);
+                      else if (op_assign_src->id == SPVM_OP_C_ID_ERROR_TYPE_ISA) {
+                        SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_ERROR_TYPE_ISA);
                       }
                       else if (op_assign_src->id == SPVM_OP_C_ID_IS) {
                         SPVM_OPCODE_BUILDER_set_opcode_id(compiler, &opcode, SPVM_OPCODE_C_ID_IS);

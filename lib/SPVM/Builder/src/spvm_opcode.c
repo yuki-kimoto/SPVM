@@ -294,7 +294,7 @@ const char* const* SPVM_OPCODE_C_ID_NAMES(void) {
     "IF_EXCEPTION_CATCH",
     "IF_EXCEPTION_RETURN",
     "ISA",
-    "ISA_ERROR",
+    "ERROR_TYPE_ISA",
     "IS",
     "ERROR_TYPE_IS",
     "CAN",

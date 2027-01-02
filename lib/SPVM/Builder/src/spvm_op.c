@@ -238,7 +238,7 @@ const char* const* SPVM_OP_C_ID_NAMES(void) {
     "TYPE_CAST",
     "CONDITION_EVALUATION",
     "ISA",
-    "ISA_ERROR",
+    "ERROR_TYPE_ISA",
     "IS",
     "ERROR_TYPE_IS",
     "COMPILE_TYPE_IS",
@@ -2937,7 +2937,7 @@ SPVM_OP* SPVM_OP_build_type_check(SPVM_COMPILER* compiler, SPVM_OP* op_is, SPVM_
       op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_IS, op_is->file, op_is->line);
     }
     else if (op_is->id == SPVM_OP_C_ID_ISA) {
-      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ISA_ERROR, op_is->file, op_is->line);
+      op_is_error = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_ERROR_TYPE_ISA, op_is->file, op_is->line);
     }
     else {
       assert(0);

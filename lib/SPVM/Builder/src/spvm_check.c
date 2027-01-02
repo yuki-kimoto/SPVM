@@ -2615,7 +2615,7 @@ void SPVM_CHECK_check_ast_syntax(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic
               
               break;
             }
-            case SPVM_OP_C_ID_ISA_ERROR: {
+            case SPVM_OP_C_ID_ERROR_TYPE_ISA: {
               
               SPVM_TYPE* operand_type = SPVM_CHECK_get_type(compiler, op_cur->first);
               SPVM_TYPE* type = SPVM_CHECK_get_type(compiler, op_cur->last);
@@ -4859,7 +4859,7 @@ void SPVM_CHECK_check_ast_assign_form(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* 
               case SPVM_OP_C_ID_STRING_COMPARISON_LE:
               case SPVM_OP_C_ID_STRING_COMPARISON_CMP:
               case SPVM_OP_C_ID_ISA:
-              case SPVM_OP_C_ID_ISA_ERROR:
+              case SPVM_OP_C_ID_ERROR_TYPE_ISA:
               case SPVM_OP_C_ID_IS:
               case SPVM_OP_C_ID_ERROR_TYPE_IS:
               case SPVM_OP_C_ID_COMPILE_TYPE_IS:
@@ -6395,7 +6395,7 @@ SPVM_TYPE* SPVM_CHECK_get_type(SPVM_COMPILER* compiler, SPVM_OP* op) {
     case SPVM_OP_C_ID_STRING_COMPARISON_LE:
     case SPVM_OP_C_ID_STRING_COMPARISON_CMP:
     case SPVM_OP_C_ID_ISA:
-    case SPVM_OP_C_ID_ISA_ERROR:
+    case SPVM_OP_C_ID_ERROR_TYPE_ISA:
     case SPVM_OP_C_ID_IS:
     case SPVM_OP_C_ID_ERROR_TYPE_IS:
     case SPVM_OP_C_ID_IF:

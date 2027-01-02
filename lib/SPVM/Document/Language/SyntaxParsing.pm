@@ -64,7 +64,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
   %left <opval> BIT_OR BIT_XOR
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
-  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
+  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ERROR_TYPE_ISA IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
@@ -591,7 +591,7 @@ The grammer of the SPVM language is described using L<GNU Bison|https://en.wikip
 
   type_check
     : operator ISA runtime_type
-    | operator ISA_ERROR runtime_type
+    | operator ERROR_TYPE_ISA runtime_type
     | operator IS runtime_type
     | operator ERROR_TYPE_IS runtime_type
     | operator COMPILE_TYPE_IS type
@@ -1176,7 +1176,7 @@ The bottom is the highest precidence and the top is the lowest precidence.
   %left <opval> BIT_OR BIT_XOR
   %left <opval> BIT_AND
   %nonassoc <opval> NUMEQ NUMNE STREQ STRNE
-  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ISA_ERROR IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
+  %nonassoc <opval> NUMGT NUMGE NUMLT NUMLE STRGT STRGE STRLT STRLE ISA ERROR_TYPE_ISA IS ERROR_TYPE_IS COMPILE_TYPE_IS NUMERIC_CMP STRING_CMP CAN
   %left <opval> BIT_SHIFT
   %left <opval> '+' '-' '.'
   %left <opval> '*' DIVIDE DIVIDE_UNSIGNED_INT DIVIDE_UNSIGNED_LONG MODULO  MODULO_UNSIGNED_INT MODULO_UNSIGNED_LONG
