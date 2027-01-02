@@ -188,9 +188,9 @@ $index must be less than the length of $list. Otherwise an exception is thrown.
 
 =head2 replace
 
-C<method replace : void ($offset : int, $remove_length : int, $replace : double[] = undef);>
+C<method replace : void ($offset : int = 0, $remove_length : int = -1, $replace : double[] = undef);>
 
-Same as L</"splice"> method, but the return vlaue is not returned.
+Same as L</"splice"> method, but the return value is not returned.
 
 Exceptions:
 
@@ -198,20 +198,21 @@ Exceptions thrown by L</"splice"> method could be thrown.
 
 =head2 splice
 
-C<method splice : double[] ($offset : int, $remove_length : int, $replace : double[] = undef);>
+C<method splice : double[] ($offset : int = 0, $remove_length : int = -1, $replace : double[] = undef);>
 
+Replaces the elements of the range specified by C<$offset> and C<$remove_length> with the C<$replace> array, and returns the removed elements as a new array.
 
-Replaces the elements of the range specified by $offset and $length with $replace array, and returns removed elements creating a new array.
+If C<$offset> is negative, it is adjusted by adding the length of the list. If C<$remove_length> is C<-1>, all elements from C<$offset> to the end of the list are removed.
 
-If $replace is not defined, the replacemnet is not performed.
+If C<$replace> is not defined, replacement is not performed.
 
 Exceptions:
 
-$offset must be greater than or equal to 0. Otherwise an exception is thrown.
+After adjusting a negative C<$offset>, it must be greater than or equal to 0. Otherwise an exception is thrown.
 
-$remove_length must be greater than or equal to 0. Otherwise an exception is thrown.
+C<$remove_length> must be C<-1> or greater than or equal to 0. Otherwise an exception is thrown.
 
-$offset + $removing length must be less than or equal to the length of $list. Otherwise an exception is thrown.
+After resolving C<$offset> and C<$remove_length>, C<$offset + $remove_length> must be less than or equal to the length of the list. Otherwise an exception is thrown.
 
 =head2 reserve
 
