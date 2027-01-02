@@ -693,6 +693,7 @@ t/02_vm/05_op/break_point_continue.spvm
 t/02_vm/05_op/caller.t
 t/02_vm/05_op/class_var_access.t
 t/02_vm/05_op/comparison_operator.t
+t/02_vm/05_op/compile_type_is.t
 t/02_vm/05_op/compile_type_name.t
 t/02_vm/05_op/concat.t
 t/02_vm/05_op/condition_evaluation.t
@@ -710,8 +711,7 @@ t/02_vm/05_op/exists.t
 t/02_vm/05_op/field_access.t
 t/02_vm/05_op/generic_type.t
 t/02_vm/05_op/increment.t
-t/02_vm/05_op/is_compile_type.t
-t/02_vm/05_op/is_type.t
+t/02_vm/05_op/is.t
 t/02_vm/05_op/isa.t
 t/02_vm/05_op/length.t
 t/02_vm/05_op/local_var.t
