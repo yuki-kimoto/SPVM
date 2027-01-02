@@ -1536,25 +1536,25 @@ class Array {
     my $merged_array : object = undef;
     
     # Internal dispatching using &
-    if ($array1 is_type byte[]) {
+    if ($array1 is byte[]) {
       $merged_array = &merge_byte((byte[])$array1, (byte[])$array2);
     }
-    elsif ($array1 is_type short[]) {
+    elsif ($array1 is short[]) {
       $merged_array = &merge_short((short[])$array1, (short[])$array2);
     }
-    elsif ($array1 is_type int[]) {
+    elsif ($array1 is int[]) {
       $merged_array = &merge_int((int[])$array1, (int[])$array2);
     }
-    elsif ($array1 is_type long[]) {
+    elsif ($array1 is long[]) {
       $merged_array = &merge_long((long[])$array1, (long[])$array2);
     }
-    elsif ($array1 is_type float[]) {
+    elsif ($array1 is float[]) {
       $merged_array = &merge_float((float[])$array1, (float[])$array2);
     }
-    elsif ($array1 is_type double[]) {
+    elsif ($array1 is double[]) {
       $merged_array = &merge_double((double[])$array1, (double[])$array2);
     }
-    elsif ($array1 is_type string[]) {
+    elsif ($array1 is string[]) {
       $merged_array = &merge_string((string[])$array1, (string[])$array2);
     }
     elsif (Fn->is_object_array($array1)) {
@@ -1577,22 +1577,22 @@ class Array {
     my $object_array : object = undef;
     
     # Internal dispatching using &
-    if ($array is_type byte[]) {
+    if ($array is byte[]) {
       $object_array = &to_object_array_byte((byte[])$array);
     }
-    elsif ($array is_type short[]) {
+    elsif ($array is short[]) {
       $object_array = &to_object_array_short((short[])$array);
     }
-    elsif ($array is_type int[]) {
+    elsif ($array is int[]) {
       $object_array = &to_object_array_int((int[])$array);
     }
-    elsif ($array is_type long[]) {
+    elsif ($array is long[]) {
       $object_array = &to_object_array_long((long[])$array);
     }
-    elsif ($array is_type float[]) {
+    elsif ($array is float[]) {
       $object_array = &to_object_array_float((float[])$array);
     }
-    elsif ($array is_type double[]) {
+    elsif ($array is double[]) {
       $object_array = &to_object_array_double((double[])$array);
     }
     else {
@@ -1612,22 +1612,22 @@ class Array {
     my $array : object = undef;
     
     # Internal dispatching using &
-    if ($object_array is_type Byte[]) {
+    if ($object_array is Byte[]) {
       $array = &to_array_byte((Byte[])$object_array);
     }
-    elsif ($object_array is_type Short[]) {
+    elsif ($object_array is Short[]) {
       $array = &to_array_short((Short[])$object_array);
     }
-    elsif ($object_array is_type Int[]) {
+    elsif ($object_array is Int[]) {
       $array = &to_array_int((Int[])$object_array);
     }
-    elsif ($object_array is_type Long[]) {
+    elsif ($object_array is Long[]) {
       $array = &to_array_long((Long[])$object_array);
     }
-    elsif ($object_array is_type Float[]) {
+    elsif ($object_array is Float[]) {
       $array = &to_array_float((Float[])$object_array);
     }
-    elsif ($object_array is_type Double[]) {
+    elsif ($object_array is Double[]) {
       $array = &to_array_double((Double[])$object_array);
     }
     else {
