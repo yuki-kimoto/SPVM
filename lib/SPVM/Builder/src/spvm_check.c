@@ -1242,12 +1242,17 @@ void SPVM_CHECK_check_methods(SPVM_COMPILER* compiler) {
 
 void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC_TYPE* basic_type, SPVM_METHOD* method) {
   
+  if (!basic_type->is_generated_from_anon_method) {
+    return;
+  }
+  
   if (!method->op_block) {
     return;
   }
   
   SPVM_LIST* var_decl_stack = SPVM_LIST_new(compiler->current_each_compile_allocator, 0, SPVM_ALLOCATOR_C_ALLOC_TYPE_PERMANENT);
   SPVM_LIST* var_decl_scope_base_stack = SPVM_LIST_new(compiler->current_each_compile_allocator, 0, SPVM_ALLOCATOR_C_ALLOC_TYPE_PERMANENT);
+  SPVM_LIST* auto_fields = SPVM_LIST_new(compiler->current_each_compile_allocator, 0, SPVM_ALLOCATOR_C_ALLOC_TYPE_PERMANENT);
   
   SPVM_OP* op_root = method->op_block;
   SPVM_OP* op_cur = op_root;
@@ -1301,7 +1306,43 @@ void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC
               }
             }
             
-            (void)found_var_decl;
+            if (!found_var_decl) {
+              // Skip if it resolves to a class variable
+              SPVM_OP* op_name_basic_type_var = SPVM_OP_new_op_name(compiler, var->name, op_cur->file, op_cur->line);
+              SPVM_OP* op_class_var_access = SPVM_OP_new_op_class_var_access(compiler, op_name_basic_type_var);
+              op_class_var_access->is_dist = op_cur->is_dist;
+              SPVM_CHECK_check_class_var_access(compiler, op_class_var_access, method);
+              SPVM_CLASS_VAR* class_var = op_class_var_access->uv.class_var_access ? op_class_var_access->uv.class_var_access->class_var : NULL;
+
+              if (!class_var) {
+                const char* var_name = var->name;
+                if (var_name[0] == '$' && var_name[1] != '.' && var_name[1] != '\0' && strcmp(var_name, "$_") != 0) {
+                  const char* field_name = var_name + 1;
+                  
+                  // Check existing original fields by op_name
+                  SPVM_FIELD* found_field = SPVM_HASH_get(basic_type->original_field_symtable, field_name, strlen(field_name));
+                  if (!found_field) {
+                    SPVM_OP* op_field = SPVM_OP_new_op(compiler, SPVM_OP_C_ID_FIELD, op_cur->file, op_cur->line);
+                    SPVM_OP* op_name_field = SPVM_OP_new_op_name(compiler, field_name, op_cur->file, op_cur->line);
+                    SPVM_OP* op_type = SPVM_OP_new_op_any_object_type(compiler, op_cur->file, op_cur->line);
+                    
+                    SPVM_OP_build_field(compiler, op_field, op_name_field, NULL, op_type, NULL, NULL);
+                    SPVM_FIELD* field = op_field->uv.field;
+                    
+                    field->current_basic_type = basic_type;
+                    field->access_control_type = SPVM_ATTRIBUTE_C_ID_PUBLIC;
+                    field->is_anon_method_field = 1;
+                    field->need_var_decl_in_anon_method = 1;
+                    field->enable_anon_method_field_cast_type_inference = 1;
+                    
+                    SPVM_HASH_set(basic_type->original_field_symtable, field_name, strlen(field_name), field);
+                    SPVM_LIST_push(basic_type->original_fields, field);
+                    SPVM_LIST_push(method->anon_method_fields, field);
+                    SPVM_LIST_push(auto_fields, field);
+                  }
+                }
+              }
+            }
             break;
           }
         }
@@ -1325,6 +1366,7 @@ void SPVM_CHECK_check_ast_anon_method_fields(SPVM_COMPILER* compiler, SPVM_BASIC
     }
   }
 }
+
 
 void SPVM_CHECK_check_asts(SPVM_COMPILER* compiler) {
   for (int32_t basic_type_id = compiler->basic_types_base_id; basic_type_id < compiler->basic_types->length; basic_type_id++) {
