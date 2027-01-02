@@ -26,7 +26,7 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::Operator::Isa->isa_not_match_class_undef);
   ok(SPVM::TestCase::Operator::Isa->isa_match_callback);
   ok(SPVM::TestCase::Operator::Isa->isa_not_match_callback_undef);
-  ok(SPVM::TestCase::Operator::Isa->isa_error);
+  ok(SPVM::TestCase::Operator::Isa->error_type_isa);
   ok(SPVM::TestCase::Operator::Isa->isa_extra);
 }
 

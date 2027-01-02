@@ -319,16 +319,16 @@ class TestCase::Operator::Isa {
     return 0;
   }
   
-  static method isa_error : int () {
+  static method error_type_isa : int () {
     
     {
       my $error_basic_type_id = basic_type_id Error;
       
-      unless ($error_basic_type_id isa_error Error) {
+      unless ($error_basic_type_id error_type_isa Error) {
         return 0;
       }
       
-      if ($error_basic_type_id isa_error Int) {
+      if ($error_basic_type_id error_type_isa Int) {
         return 0;
       }
     }
@@ -336,11 +336,11 @@ class TestCase::Operator::Isa {
     {
       my $error_system_basic_type_id = basic_type_id Error::System;
       
-      unless ($error_system_basic_type_id isa_error Error) {
+      unless ($error_system_basic_type_id error_type_isa Error) {
         return 0;
       }
       
-      unless ($error_system_basic_type_id isa_error Error::System) {
+      unless ($error_system_basic_type_id error_type_isa Error::System) {
         return 0;
       }
     }
@@ -348,11 +348,11 @@ class TestCase::Operator::Isa {
     {
       my $error_not_supported_basic_type_id = basic_type_id Error::NotSupported;
       
-      unless ($error_not_supported_basic_type_id isa_error Error) {
+      unless ($error_not_supported_basic_type_id error_type_isa Error) {
         return 0;
       }
       
-      unless ($error_not_supported_basic_type_id isa_error Error::NotSupported) {
+      unless ($error_not_supported_basic_type_id error_type_isa Error::NotSupported) {
         return 0;
       }
     }
@@ -361,7 +361,7 @@ class TestCase::Operator::Isa {
     {
       eval { die; }
       
-      unless (error_id isa_error Error) {
+      unless (error_id error_type_isa Error) {
         return 0;
       }
     }
